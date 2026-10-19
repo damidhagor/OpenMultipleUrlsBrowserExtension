@@ -66,6 +66,5 @@ Observed by code reading; only issue 1 has been verified at runtime so far.
 
 ## Open decisions (to be discussed step by step)
 
-- Supported browsers: Chrome, Edge, and possibly Firefox.
 - Private distribution via Chrome Web Store and Edge Add-ons (visibility options, listing assets, privacy disclosures).
 - GitHub Actions for CI and release/publish.

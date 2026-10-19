@@ -19,11 +19,12 @@ It is not user-facing documentation; it exists so agents work consistently.
 - **Tests, end-to-end:** optional, later. Playwright runs only inside a Docker container (never installed on the dev machine), lives outside `src/` in `tests/e2e/` with its own `package.json` and lockfile, and its dependencies never enter the zip.
 - **Linting and formatting: Biome**, configured in `biome.json` (formatting follows `.editorconfig`; HTML is not checked, as Biome's HTML support is experimental). It runs only in Docker (image pinned by version, `ghcr.io/biomejs/biome:2.5.15`) and in CI, never as a local install and without editor/IDE integration. Run from the repo root (PowerShell): `docker run --rm -v "${PWD}:/code" ghcr.io/biomejs/biome:2.5.15 check`; add `--write` to apply fixes. The CI lint job follows the CI security rules below.
 - **Docker:** if Docker is needed and Docker Desktop is not running, the agent may start it itself (`%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`) and wait for the engine without asking.
+- **Supported browsers: Microsoft Edge (primary, the maintainer's browser) and Google Chrome.** One codebase for both. Firefox, Safari and other browsers are out of scope (no Firefox-specific manifest keys, no compatibility work); other Chromium browsers may work but are not tested or supported.
 - **CI security rules:** the test job has no secrets, `permissions: contents: read` and `persist-credentials: false`. The release job runs no npm, builds the zip from a fresh checkout of the exact commit (never from artifacts of other jobs) and is the only job with store credentials. Pin versions and GitHub Actions by commit SHA, install npm dependencies with `--ignore-scripts`, release only on a manual trigger.
 
 ### Not defined yet
 
-Supported browsers, CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
+CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
 
 ## Conventions
 
