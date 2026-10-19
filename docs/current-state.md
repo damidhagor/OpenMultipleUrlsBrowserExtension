@@ -68,8 +68,6 @@ Observed by code reading; not yet verified at runtime (Node was not installed wh
 
 ## Open decisions (to be discussed step by step)
 
-- Build tooling: stay on plain `tsc`, plain Vite, or an extension framework (e.g. WXT).
-- Testing strategy (unit tests for URL parsing, optional end-to-end with a real browser).
 - Linting/formatting.
 - Supported browsers: Chrome, Edge, and possibly Firefox.
 - Private distribution via Chrome Web Store and Edge Add-ons (visibility options, listing assets, privacy disclosures).
