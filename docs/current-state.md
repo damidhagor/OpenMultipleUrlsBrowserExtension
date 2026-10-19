@@ -28,7 +28,8 @@ A popup where the user enters text containing URLs. On Enter (without Shift) or 
 | UI | Own CSS in `src/popup.css`, always dark (`color-scheme: dark`) |
 | Build | none; `src/` is the extension root |
 | Dependencies | none |
-| Tests / lint / CI | none |
+| Lint / format | Biome via Docker, see `AGENTS.md` |
+| Tests / CI | none |
 | Store listing | none (never published through this repo) |
 
 ## Manifest
@@ -65,7 +66,6 @@ Observed by code reading; only issue 1 has been verified at runtime so far.
 
 ## Open decisions (to be discussed step by step)
 
-- Linting/formatting.
 - Supported browsers: Chrome, Edge, and possibly Firefox.
 - Private distribution via Chrome Web Store and Edge Add-ons (visibility options, listing assets, privacy disclosures).
 - GitHub Actions for CI and release/publish.

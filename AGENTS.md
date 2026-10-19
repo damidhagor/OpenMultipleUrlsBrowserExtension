@@ -17,11 +17,13 @@ It is not user-facing documentation; it exists so agents work consistently.
 - **The extension is plain HTML/CSS/JS with ES modules and no build step.** No npm packages, bundler, framework or TypeScript, and no Node/npm on the dev machine. No type checking either (no `@ts-check`, no type declaration packages); JSDoc comments are fine as documentation.
 - **Tests, unit level:** pure logic (URL parsing) lives in its own ES module without browser API access, and the `chrome` API is passed in as a dependency so it can be stubbed. Tests are plain ES modules run on a browser test page with a hand-rolled assert helper (in CI the same page runs in the runner's headless Chrome).
 - **Tests, end-to-end:** optional, later. Playwright runs only inside a Docker container (never installed on the dev machine), lives outside `src/` in `tests/e2e/` with its own `package.json` and lockfile, and its dependencies never enter the zip.
+- **Linting and formatting: Biome**, configured in `biome.json` (formatting follows `.editorconfig`; HTML is not checked, as Biome's HTML support is experimental). It runs only in Docker (image pinned by version, `ghcr.io/biomejs/biome:2.5.15`) and in CI, never as a local install and without editor/IDE integration. Run from the repo root (PowerShell): `docker run --rm -v "${PWD}:/code" ghcr.io/biomejs/biome:2.5.15 check`; add `--write` to apply fixes. The CI lint job follows the CI security rules below.
+- **Docker:** if Docker is needed and Docker Desktop is not running, the agent may start it itself (`%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`) and wait for the engine without asking.
 - **CI security rules:** the test job has no secrets, `permissions: contents: read` and `persist-credentials: false`. The release job runs no npm, builds the zip from a fresh checkout of the exact commit (never from artifacts of other jobs) and is the only job with store credentials. Pin versions and GitHub Actions by commit SHA, install npm dependencies with `--ignore-scripts`, release only on a manual trigger.
 
 ### Not defined yet
 
-Linting/formatting, supported browsers, CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
+Supported browsers, CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
 
 ## Conventions
 
@@ -51,5 +53,5 @@ Linting/formatting, supported browsers, CI workflows, release and store publishi
 
 ### Scope and secrets
 
-- Tooling that is not listed under "Decided" above (linter, CI workflows, store publishing) is intentionally **undecided**. Discuss options with the user before introducing any of it, and never add runtime or build dependencies to the extension.
+- Tooling that is not listed under "Decided" above (CI workflows, store publishing) is intentionally **undecided**. Discuss options with the user before introducing any of it, and never add runtime or build dependencies to the extension.
 - Never commit secrets (store API keys, OAuth tokens, signing keys).

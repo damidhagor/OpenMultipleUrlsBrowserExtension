@@ -4,8 +4,8 @@
  * @returns {string[]}
  */
 export function getUrlsFromText(text) {
-    const urlCleanRegExp = /[^A-Za-z0-9\-._~:\/?#,@!$&'()*+\s;=%]+/gm;
-    const urlRegExp = /(https?|ftp):\/\/(-\.)?([^\s/?\.#-]+\.?)+(\/[^\s]*)?$/gm;
+    const urlCleanRegExp = /[^A-Za-z0-9\-._~:/?#,@!$&'()*+\s;=%]+/gm;
+    const urlRegExp = /(https?|ftp):\/\/(-\.)?([^\s/?.#-]+\.?)+(\/[^\s]*)?$/gm;
 
     const matched = text.replace(urlCleanRegExp, "\n").match(urlRegExp);
 

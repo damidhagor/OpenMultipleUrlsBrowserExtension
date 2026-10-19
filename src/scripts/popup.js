@@ -15,7 +15,9 @@ input.focus();
 function openTabs() {
     const urls = getUrlsFromText(input.value);
 
-    urls.forEach((url) => createTab(url));
+    for (const url of urls) {
+        createTab(url);
+    }
     close();
 }
 
@@ -23,7 +25,7 @@ function createTab(url, active = false) {
     try {
         chrome.tabs.create({
             url: url,
-            active: active
+            active: active,
         });
     } catch (e) {
         alert(e);
