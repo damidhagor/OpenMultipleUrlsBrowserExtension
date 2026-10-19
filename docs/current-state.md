@@ -63,10 +63,8 @@ Observed by code reading; not yet verified at runtime (Node was not installed wh
 9. **Bootstrap JS bundle** is loaded but unused (only CSS is needed); both files are vendored and committed.
 10. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
 11. **Build output is committed**; easy to forget to rebuild.
-12. **`.vscode` is gitignored**, so the build task is not shared.
-13. README has no screenshots or store-listing text.
-14. Repository name typo ("Mutliple"): a genuine typo that needs fixing (GitHub repo, local folder, references).
-15. Accessibility/UX: no label on the textarea, no placeholder or hint, no keyboard hint for Shift+Enter.
+12. README has no screenshots or store-listing text.
+13. Accessibility/UX: no label on the textarea, no placeholder or hint, no keyboard hint for Shift+Enter.
 
 ## Open decisions (to be discussed step by step)
 
