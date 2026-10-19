@@ -13,14 +13,15 @@ It is not user-facing documentation; it exists so agents work consistently.
 
 ### Decided
 
-- **The extension is plain HTML/CSS/JS with ES modules and no build step.** No npm packages, bundler, framework or TypeScript, and no Node/npm on the dev machine. The `extension/` folder is exactly what gets loaded unpacked and zipped for the stores; it must contain no third-party code that is not reviewed in the repo.
+- **Layout:** `src/` is the extension root with everything that ships (manifest, HTML, CSS, JS, icons) and is exactly what gets loaded unpacked and zipped for the stores. All tests live in `tests/`, outside `src/`, so they never enter the zip. `src/` must contain no third-party code that is not reviewed in the repo.
+- **The extension is plain HTML/CSS/JS with ES modules and no build step.** No npm packages, bundler, framework or TypeScript, and no Node/npm on the dev machine. No type checking either (no `@ts-check`, no type declaration packages); JSDoc comments are fine as documentation.
 - **Tests, unit level:** pure logic (URL parsing) lives in its own ES module without browser API access, and the `chrome` API is passed in as a dependency so it can be stubbed. Tests are plain ES modules run on a browser test page with a hand-rolled assert helper (in CI the same page runs in the runner's headless Chrome).
-- **Tests, end-to-end:** optional, later. Playwright runs only inside a Docker container (never installed on the dev machine), lives outside `extension/` in `tests/e2e/` with its own `package.json` and lockfile, and its dependencies never enter the zip.
+- **Tests, end-to-end:** optional, later. Playwright runs only inside a Docker container (never installed on the dev machine), lives outside `src/` in `tests/e2e/` with its own `package.json` and lockfile, and its dependencies never enter the zip.
 - **CI security rules:** the test job has no secrets, `permissions: contents: read` and `persist-credentials: false`. The release job runs no npm, builds the zip from a fresh checkout of the exact commit (never from artifacts of other jobs) and is the only job with store credentials. Pin versions and GitHub Actions by commit SHA, install npm dependencies with `--ignore-scripts`, release only on a manual trigger.
 
 ### Not defined yet
 
-Linting/formatting, type checking, supported browsers, CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
+Linting/formatting, supported browsers, CI workflows, release and store publishing, and the development flow (branching, releases, versioning) are still to be decided; see `BACKLOG.md`. What the repo currently contains is described in `docs/current-state.md`. Do not treat the current setup as a convention and do not document commands or processes here until they have been decided. When a decision is made, record it in this file.
 
 ## Conventions
 
@@ -50,5 +51,5 @@ Linting/formatting, type checking, supported browsers, CI workflows, release and
 
 ### Scope and secrets
 
-- Tooling that is not listed under "Decided" above (linter, type checking, CI workflows, store publishing) is intentionally **undecided**. Discuss options with the user before introducing any of it, and never add runtime or build dependencies to the extension.
+- Tooling that is not listed under "Decided" above (linter, CI workflows, store publishing) is intentionally **undecided**. Discuss options with the user before introducing any of it, and never add runtime or build dependencies to the extension.
 - Never commit secrets (store API keys, OAuth tokens, signing keys).

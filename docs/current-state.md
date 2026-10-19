@@ -17,19 +17,19 @@ A popup where the user enters text containing URLs. On Enter (without Shift) or 
 | 2021-04 | Design finished, Enter hotkey, README |
 | 2021-09 | Ported to TypeScript |
 | 2024-01 | Migrated to Manifest V3, single icon for light/dark, Bootstrap 5.3.2 + dark theme |
+| 2026-10 | Overhaul: plain HTML/CSS/JS with ES modules, no npm/TypeScript/Bootstrap, files moved to `src/` |
 
 ## Technology
 
 | Item | Value |
 | --- | --- |
 | Manifest | V3, version `1.2`, name "Open multiple URLs" |
-| Language | TypeScript 5.3.3 (locked), compiled with `tsc` only |
-| Types | `@types/chrome` 0.0.254 |
-| UI | Bootstrap 5.3.2 (vendored CSS and bundle JS), `data-bs-theme="dark"` |
-| Build | `tsc` -> `extension/scripts/popup.js` (committed to git) |
+| Language | JavaScript (ES modules), loaded directly by the browser; no type checking |
+| UI | Own CSS in `src/popup.css`, always dark (`color-scheme: dark`) |
+| Build | none; `src/` is the extension root |
+| Dependencies | none |
 | Tests / lint / CI | none |
 | Store listing | none (never published through this repo) |
-| Package scripts | none (`package.json` has only dependencies, no `scripts`, no version) |
 
 ## Manifest
 
@@ -38,11 +38,11 @@ A popup where the user enters text containing URLs. On Enter (without Shift) or 
 - No `permissions`, no `host_permissions`, no background service worker, no content scripts.
 - Missing optional fields: `homepage_url`, `minimum_chrome_version`, `default_title`, i18n (`default_locale`/`_locales`).
 
-## Behaviour (`src/popup.ts`)
+## Behaviour (`src/scripts/popup.js`, `src/scripts/urls.js`)
 
-1. `DOMContentLoaded`: grab `#input` and `#openBtn`, attach click handler, focus the textarea.
+1. On load (module scripts are deferred): grab `#input` and `#openBtn`, attach click handler, focus the textarea.
 2. Global `keydown`: Enter without Shift triggers `openTabs()`.
-3. `getUrlsFromText(text)`:
+3. `getUrlsFromText(text)` (`urls.js`, pure function):
    - replaces every character outside an allowed URL character set with `\n`;
    - extracts matches of `/(https?|ftp):\/\/(-\.)?([^\s/?\.#-]+\.?)+(\/[^\s]*)?$/gm`;
    - normalises each match via `new URL(...).href`, dropping invalid ones.
@@ -50,21 +50,18 @@ A popup where the user enters text containing URLs. On Enter (without Shift) or 
 
 ## Known issues and observations
 
-Observed by code reading; not yet verified at runtime (Node was not installed when this was written).
+Observed by code reading; only issue 1 has been verified at runtime so far.
 
-1. **Regex anchored with `$` (multiline)**: a URL only matches if it extends to the end of a line, so several URLs on one line separated by spaces probably yield only the last one.
+1. **Regex anchored with `$` (multiline)**: a URL only matches if it extends to the end of a line, so several URLs on one line separated by spaces yield only the last one (verified: `a https://one.com b https://two.com` gives only `https://two.com/`).
 2. **Regex backtracking risk**: the nested quantifier `([^\s/?\.#-]+\.?)+` can backtrack catastrophically on long non-matching input; the popup could hang.
-3. **Dead check**: `if (urls === null)` can never be true; with no URLs found the popup closes silently with no feedback.
+3. **No feedback**: with no URLs found the popup closes silently.
 4. **Duplicates**: the same URL listed twice opens two tabs.
 5. **`ftp://`** is matched, but Chrome cannot open FTP; such tabs may fail.
 6. **Error handling**: `alert(e)` in a popup around a call that does not throw synchronously for bad URLs; failures are not surfaced.
 7. **Enter key handler** is on `document` and does not `preventDefault`; it also fires when the button has focus (harmless today because the popup closes).
-8. **Globals**: module-scope `var` variables, script not an ES module (no `import`/`export`).
-9. **Bootstrap JS bundle** is loaded but unused (only CSS is needed); both files are vendored and committed.
-10. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-11. **Build output is committed**; easy to forget to rebuild.
-12. README has no screenshots or store-listing text.
-13. Accessibility/UX: no label on the textarea, no placeholder or hint, no keyboard hint for Shift+Enter.
+8. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
+9. README has no screenshots or store-listing text.
+10. Accessibility/UX: no label on the textarea, no placeholder or hint, no keyboard hint for Shift+Enter.
 
 ## Open decisions (to be discussed step by step)
 

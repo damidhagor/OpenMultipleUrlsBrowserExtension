@@ -4,7 +4,8 @@ Broad project ideas, small and urgent items, and long-running todos to revisit o
 
 ## Roadmap (to be discussed step by step, no decisions made yet)
 
-- Migrate to a plain HTML/CSS/JS extension with no npm, Node, bundler or TypeScript on the dev machine (decided 2026-10-19): ES modules loaded directly by the popup, no build step, the `extension/` folder is what gets loaded and zipped (e.g. `Compress-Archive`). Includes dropping `package.json`, `package-lock.json`, `tsconfig.json`, `node_modules` and the committed build output, and replacing the vendored Bootstrap with own CSS. Still open: type checking (e.g. `// @ts-check` + JSDoc in VS Code, which needs no install; `@types/chrome` is an npm package) and how to run tests without Node locally (e.g. a browser test page loaded from the unpacked extension or a throwaway `python -m http.server`; CI runners already have Node and Chrome).
+- Packaging: zip `src/` for the stores (e.g. `Compress-Archive`).
+- Tests without Node locally: a browser test page in `tests/` that imports modules from `src/`. ES modules do not load from `file://` by default, so it needs a local static server (a throwaway Docker container, since Python is not installed on the dev machine) or the browser flag `--allow-file-access-from-files` (worked with Edge headless). CI runners already have Node and Chrome.
 - Fix and cover the known issues in [docs/current-state.md](docs/current-state.md) (URL parsing first).
 - Implement the unit tests (decided: browser test page, see `AGENTS.md`); first step is splitting the URL parsing into its own module. Later and optional: Playwright end-to-end tests in Docker under `tests/e2e/`. Note that branded Chrome 137+ ignores `--load-extension`, so e2e needs bundled Chromium or Chrome for Testing and cannot cover Edge (reported by Playwright docs and web sources, not tried).
 - Linting and formatting.
