@@ -27,29 +27,24 @@ export function getUrlsFromText(text) {
 }
 
 function trimTrailing(url) {
+    const counts = { "(": 0, ")": 0, "[": 0, "]": 0 };
+    for (const char of url) {
+        if (char in counts) {
+            counts[char]++;
+        }
+    }
+
     let end = url.length;
     while (end > 0) {
         const last = url[end - 1];
         const open = BRACKET_PAIRS[last];
-        const trailing =
-            TRAILING_PUNCTUATION.includes(last) ||
-            (open !== undefined &&
-                count(url, open, end) < count(url, last, end));
-        if (!trailing) {
+        if (open !== undefined && counts[open] < counts[last]) {
+            counts[last]--;
+        } else if (!TRAILING_PUNCTUATION.includes(last)) {
             break;
         }
         end--;
     }
 
     return url.slice(0, end);
-}
-
-function count(text, char, end) {
-    let n = 0;
-    for (let i = 0; i < end; i++) {
-        if (text[i] === char) {
-            n++;
-        }
-    }
-    return n;
 }

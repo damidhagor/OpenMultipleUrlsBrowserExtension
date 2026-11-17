@@ -128,7 +128,7 @@ test.describe("getUrlsFromText finds", () => {
     test("nothing slowly in long input", () => {
         const start = Date.now();
         getUrlsFromText(
-            `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)}`,
+            `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)} https://x.example/${").".repeat(50_000)}`,
         );
         expect(Date.now() - start).toBeLessThan(100);
     });
