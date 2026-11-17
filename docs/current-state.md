@@ -57,42 +57,24 @@ every URL found is opened in its own background tab and the popup closes.
    focus the textarea.
 2. Global `keydown`: Enter without Shift triggers `openTabs()`.
 3. `getUrlsFromText(text)` (`urls.js`, pure function):
-   - replaces every character outside an allowed URL character set with `\n`;
-   - extracts matches of `/(https?|ftp):\/\/(-\.)?([^\s/?\.#-]+\.?)+(\/[^\s]*)?$/gm`;
-   - normalises each match via `new URL(...).href`, dropping invalid ones.
+   - finds every `http` or `https` URL in the text, in any letter case,
+     also several per line and with non-ASCII or IPv6 hosts;
+   - removes trailing punctuation and unbalanced closing parentheses or brackets,
+     and splits URLs separated only by a comma;
+   - normalises each URL via `new URL(...).href`, dropping invalid ones;
+   - removes URLs that are equal after normalisation, keeping the first.
 4. `openTabs()`: for each URL calls `chrome.tabs.create({ url, active: false })`, then `close()`.
 
 ## Known issues and observations
 
-Issues 1, 2, 4, 5 and 11–17 are covered by unit tests in `tests/urls.spec.js`
-(bugs as expected failures); the others are observed by code reading and unverified.
+Observed by code reading and unverified.
 
-1. **Regex anchored with `$` (multiline)**:
-   a URL only matches if it extends to the end of a line,
-   so several URLs on one line separated by spaces yield only the last one
-   and a URL followed by trailing spaces is not found at all
-   (verified: `a https://one.com b https://two.com` gives only `https://two.com/`).
-2. **Regex backtracking risk**: the nested quantifier `([^\s/?\.#-]+\.?)+`
-   can backtrack catastrophically on long non-matching input; the popup could hang.
-3. **No feedback**: with no URLs found the popup closes silently.
-4. **Duplicates**: the same URL listed twice opens two tabs.
-5. **`ftp://`** is matched, but Chrome cannot open FTP; such tabs may fail.
-6. **Error handling**: `alert(e)` in a popup around a call
+1. **No feedback**: with no URLs found the popup closes silently.
+2. **Error handling**: `alert(e)` in a popup around a call
    that does not throw synchronously for bad URLs; failures are not surfaced.
-7. **Enter key handler** is on `document` and does not `preventDefault`;
+3. **Enter key handler** is on `document` and does not `preventDefault`;
    it also fires when the button has focus (harmless today because the popup closes).
-8. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-9. README has no screenshots or store-listing text.
-10. Accessibility/UX: no label on the textarea, no placeholder or hint,
-    no keyboard hint for Shift+Enter.
-11. **Hyphen in the host name**: `https://my-site.example` is not found at all.
-12. **Trailing punctuation** is kept: `https://example.com.` keeps the period,
-    `(https://example.com)` gives `https://example.com)/`,
-    likewise for `,`, `!`, `;`, `'` and Markdown links; a trailing `?` drops the URL.
-13. **Non-ASCII characters** are cut off: `https://bücher.de/` gives `https://b/`
-    and `…/wiki/Straße` gives `…/wiki/Stra`.
-14. **Uppercase scheme**: `HTTPS://EXAMPLE.COM` is not found.
-15. **Query or fragment without a path**: `https://example.com?x=1` and `https://example.com#top`
-    are not found.
-16. **IPv6 hosts**: `http://[::1]:8080/` is not found.
-17. **Scheme inside a longer scheme**: `sftp://example.com/x` opens `ftp://example.com/x`.
+4. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
+5. README has no screenshots or store-listing text.
+6. Accessibility/UX: no label on the textarea, no placeholder or hint,
+   no keyboard hint for Shift+Enter.

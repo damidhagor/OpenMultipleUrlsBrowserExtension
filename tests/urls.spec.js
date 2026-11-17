@@ -40,6 +40,81 @@ test.describe("getUrlsFromText finds", () => {
         ).toEqual(["https://example.com/", "https://example.org/"]);
     });
 
+    test("several URLs on one line", () => {
+        expect(
+            getUrlsFromText(
+                "a https://one.example b https://two.example\thttps://three.example\u00a0https://four.example",
+            ),
+        ).toEqual([
+            "https://one.example/",
+            "https://two.example/",
+            "https://three.example/",
+            "https://four.example/",
+        ]);
+    });
+
+    test("URLs separated by commas", () => {
+        expect(
+            getUrlsFromText("https://one.example,https://two.example/a,b"),
+        ).toEqual(["https://one.example/", "https://two.example/a,b"]);
+    });
+
+    test("URLs with surrounding whitespace", () => {
+        expect(getUrlsFromText("   https://example.com   ")).toEqual([
+            "https://example.com/",
+        ]);
+    });
+
+    test("a query or fragment without a path", () => {
+        expect(
+            getUrlsFromText("https://example.com?x=1\nhttps://example.com#top"),
+        ).toEqual(["https://example.com/?x=1", "https://example.com/#top"]);
+    });
+
+    test("each URL only once, keeping the first occurrence", () => {
+        const text = [
+            "https://one.example",
+            "https://two.example",
+            "https://one.example/",
+            "https://One.Example:443/",
+            "HTTPS://ONE.EXAMPLE",
+        ].join("\n");
+        expect(getUrlsFromText(text)).toEqual([
+            "https://one.example/",
+            "https://two.example/",
+        ]);
+    });
+
+    test("URLs that differ after normalisation as different URLs", () => {
+        const text = [
+            "https://example.com/a",
+            "https://example.com/a/",
+            "https://example.com/A",
+            "https://example.com/a#x",
+            "https://example.com/a#y",
+            "https://example.com/a?",
+            "https://example.com/a?q=1",
+            "https://example.com/a?Q=1",
+            "http://example.com/a",
+            "https://www.example.com/a",
+            "https://example.com:8443/a",
+            "https://user@example.com/a",
+        ].join("\n");
+        expect(getUrlsFromText(text)).toEqual([
+            "https://example.com/a",
+            "https://example.com/a/",
+            "https://example.com/A",
+            "https://example.com/a#x",
+            "https://example.com/a#y",
+            "https://example.com/a?q=1",
+            "https://example.com/a?Q=1",
+            "http://example.com/a",
+            "https://www.example.com/a",
+            "https://example.com:8443/a",
+            "https://user@example.com/a",
+        ]);
+    });
+
     test("many URLs quickly", () => {
         const urls = Array.from(
             { length: 1000 },
@@ -47,6 +122,14 @@ test.describe("getUrlsFromText finds", () => {
         );
         const start = Date.now();
         expect(getUrlsFromText(urls.join("\n"))).toEqual(urls);
+        expect(Date.now() - start).toBeLessThan(100);
+    });
+
+    test("nothing slowly in long input", () => {
+        const start = Date.now();
+        getUrlsFromText(
+            `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)}`,
+        );
         expect(Date.now() - start).toBeLessThan(100);
     });
 });
@@ -59,6 +142,7 @@ test.describe("getUrlsFromText keeps", () => {
             "https://example.com/s?q=a+b&x=%2F&y=",
             "https://example.com/#/route?x=1",
             "https://example.com/a%20b",
+            "https://example.com/r?to=https://other.example/x",
         ].join("\n");
         expect(getUrlsFromText(text)).toEqual([
             "https://example.com/a/b?x=1&y=2#top",
@@ -66,6 +150,7 @@ test.describe("getUrlsFromText keeps", () => {
             "https://example.com/s?q=a+b&x=%2F&y=",
             "https://example.com/#/route?x=1",
             "https://example.com/a%20b",
+            "https://example.com/r?to=https://other.example/x",
         ]);
     });
 
@@ -88,6 +173,29 @@ test.describe("getUrlsFromText keeps", () => {
         ]);
     });
 
+    test("hosts with a hyphen, non-ASCII and IPv6 hosts", () => {
+        const text = [
+            "https://my-site.example",
+            "https://xn--caf-dma.example/",
+            "https://bücher.de/",
+            "http://[::1]:8080/",
+            "http://[2001:db8::1]/",
+        ].join("\n");
+        expect(getUrlsFromText(text)).toEqual([
+            "https://my-site.example/",
+            "https://xn--caf-dma.example/",
+            "https://xn--bcher-kva.de/",
+            "http://[::1]:8080/",
+            "http://[2001:db8::1]/",
+        ]);
+    });
+
+    test("non-ASCII paths", () => {
+        expect(getUrlsFromText("https://de.wikipedia.org/wiki/Straße")).toEqual(
+            ["https://de.wikipedia.org/wiki/Stra%C3%9Fe"],
+        );
+    });
+
     test("parentheses that belong to the URL", () => {
         expect(
             getUrlsFromText("https://en.wikipedia.org/wiki/Foo_(bar)"),
@@ -108,7 +216,7 @@ test.describe("getUrlsFromText normalises", () => {
             "http://example.com:80/",
             "http://localhost",
             "http://localhost:3000",
-            "https://example.com/?",
+            "HTTPS://EXAMPLE.ORG",
         ].join("\n");
         expect(getUrlsFromText(text)).toEqual([
             "https://example.com/Path",
@@ -116,7 +224,7 @@ test.describe("getUrlsFromText normalises", () => {
             "http://example.com/",
             "http://localhost/",
             "http://localhost:3000/",
-            "https://example.com/?",
+            "https://example.org/",
         ]);
     });
 });
@@ -143,6 +251,33 @@ test.describe("getUrlsFromText strips", () => {
         ]);
     });
 
+    test("trailing punctuation and enclosing parentheses", () => {
+        const text = [
+            "see https://one.example.",
+            "(https://two.example)",
+            "https://three.example,",
+            "https://four.example!",
+            "https://five.example;",
+            "'https://six.example'",
+            "https://seven.example?",
+            "[x](https://eight.example/a)",
+            "(see https://en.wikipedia.org/wiki/Foo_(bar)).",
+            "https://nine.example/?",
+        ].join("\n");
+        expect(getUrlsFromText(text)).toEqual([
+            "https://one.example/",
+            "https://two.example/",
+            "https://three.example/",
+            "https://four.example/",
+            "https://five.example/",
+            "https://six.example/",
+            "https://seven.example/",
+            "https://eight.example/a",
+            "https://en.wikipedia.org/wiki/Foo_(bar)",
+            "https://nine.example/",
+        ]);
+    });
+
     test("a trailing colon or full-width period", () => {
         expect(
             getUrlsFromText("https://one.example:\nhttps://two.example\u3002"),
@@ -163,6 +298,9 @@ test.describe("getUrlsFromText ignores", () => {
             "wss://example.com/",
             "ftps://example.com/",
             "www.example.com",
+            "ftp://example.com/file",
+            "sftp://example.com/x",
+            "xhttps://example.com/",
         ].join("\n");
         expect(getUrlsFromText(text)).toEqual([]);
     });
@@ -173,128 +311,5 @@ test.describe("getUrlsFromText ignores", () => {
                 "https://\nhttps://example.com:99999/\nhttp://999.1.1.1/",
             ),
         ).toEqual([]);
-    });
-});
-
-test.describe("getUrlsFromText known issues", () => {
-    test("finds several URLs on one line", () => {
-        // Known issue 1: the regex is anchored to the end of the line.
-        test.fail();
-        expect(
-            getUrlsFromText("a https://one.example b https://two.example"),
-        ).toEqual(["https://one.example/", "https://two.example/"]);
-    });
-
-    test("finds URLs with surrounding whitespace", () => {
-        // Known issue 1.
-        test.fail();
-        expect(getUrlsFromText("   https://example.com   ")).toEqual([
-            "https://example.com/",
-        ]);
-    });
-
-    test("parses long input without URLs quickly", () => {
-        // Known issue 2: the nested quantifier backtracks exponentially.
-        test.fail();
-        const start = Date.now();
-        getUrlsFromText(`https://${"a".repeat(25)} x`);
-        expect(Date.now() - start).toBeLessThan(100);
-    });
-
-    test("currently returns duplicates", () => {
-        // Known issue 4, also after normalisation.
-        const text =
-            "https://example.com\nhttps://example.com\nhttps://example.com/\nhttps://Example.com";
-        expect(getUrlsFromText(text)).toEqual([
-            "https://example.com/",
-            "https://example.com/",
-            "https://example.com/",
-            "https://example.com/",
-        ]);
-    });
-
-    test("currently matches ftp URLs", () => {
-        // Known issue 5.
-        expect(getUrlsFromText("ftp://example.com/file")).toEqual([
-            "ftp://example.com/file",
-        ]);
-    });
-
-    test("finds hosts with a hyphen", () => {
-        // Known issue 11.
-        test.fail();
-        expect(
-            getUrlsFromText(
-                "https://my-site.example\nhttps://xn--bcher-kva.de/",
-            ),
-        ).toEqual(["https://my-site.example/", "https://xn--bcher-kva.de/"]);
-    });
-
-    test("drops trailing punctuation and enclosing parentheses", () => {
-        // Known issue 12.
-        test.fail();
-        const text = [
-            "see https://one.example.",
-            "(https://two.example)",
-            "https://three.example,",
-            "https://four.example!",
-            "https://five.example;",
-            "'https://six.example'",
-            "https://seven.example?",
-            "[x](https://eight.example/a)",
-        ].join("\n");
-        expect(getUrlsFromText(text)).toEqual([
-            "https://one.example/",
-            "https://two.example/",
-            "https://three.example/",
-            "https://four.example/",
-            "https://five.example/",
-            "https://six.example/",
-            "https://seven.example/",
-            "https://eight.example/a",
-        ]);
-    });
-
-    test("keeps non-ASCII hosts and paths", () => {
-        // Known issue 13.
-        test.fail();
-        expect(
-            getUrlsFromText(
-                "https://bücher.de/\nhttps://de.wikipedia.org/wiki/Straße",
-            ),
-        ).toEqual([
-            "https://xn--bcher-kva.de/",
-            "https://de.wikipedia.org/wiki/Stra%C3%9Fe",
-        ]);
-    });
-
-    test("accepts an uppercase scheme", () => {
-        // Known issue 14.
-        test.fail();
-        expect(getUrlsFromText("HTTPS://EXAMPLE.COM")).toEqual([
-            "https://example.com/",
-        ]);
-    });
-
-    test("finds a query or fragment without a path", () => {
-        // Known issue 15.
-        test.fail();
-        expect(
-            getUrlsFromText("https://example.com?x=1\nhttps://example.com#top"),
-        ).toEqual(["https://example.com/?x=1", "https://example.com/#top"]);
-    });
-
-    test("finds IPv6 hosts", () => {
-        // Known issue 16.
-        test.fail();
-        expect(
-            getUrlsFromText("http://[::1]:8080/\nhttp://[2001:db8::1]/"),
-        ).toEqual(["http://[::1]:8080/", "http://[2001:db8::1]/"]);
-    });
-
-    test("does not turn sftp URLs into ftp URLs", () => {
-        // Known issue 17.
-        test.fail();
-        expect(getUrlsFromText("sftp://example.com/x")).toEqual([]);
     });
 });
