@@ -37,6 +37,19 @@ test("Enter opens the URLs", async ({ openedUrls, page }) => {
     await expect.poll(() => openedUrls()).toEqual(["http://one.example/"]);
 });
 
+test("Enter on the focused button opens each URL once", async ({
+    newTabs,
+    openedUrls,
+    page,
+}) => {
+    await submit(page, "http://one.example", async (p) => {
+        await p.locator("#openBtn").focus();
+        await p.keyboard.press("Enter");
+    });
+    await expect.poll(() => openedUrls()).toEqual(["http://one.example/"]);
+    expect(await newTabs()).toHaveLength(1);
+});
+
 test("Shift+Enter adds a line instead of opening the URLs", async ({
     newTabs,
     page,
@@ -45,6 +58,32 @@ test("Shift+Enter adds a line instead of opening the URLs", async ({
     await page.locator("#input").fill("http://one.example");
     await page.locator("#input").press("Shift+Enter");
     await expect(page.locator("#input")).toHaveValue("http://one.example\n");
+    expect(page.isClosed()).toBe(false);
+    expect(await newTabs()).toEqual([]);
+});
+
+for (const modifier of ["Control", "Alt", "Meta"]) {
+    test(`${modifier}+Enter does not open the URLs`, async ({
+        newTabs,
+        page,
+    }) => {
+        await page.goto(popupUrl);
+        await page.locator("#input").fill("http://one.example");
+        await page.locator("#input").press(`${modifier}+Enter`);
+        expect(page.isClosed()).toBe(false);
+        expect(await newTabs()).toEqual([]);
+    });
+}
+
+test("Enter that confirms input method text does not open the URLs", async ({
+    newTabs,
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await page.locator("#input").fill("http://one.example");
+    await page
+        .locator("#input")
+        .dispatchEvent("keydown", { key: "Enter", isComposing: true });
     expect(page.isClosed()).toBe(false);
     expect(await newTabs()).toEqual([]);
 });

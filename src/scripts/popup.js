@@ -4,10 +4,19 @@ const input = document.getElementById("input");
 const openBtn = document.getElementById("openBtn");
 
 openBtn.addEventListener("click", openTabs);
-document.addEventListener("keydown", (event) => {
-    if (!event.shiftKey && event.key === "Enter") {
-        openTabs();
+input.addEventListener("keydown", (event) => {
+    if (
+        event.key !== "Enter" ||
+        event.isComposing ||
+        event.shiftKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey
+    ) {
+        return;
     }
+    event.preventDefault();
+    openTabs();
 });
 
 input.focus();

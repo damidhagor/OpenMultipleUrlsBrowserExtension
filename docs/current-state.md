@@ -55,7 +55,8 @@ every URL found is opened in its own background tab and the popup closes.
 
 1. On load (module scripts are deferred): grab `#input` and `#openBtn`, attach click handler,
    focus the textarea.
-2. Global `keydown`: Enter without Shift triggers `openTabs()`.
+2. `keydown` on the textarea: plain Enter (no Shift, Ctrl, Alt or Meta, not while an input method
+   is composing) triggers `openTabs()` instead of inserting a line; Shift+Enter inserts a line.
 3. `getUrlsFromText(text)` (`urls.js`, pure function):
    - finds every `http` or `https` URL in the text, in any letter case,
      also several per line and with non-ASCII or IPv6 hosts;
@@ -72,9 +73,7 @@ Observed by code reading; issue 1 is confirmed by an end-to-end test.
 1. **No feedback**: with no URLs found the popup closes silently.
 2. **Error handling**: `alert(e)` in a popup around a call
    that does not throw synchronously for bad URLs; failures are not surfaced.
-3. **Enter key handler** is on `document` and does not `preventDefault`;
-   it also fires when the button has focus (harmless today because the popup closes).
-4. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-5. README has no screenshots or store-listing text.
-6. Accessibility/UX: no label on the textarea, no placeholder or hint,
+3. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
+4. README has no screenshots or store-listing text.
+5. Accessibility/UX: no label on the textarea, no placeholder or hint,
    no keyboard hint for Shift+Enter.
