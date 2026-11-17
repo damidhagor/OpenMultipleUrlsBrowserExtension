@@ -74,6 +74,11 @@ Observed by code reading; issue 1 is confirmed by an end-to-end test.
 2. **Error handling**: `alert(e)` in a popup around a call
    that does not throw synchronously for bad URLs; failures are not surfaced.
 3. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-4. README has no screenshots or store-listing text.
-5. Accessibility/UX: no label on the textarea, no placeholder or hint,
+4. **Tab order**: `chrome.tabs.create` is not awaited, so the input order of the tabs
+   is likely but not guaranteed; the tests cannot check it without the `tabs` permission.
+   Tabs open at the end of the window; open whether they should open after the current tab.
+   Awaiting each tab keeps the popup open until all tabs exist,
+   so decide together with issues 1–3.
+5. README has no screenshots or store-listing text.
+6. Accessibility/UX: no label on the textarea, no placeholder or hint,
    no keyboard hint for Shift+Enter.
