@@ -93,8 +93,10 @@ When bumping Playwright, bump the image tag to the same version.
 ## Testing
 
 - **Playwright** runs all tests in one test run:
-  unit tests for pure logic and, later, a few end-to-end tests
+  unit tests for pure logic and a few end-to-end tests
   that load `src/` as an unpacked extension in Playwright's bundled Chromium.
+- End-to-end tests use `http://` URLs on `.example` hosts;
+  every host resolves to a local test server, so opened tabs never reach the internet.
 - Known bugs are covered by tests marked `test.fail()` that state the intended behaviour;
   remove the marker when fixing the bug.
 - Branded Edge and Chrome cannot load extensions under automation,

@@ -1,0 +1,59 @@
+import { expect, popupUrl, test } from "./extension.js";
+
+async function submit(page, text, action) {
+    await page.goto(popupUrl);
+    await page.locator("#input").fill(text);
+    const closed = page.waitForEvent("close");
+    // The popup may close before the action returns.
+    await action(page).catch((error) => {
+        if (!page.isClosed()) throw error;
+    });
+    await closed;
+}
+
+test("the popup focuses the input", async ({ page }) => {
+    await page.goto(popupUrl);
+    await expect(page.locator("#input")).toBeFocused();
+    await expect(page.locator("#openBtn")).toHaveText("Open Tabs");
+});
+
+test("the button opens every URL in a background tab and closes the popup", async ({
+    newTabs,
+    openedUrls,
+    page,
+}) => {
+    await submit(page, "http://one.example\nsee http://two.example/a", (p) =>
+        p.locator("#openBtn").click(),
+    );
+    const tabs = await newTabs();
+    expect(tabs.map((tab) => tab.active)).toEqual([false, false]);
+    await expect
+        .poll(() => openedUrls().toSorted())
+        .toEqual(["http://one.example/", "http://two.example/a"]);
+});
+
+test("Enter opens the URLs", async ({ openedUrls, page }) => {
+    await submit(page, "http://one.example", (p) => p.keyboard.press("Enter"));
+    await expect.poll(() => openedUrls()).toEqual(["http://one.example/"]);
+});
+
+test("Shift+Enter adds a line instead of opening the URLs", async ({
+    newTabs,
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await page.locator("#input").fill("http://one.example");
+    await page.locator("#input").press("Shift+Enter");
+    await expect(page.locator("#input")).toHaveValue("http://one.example\n");
+    expect(page.isClosed()).toBe(false);
+    expect(await newTabs()).toEqual([]);
+});
+
+test("currently closes without feedback when no URL is found", async ({
+    newTabs,
+    page,
+}) => {
+    // Known issue 1.
+    await submit(page, "no urls here", (p) => p.locator("#openBtn").click());
+    expect(await newTabs()).toEqual([]);
+});

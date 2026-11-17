@@ -15,6 +15,7 @@ An entry is not a request: do not start on it unless asked.
   (which stores, visibility options, listing assets, privacy disclosures).
 - CI: GitHub Actions for test and lint (use `biome ci` for the lint step),
   following the CI security rules in `AGENTS.md`.
+  Open: how test results are reported (Playwright reporter, artifacts on failure).
 - Release and publish workflow.
   Open: whether the Chrome Web Store and Edge Add-ons APIs can be used
   without stored long-lived secrets.
@@ -24,12 +25,6 @@ An entry is not a request: do not start on it unless asked.
 
 ## Work
 
-- Fix and cover the known issues in [docs/current-state.md](docs/current-state.md)
-  (URL parsing first).
-- End-to-end tests in the Playwright project:
-  load `src/` as an unpacked extension in bundled Chromium (persistent context),
-  open `popup.html`, enter URLs, and check the opened tabs.
-  Branded Chrome 137+ ignores `--load-extension`, so this cannot cover Edge or branded Chrome
-  (reported by Playwright docs and web sources, not tried).
+- Fix and cover the known issues in [docs/current-state.md](docs/current-state.md).
 - Modernise the extension to current Chrome/Edge extension best practices
   (manifest fields, i18n, accessibility, permissions review).

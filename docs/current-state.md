@@ -38,7 +38,7 @@ every URL found is opened in its own background tab and the popup closes.
 | Build | none; `src/` is the extension root |
 | Dependencies | none |
 | Lint / format | Biome (npm, run in Docker), see `AGENTS.md` |
-| Tests | Playwright (npm, run in Docker): unit tests for `getUrlsFromText`, no end-to-end tests yet |
+| Tests | Playwright (npm, run in Docker): unit tests for `getUrlsFromText`, end-to-end tests for the popup |
 | CI | none |
 | Store listing | none (never published through this repo) |
 
@@ -67,7 +67,7 @@ every URL found is opened in its own background tab and the popup closes.
 
 ## Known issues and observations
 
-Observed by code reading and unverified.
+Observed by code reading; issue 1 is confirmed by an end-to-end test.
 
 1. **No feedback**: with no URLs found the popup closes silently.
 2. **Error handling**: `alert(e)` in a popup around a call
