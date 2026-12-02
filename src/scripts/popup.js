@@ -11,7 +11,10 @@ const openBtn = document.getElementById("openBtn");
 let opening = false;
 
 openBtn.addEventListener("click", openTabs);
-input.addEventListener("input", clearStatus);
+input.addEventListener("input", () => {
+    clearStatus();
+    updateOpenButton();
+});
 failuresBtn.addEventListener("click", () => failuresDialog.showModal());
 input.addEventListener("keydown", (event) => {
     if (
@@ -28,7 +31,17 @@ input.addEventListener("keydown", (event) => {
     openTabs();
 });
 
+updateOpenButton();
 input.focus();
+
+function updateOpenButton() {
+    const count = getUrlsFromText(input.value).length;
+    openBtn.disabled = count === 0;
+    openBtn.textContent =
+        count === 0
+            ? "No URLs found"
+            : `Open ${count} ${count === 1 ? "Tab" : "Tabs"}`;
+}
 
 async function openTabs() {
     if (opening) {

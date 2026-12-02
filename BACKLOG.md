@@ -32,8 +32,6 @@ Proposals from the first discussion in brackets.
 - Tab placement: end of the window or after the current tab
   (proposal: after the current tab, in input order;
   verify that the current tab's index needs no `tabs` permission).
-- Optional: live count of found URLs while typing and a matching button label;
-  the user would then disable the button while no URL is found.
 
 ## Work
 

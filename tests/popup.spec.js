@@ -14,7 +14,7 @@ async function submit(page, text, action) {
 test("the popup focuses the input", async ({ page }) => {
     await page.goto(popupUrl);
     await expect(page.locator("#input")).toBeFocused();
-    await expect(page.locator("#openBtn")).toHaveText("Open Tabs");
+    await expect(page.locator("#openBtn")).toHaveText("No URLs found");
 });
 
 test("the button opens every URL in a background tab and closes the popup", async ({
@@ -88,14 +88,28 @@ test("Enter that confirms input method text does not open the URLs", async ({
     expect(await newTabs()).toEqual([]);
 });
 
-test("nothing happens when no URL is found", async ({ newTabs, page }) => {
+test("the button shows the number of URLs and is disabled without any", async ({
+    newTabs,
+    page,
+}) => {
     await page.goto(popupUrl);
+    const button = page.locator("#openBtn");
+    await expect(button).toHaveText("No URLs found");
+    await expect(button).toBeDisabled();
+
     await page.locator("#input").fill("no urls here");
-    await page.locator("#openBtn").click();
-    await expect(page.locator("#failuresBtn")).toBeHidden();
-    await expect(page.locator("#input")).toHaveValue("no urls here");
+    await expect(button).toBeDisabled();
+    await page.locator("#input").press("Enter");
     expect(page.isClosed()).toBe(false);
     expect(await newTabs()).toEqual([]);
+
+    await page.locator("#input").fill("http://a.example");
+    await expect(button).toHaveText("Open 1 Tab");
+    await expect(button).toBeEnabled();
+    await page
+        .locator("#input")
+        .fill("http://a.example http://a.example http://b.example");
+    await expect(button).toHaveText("Open 2 Tabs");
 });
 
 // Replaces chrome.tabs.create in the popup: URLs containing a marker reject.

@@ -14,9 +14,9 @@
 ## Purpose
 
 A popup where the user enters text containing URLs.
-On Enter (without Shift) or a click on **Open Tabs**,
+On Enter (without Shift) or a click on **Open N Tabs** (disabled while no URL is found),
 every URL found is opened in its own background tab and the popup closes.
-If no URL is found, nothing happens; if some tabs fail to open, the popup stays open and lists them.
+If no URL is found, the button is disabled and Enter does nothing; if some tabs fail to open, the popup stays open and lists them.
 
 ## History
 
@@ -65,12 +65,15 @@ If no URL is found, nothing happens; if some tabs fail to open, the popup stays 
      and splits URLs separated only by a comma;
    - normalises each URL via `new URL(...).href`, dropping invalid ones;
    - removes URLs that are equal after normalisation, keeping the first.
-4. `openTabs()` is async and ignores calls while a previous one runs (`opening`).
+4. `updateOpenButton()` (on load and on every input) counts the URLs found:
+   the button reads "Open N Tabs" ("Open 1 Tab" for one)
+   and, without URLs, reads "No URLs found" and is disabled (grayed out, unclickable).
+5. `openTabs()` is async and ignores calls while a previous one runs (`opening`).
    If no URL is found it does nothing.
    Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
    so the tab order is guaranteed, and collects failures instead of stopping at the first.
    Without failures it calls `close()`; otherwise the popup stays open with the input kept.
-5. Failure feedback: the header has a fixed-height status slot,
+6. Failure feedback: the header has a fixed-height status slot,
    so showing it never moves the layout.
    On failures a red "N failed" button appears (`#failuresBtn`)
    and a visually hidden `role="status"` text (`#message`) says "N of M tabs failed to open."
