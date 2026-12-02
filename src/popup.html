@@ -10,7 +10,7 @@
     <body>
         <main>
             <header>
-                <h1>Open Multiple Urls</h1>
+                <h1>Open multiple URLs</h1>
 
                 <div class="status">
                     <span id="message" role="status"></span>
@@ -32,7 +32,21 @@
                 </div>
             </header>
 
-            <textarea id="input"></textarea>
+            <div class="field">
+                <textarea
+                    id="input"
+                    aria-label="Text containing URLs"
+                    aria-describedby="hint"
+                    placeholder=" "
+                ></textarea>
+                <div id="hint" class="hint">
+                    <p>Paste or enter text containing URLs.</p>
+                    <p>
+                        <kbd>Enter</kbd> Opens the tabs<br />
+                        <kbd>Shift</kbd>+<kbd>Enter</kbd> Adds a line
+                    </p>
+                </div>
+            </div>
 
             <button id="openBtn" type="button">Open Tabs</button>
         </main>

@@ -56,6 +56,8 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 
 1. On load (module scripts are deferred): grab `#input` and `#openBtn`, attach click handler,
    focus the textarea.
+   The textarea has an `aria-label` and a hint explaining Enter and Shift+Enter with keycap-styled `<kbd>` keys.
+   The hint is an element referenced by `aria-describedby`, shown only while the textarea is empty (`:placeholder-shown`).
 2. `keydown` on the textarea: plain Enter (no Shift, Ctrl, Alt or Meta, not while an input method
    is composing) triggers `openTabs()` instead of inserting a line; Shift+Enter inserts a line.
 3. `getUrlsFromText(text)` (`urls.js`, pure function):
@@ -84,11 +86,3 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
    The button opens a modal `<dialog>` with a scrollable list of URL and error text
    (built with `textContent`, wrapped, so any length fits), closed by × or Escape.
    Editing the input clears the status (`clearStatus()`).
-
-## Known issues and observations
-
-Observed by code reading.
-
-1. README has no screenshots or store-listing text.
-2. Accessibility/UX: no label on the textarea, no placeholder or hint,
-   no keyboard hint for Shift+Enter.

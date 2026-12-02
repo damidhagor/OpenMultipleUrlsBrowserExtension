@@ -17,6 +17,25 @@ test("the popup focuses the input", async ({ page }) => {
     await expect(page.locator("#openBtn")).toHaveText("No URLs found");
 });
 
+test("the input has an accessible name and a hint that disappears on input", async ({
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Open multiple URLs" }),
+    ).toBeVisible();
+    const input = page.getByRole("textbox", { name: "Text containing URLs" });
+    await expect(input).toHaveAccessibleDescription(
+        /Paste or enter text containing URLs\..*Enter.*Opens the tabs.*Shift.*Enter.*Adds a line/s,
+    );
+    const hint = page.locator("#hint");
+    await expect(hint).toBeVisible();
+    await input.fill("x");
+    await expect(hint).toBeHidden();
+    await input.fill("");
+    await expect(hint).toBeVisible();
+});
+
 test("the button opens every URL in a background tab and closes the popup", async ({
     newTabs,
     openedUrls,

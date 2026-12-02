@@ -12,7 +12,8 @@ An entry is not a request: do not start on it unless asked.
 
 - Packaging: zip `src/` for the stores (e.g. `Compress-Archive`).
 - Store publishing: private distribution via the Chrome Web Store and/or Edge Add-ons
-  (which stores, visibility options, listing assets, privacy disclosures).
+  (which stores, visibility options, privacy disclosures,
+  listing text and screenshots, which also go into the README).
 - CI: GitHub Actions for test and lint (use `biome ci` for the lint step),
   following the CI security rules in `AGENTS.md`.
   Open: how test results are reported (Playwright reporter, artifacts on failure).
@@ -25,6 +26,5 @@ An entry is not a request: do not start on it unless asked.
 
 ## Work
 
-- Fix and cover the known issues in [docs/current-state.md](docs/current-state.md).
 - Modernise the extension to current Chrome/Edge extension best practices
   (manifest fields, i18n, accessibility, permissions review).
