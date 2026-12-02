@@ -240,7 +240,7 @@ test("the popup layout does not change when tabs fail, even with huge messages",
     }).toEqual(before);
 
     await page.locator("#failuresBtn").click();
-    const dialog = await page.locator("dialog").boundingBox();
+    const dialog = await page.locator("#failuresDialog").boundingBox();
     expect(dialog.x).toBeGreaterThanOrEqual(0);
     expect(dialog.y).toBeGreaterThanOrEqual(0);
     expect(dialog.x + dialog.width).toBeLessThanOrEqual(400);
@@ -252,4 +252,56 @@ test("the popup layout does not change when tabs fail, even with huge messages",
     expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
         true,
     );
+});
+
+const manyUrls = (count) =>
+    Array.from({ length: count }, (_, index) => `http://many${index}.example`);
+
+test("up to 30 URLs open without asking", async ({ page }) => {
+    await submit(page, manyUrls(30).join("\n"), (p) =>
+        p.locator("#openBtn").click(),
+    );
+});
+
+test("more than 30 URLs ask for confirmation, cancelling keeps everything", async ({
+    newTabs,
+    page,
+}) => {
+    await page.goto(popupUrl);
+    const text = manyUrls(31).join("\n");
+    await page.locator("#input").fill(text);
+    await page.locator("#openBtn").click();
+
+    const dialog = page.getByRole("dialog", { name: "Open 31 tabs?" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
+    expect(page.isClosed()).toBe(false);
+    await expect(page.locator("#input")).toHaveValue(text);
+    expect(await newTabs()).toEqual([]);
+});
+
+test("Escape cancels the confirmation", async ({ newTabs, page }) => {
+    await page.goto(popupUrl);
+    await page.locator("#input").fill(manyUrls(31).join("\n"));
+    await page.locator("#input").press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    expect(await newTabs()).toEqual([]);
+});
+
+test("confirming opens all URLs and closes the popup", async ({
+    openedUrls,
+    page,
+}) => {
+    await submit(page, manyUrls(31).join("\n"), async (p) => {
+        await p.locator("#openBtn").click();
+        await p
+            .getByRole("dialog", { name: "Open 31 tabs?" })
+            .getByRole("button", { name: "Open 31 tabs" })
+            .click();
+    });
+    await expect.poll(async () => (await openedUrls()).length).toBe(31);
 });

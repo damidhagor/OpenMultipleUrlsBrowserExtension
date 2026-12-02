@@ -187,7 +187,7 @@ dialog form {
     gap: 0.5rem;
 }
 
-dialog form button {
+dialog .close {
     display: inline-flex;
     padding: 0.25rem;
     border-color: transparent;
@@ -195,8 +195,29 @@ dialog form button {
     color: #adb5bd;
 }
 
-dialog form button:hover {
+dialog .close:hover {
     border-color: transparent;
     background-color: #343a40;
     color: #fff;
+}
+
+dialog p {
+    margin: 0;
+}
+
+dialog .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+dialog .secondary {
+    border-color: #495057;
+    background-color: transparent;
+    color: #dee2e6;
+}
+
+dialog .secondary:hover {
+    border-color: #6c757d;
+    background-color: #343a40;
 }

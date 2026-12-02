@@ -68,7 +68,11 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 4. `updateOpenButton()` (on load and on every input) counts the URLs found:
    the button reads "Open N Tabs" ("Open 1 Tab" for one)
    and, without URLs, reads "No URLs found" and is disabled (grayed out, unclickable).
-5. `openTabs()` is async and ignores calls while a previous one runs (`opening`).
+5. Enter and the button call `requestOpen()`: above `CONFIRM_ABOVE` (30) URLs it shows a modal
+   confirmation `<dialog>` ("Open N tabs?", Cancel focused, Escape cancels);
+   the limit is soft, confirming opens all.
+   Tabs open in the current window at the end of the tab strip (by design).
+   `openTabs()` is async and ignores calls while a previous one runs (`opening`).
    If no URL is found it does nothing.
    Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
    so the tab order is guaranteed, and collects failures instead of stopping at the first.
@@ -85,8 +89,6 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 
 Observed by code reading.
 
-1. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-2. Tabs open at the end of the window.
-3. README has no screenshots or store-listing text.
-4. Accessibility/UX: no label on the textarea, no placeholder or hint,
+1. README has no screenshots or store-listing text.
+2. Accessibility/UX: no label on the textarea, no placeholder or hint,
    no keyboard hint for Shift+Enter.

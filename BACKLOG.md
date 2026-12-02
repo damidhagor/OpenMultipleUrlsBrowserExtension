@@ -23,16 +23,6 @@ An entry is not a request: do not start on it unless asked.
   (OIDC instead of stored keys, manual publish dispatch).
 - Development flow: branching, releases, versioning.
 
-### Popup behaviour
-
-Proposals from the first discussion in brackets.
-
-- Many URLs: confirmation, hard limit or nothing
-  (proposal: confirm in the popup above a threshold, e.g. 20).
-- Tab placement: end of the window or after the current tab
-  (proposal: after the current tab, in input order;
-  verify that the current tab's index needs no `tabs` permission).
-
 ## Work
 
 - Fix and cover the known issues in [docs/current-state.md](docs/current-state.md).

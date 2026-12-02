@@ -7,10 +7,21 @@ const failuresLabel = document.getElementById("failuresLabel");
 const failuresDialog = document.getElementById("failuresDialog");
 const failuresList = document.getElementById("failuresList");
 const openBtn = document.getElementById("openBtn");
+const confirmDialog = document.getElementById("confirmDialog");
+const confirmTitle = document.getElementById("confirmTitle");
+const confirmBtn = document.getElementById("confirmBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+const CONFIRM_ABOVE = 30;
 
 let opening = false;
 
-openBtn.addEventListener("click", openTabs);
+openBtn.addEventListener("click", requestOpen);
+cancelBtn.addEventListener("click", () => confirmDialog.close());
+confirmBtn.addEventListener("click", () => {
+    confirmDialog.close();
+    openTabs();
+});
 input.addEventListener("input", () => {
     clearStatus();
     updateOpenButton();
@@ -28,7 +39,7 @@ input.addEventListener("keydown", (event) => {
         return;
     }
     event.preventDefault();
-    openTabs();
+    requestOpen();
 });
 
 updateOpenButton();
@@ -41,6 +52,21 @@ function updateOpenButton() {
         count === 0
             ? "No URLs found"
             : `Open ${count} ${count === 1 ? "Tab" : "Tabs"}`;
+}
+
+function requestOpen() {
+    if (opening) {
+        return;
+    }
+
+    const count = getUrlsFromText(input.value).length;
+    if (count > CONFIRM_ABOVE) {
+        confirmTitle.textContent = `Open ${count} tabs?`;
+        confirmBtn.textContent = `Open ${count} tabs`;
+        confirmDialog.showModal();
+    } else {
+        openTabs();
+    }
 }
 
 async function openTabs() {

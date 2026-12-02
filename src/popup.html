@@ -40,7 +40,7 @@
         <dialog id="failuresDialog" aria-labelledby="failuresTitle">
             <form method="dialog">
                 <h2 id="failuresTitle">Tabs that failed to open</h2>
-                <button type="submit" aria-label="Close">
+                <button type="submit" class="close" aria-label="Close">
                     <svg
                         aria-hidden="true"
                         width="16"
@@ -56,6 +56,17 @@
                 </button>
             </form>
             <ul id="failuresList"></ul>
+        </dialog>
+
+        <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+            <h2 id="confirmTitle">Open many tabs?</h2>
+            <p>This may slow down your browser.</p>
+            <div class="actions">
+                <button id="cancelBtn" type="button" class="secondary" autofocus>
+                    Cancel
+                </button>
+                <button id="confirmBtn" type="button">Open tabs</button>
+            </div>
         </dialog>
     </body>
 </html>
