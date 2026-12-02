@@ -2,10 +2,17 @@ import { getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
 const message = document.getElementById("message");
+const failuresBtn = document.getElementById("failuresBtn");
+const failuresLabel = document.getElementById("failuresLabel");
+const failuresDialog = document.getElementById("failuresDialog");
+const failuresList = document.getElementById("failuresList");
 const openBtn = document.getElementById("openBtn");
 
+let opening = false;
+
 openBtn.addEventListener("click", openTabs);
-input.addEventListener("input", clearMessage);
+input.addEventListener("input", clearStatus);
+failuresBtn.addEventListener("click", () => failuresDialog.showModal());
 input.addEventListener("keydown", (event) => {
     if (
         event.key !== "Enter" ||
@@ -23,36 +30,61 @@ input.addEventListener("keydown", (event) => {
 
 input.focus();
 
-function openTabs() {
-    const urls = getUrlsFromText(input.value);
-    if (urls.length === 0) {
-        showMessage("No URLs found.", "info");
+async function openTabs() {
+    if (opening) {
         return;
     }
 
+    const urls = getUrlsFromText(input.value);
+    if (urls.length === 0) {
+        return;
+    }
+
+    opening = true;
+    const failures = [];
     for (const url of urls) {
-        createTab(url);
+        try {
+            await chrome.tabs.create({ url, active: false });
+        } catch (error) {
+            failures.push({ url, error: errorText(error) });
+        }
     }
-    close();
+    opening = false;
+
+    if (failures.length === 0) {
+        close();
+    } else {
+        showFailures(failures, urls.length);
+    }
 }
 
-function showMessage(text, kind) {
-    message.textContent = text;
-    message.dataset.kind = kind;
+function errorText(error) {
+    return error instanceof Error ? error.message : String(error);
 }
 
-function clearMessage() {
+function showFailures(failures, total) {
+    clearStatus();
+    // The visible button carries the count; this text is for screen readers.
+    message.textContent = `${failures.length} of ${total} tabs failed to open.`;
+    failuresLabel.textContent = `${failures.length} failed`;
+    failuresBtn.hidden = false;
+
+    failuresList.replaceChildren(
+        ...failures.map(({ url, error }) => {
+            const item = document.createElement("li");
+            const urlText = document.createElement("span");
+            urlText.className = "url";
+            urlText.textContent = url;
+            const errorMessage = document.createElement("span");
+            errorMessage.className = "error";
+            errorMessage.textContent = error;
+            item.append(urlText, errorMessage);
+            return item;
+        }),
+    );
+}
+
+function clearStatus() {
     message.textContent = "";
-    delete message.dataset.kind;
-}
-
-function createTab(url, active = false) {
-    try {
-        chrome.tabs.create({
-            url: url,
-            active: active,
-        });
-    } catch (e) {
-        alert(e);
-    }
+    failuresBtn.hidden = true;
 }

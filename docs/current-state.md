@@ -16,7 +16,7 @@
 A popup where the user enters text containing URLs.
 On Enter (without Shift) or a click on **Open Tabs**,
 every URL found is opened in its own background tab and the popup closes.
-If no URL is found, the popup stays open and shows a message.
+If no URL is found, nothing happens; if some tabs fail to open, the popup stays open and lists them.
 
 ## History
 
@@ -65,22 +65,25 @@ If no URL is found, the popup stays open and shows a message.
      and splits URLs separated only by a comma;
    - normalises each URL via `new URL(...).href`, dropping invalid ones;
    - removes URLs that are equal after normalisation, keeping the first.
-4. `openTabs()`: if no URL is found, shows "No URLs found." in the message line and returns;
-   otherwise for each URL calls `chrome.tabs.create({ url, active: false })`, then `close()`.
-5. Message line (`#message`, `role="status"` so screen readers announce it):
-   `showMessage(text, kind)` with kind `info` or `error` (error in red; the wording must say so too),
-   cleared by `clearMessage()` whenever the input is edited.
+4. `openTabs()` is async and ignores calls while a previous one runs (`opening`).
+   If no URL is found it does nothing.
+   Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
+   so the tab order is guaranteed, and collects failures instead of stopping at the first.
+   Without failures it calls `close()`; otherwise the popup stays open with the input kept.
+5. Failure feedback: the header has a fixed-height status slot,
+   so showing it never moves the layout.
+   On failures a red "N failed" button appears (`#failuresBtn`)
+   and a visually hidden `role="status"` text (`#message`) says "N of M tabs failed to open."
+   The button opens a modal `<dialog>` with a scrollable list of URL and error text
+   (built with `textContent`, wrapped, so any length fits), closed by × or Escape.
+   Editing the input clears the status (`clearStatus()`).
 
 ## Known issues and observations
 
 Observed by code reading.
 
-1. **Error handling**: `alert(e)` in a popup around a call
-   that does not throw synchronously for bad URLs; failures are not surfaced.
-2. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-3. **Tab order**: `chrome.tabs.create` is not awaited, so the input order of the tabs
-   is likely but not guaranteed; the tests cannot check it without the `tabs` permission.
-   Tabs open at the end of the window.
-4. README has no screenshots or store-listing text.
-5. Accessibility/UX: no label on the textarea, no placeholder or hint,
+1. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
+2. Tabs open at the end of the window.
+3. README has no screenshots or store-listing text.
+4. Accessibility/UX: no label on the textarea, no placeholder or hint,
    no keyboard hint for Shift+Enter.

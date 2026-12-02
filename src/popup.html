@@ -9,13 +9,53 @@
 
     <body>
         <main>
-            <h1>Open Multiple Urls</h1>
+            <header>
+                <h1>Open Multiple Urls</h1>
+
+                <div class="status">
+                    <span id="message" role="status"></span>
+                    <button id="failuresBtn" type="button" hidden>
+                        <svg
+                            aria-hidden="true"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 16 16"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M8 1 .5 14.5h15L8 1Zm-.75 5h1.5v4.5h-1.5V6Zm0 5.75h1.5v1.5h-1.5v-1.5Z"
+                                fill-rule="evenodd"
+                            />
+                        </svg>
+                        <span id="failuresLabel"></span>
+                    </button>
+                </div>
+            </header>
 
             <textarea id="input"></textarea>
 
-            <p id="message" role="status"></p>
-
             <button id="openBtn" type="button">Open Tabs</button>
         </main>
+
+        <dialog id="failuresDialog" aria-labelledby="failuresTitle">
+            <form method="dialog">
+                <h2 id="failuresTitle">Tabs that failed to open</h2>
+                <button type="submit" aria-label="Close">
+                    <svg
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                    >
+                        <path d="m3 3 10 10M13 3 3 13" />
+                    </svg>
+                </button>
+            </form>
+            <ul id="failuresList"></ul>
+        </dialog>
     </body>
 </html>

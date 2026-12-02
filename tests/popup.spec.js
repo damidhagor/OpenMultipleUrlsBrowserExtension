@@ -88,24 +88,154 @@ test("Enter that confirms input method text does not open the URLs", async ({
     expect(await newTabs()).toEqual([]);
 });
 
-test("the popup stays open with a message when no URL is found", async ({
-    newTabs,
-    page,
-}) => {
+test("nothing happens when no URL is found", async ({ newTabs, page }) => {
     await page.goto(popupUrl);
-    await expect(page.getByRole("status")).toBeEmpty();
     await page.locator("#input").fill("no urls here");
     await page.locator("#openBtn").click();
-    await expect(page.getByRole("status")).toHaveText("No URLs found.");
+    await expect(page.locator("#failuresBtn")).toBeHidden();
     await expect(page.locator("#input")).toHaveValue("no urls here");
     expect(page.isClosed()).toBe(false);
     expect(await newTabs()).toEqual([]);
 });
 
-test("editing the input clears the message", async ({ page }) => {
+// Replaces chrome.tabs.create in the popup: URLs containing a marker reject.
+async function stubTabCreation(page, { failing = [], delay = 0, error = "" }) {
+    await page.evaluate(
+        ({ failing, delay, error }) => {
+            const create = chrome.tabs.create.bind(chrome.tabs);
+            window.createCalls = [];
+            chrome.tabs.create = async (properties) => {
+                window.createCalls.push(properties.url);
+                await new Promise((resolve) => setTimeout(resolve, delay));
+                if (failing.some((marker) => properties.url.includes(marker))) {
+                    throw new Error(`Simulated failure ${error}`);
+                }
+                return create(properties);
+            };
+        },
+        { failing, delay, error },
+    );
+}
+
+test("failed tabs keep the popup open and are listed in a dialog", async ({
+    openedUrls,
+    page,
+}) => {
     await page.goto(popupUrl);
-    await page.locator("#input").press("Enter");
-    await expect(page.getByRole("status")).toHaveText("No URLs found.");
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page
+        .locator("#input")
+        .fill("http://good.example http://bad1.example http://bad2.example");
+    await page.locator("#openBtn").click();
+
+    await expect(page.locator("#failuresBtn")).toHaveText("2 failed");
+    await expect(page.getByRole("status")).toHaveText(
+        "2 of 3 tabs failed to open.",
+    );
+    await expect(page.locator("#input")).toHaveValue(
+        "http://good.example http://bad1.example http://bad2.example",
+    );
+    expect(page.isClosed()).toBe(false);
+    await expect.poll(() => openedUrls()).toEqual(["http://good.example/"]);
+
+    await page.locator("#failuresBtn").click();
+    const dialog = page.getByRole("dialog", {
+        name: "Tabs that failed to open",
+    });
+    await expect(dialog.getByRole("listitem")).toHaveText([
+        "http://bad1.example/Simulated failure ",
+        "http://bad2.example/Simulated failure ",
+    ]);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+});
+
+test("Escape closes the failures dialog", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill("http://bad.example");
+    await page.locator("#openBtn").click();
+    await page.locator("#failuresBtn").click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    expect(page.isClosed()).toBe(false);
+});
+
+test("editing the input hides the failures button", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill("http://bad.example");
+    await page.locator("#openBtn").click();
+    await expect(page.locator("#failuresBtn")).toBeVisible();
     await page.locator("#input").pressSequentially("x");
+    await expect(page.locator("#failuresBtn")).toBeHidden();
     await expect(page.getByRole("status")).toBeEmpty();
+});
+
+test("tabs are created one after another in input order, each URL once", async ({
+    openedUrls,
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { delay: 100 });
+    await page
+        .locator("#input")
+        .fill("http://one.example http://two.example http://three.example");
+    const closed = page.waitForEvent("close");
+    await page.locator("#input").press("Enter");
+    // Pressing again while the tabs are still being created must be ignored.
+    await page
+        .locator("#openBtn")
+        .click()
+        .catch(() => {});
+    await closed;
+    await expect
+        .poll(() => openedUrls().toSorted())
+        .toEqual([
+            "http://one.example/",
+            "http://three.example/",
+            "http://two.example/",
+        ]);
+});
+
+test("the popup layout does not change when tabs fail, even with huge messages", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 400, height: 300 });
+    await page.goto(popupUrl);
+    const longHost = "a".repeat(300);
+    const failing = Array.from(
+        { length: 20 },
+        (_, index) => `http://${longHost}${index}.example`,
+    );
+    await stubTabCreation(page, { failing: ["aaaa"], error: "e".repeat(2000) });
+    await page.locator("#input").fill(failing.join("\n"));
+    const before = {
+        header: await page.locator("header").boundingBox(),
+        input: await page.locator("#input").boundingBox(),
+        button: await page.locator("#openBtn").boundingBox(),
+    };
+
+    await page.locator("#openBtn").click();
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    expect({
+        header: await page.locator("header").boundingBox(),
+        input: await page.locator("#input").boundingBox(),
+        button: await page.locator("#openBtn").boundingBox(),
+    }).toEqual(before);
+
+    await page.locator("#failuresBtn").click();
+    const dialog = await page.locator("dialog").boundingBox();
+    expect(dialog.x).toBeGreaterThanOrEqual(0);
+    expect(dialog.y).toBeGreaterThanOrEqual(0);
+    expect(dialog.x + dialog.width).toBeLessThanOrEqual(400);
+    expect(dialog.y + dialog.height).toBeLessThanOrEqual(300);
+    const list = page.locator("#failuresList");
+    expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(
+        true,
+    );
+    expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+        true,
+    );
 });

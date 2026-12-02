@@ -23,15 +23,10 @@ An entry is not a request: do not start on it unless asked.
   (OIDC instead of stored keys, manual publish dispatch).
 - Development flow: branching, releases, versioning.
 
-### Popup behaviour (after the feedback mechanism exists)
+### Popup behaviour
 
-Each point builds on the in-popup feedback; proposals from the first discussion in brackets.
+Proposals from the first discussion in brackets.
 
-- When the popup closes
-  (proposal: close as now when all tabs opened; stay open with the text kept
-  when something failed; "no URL found" already stays open).
-- Await each `chrome.tabs.create` in turn, so errors can be caught and the order is guaranteed
-  (the popup script stops when the popup closes, so close only at the end).
 - Many URLs: confirmation, hard limit or nothing
   (proposal: confirm in the popup above a threshold, e.g. 20).
 - Tab placement: end of the window or after the current tab
