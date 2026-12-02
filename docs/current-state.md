@@ -46,11 +46,10 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 ## Manifest
 
 - `action.default_popup` = `popup.html`; icons 16/32/48/128.
-- `incognito: "split"`: separate extension instance in incognito
-  (only active if the user enables the extension for incognito).
-- No `permissions`, no `host_permissions`, no background service worker, no content scripts.
-- Missing optional fields: `homepage_url`, `minimum_chrome_version`, `default_title`,
-  i18n (`default_locale`/`_locales`).
+- No `incognito` key (default `spanning`): the extension only opens tabs, so it needs no separate incognito instance.
+- No `permissions`, no `host_permissions`, no background service worker, no content scripts;
+  `tests/manifest.spec.js` guards this.
+- Deliberately omitted: i18n (`default_locale`/`_locales`) and `minimum_chrome_version`.
 
 ## Behaviour (`src/scripts/popup.js`, `src/scripts/urls.js`)
 

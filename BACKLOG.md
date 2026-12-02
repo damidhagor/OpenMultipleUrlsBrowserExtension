@@ -23,8 +23,3 @@ An entry is not a request: do not start on it unless asked.
   Reference: the workflows in `F:\DiscogsApiClient\.github\workflows`
   (OIDC instead of stored keys, manual publish dispatch).
 - Development flow: branching, releases, versioning.
-
-## Work
-
-- Modernise the extension to current Chrome/Edge extension best practices
-  (manifest fields, i18n, accessibility, permissions review).
