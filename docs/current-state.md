@@ -16,6 +16,7 @@
 A popup where the user enters text containing URLs.
 On Enter (without Shift) or a click on **Open Tabs**,
 every URL found is opened in its own background tab and the popup closes.
+If no URL is found, the popup stays open and shows a message.
 
 ## History
 
@@ -64,21 +65,22 @@ every URL found is opened in its own background tab and the popup closes.
      and splits URLs separated only by a comma;
    - normalises each URL via `new URL(...).href`, dropping invalid ones;
    - removes URLs that are equal after normalisation, keeping the first.
-4. `openTabs()`: for each URL calls `chrome.tabs.create({ url, active: false })`, then `close()`.
+4. `openTabs()`: if no URL is found, shows "No URLs found." in the message line and returns;
+   otherwise for each URL calls `chrome.tabs.create({ url, active: false })`, then `close()`.
+5. Message line (`#message`, `role="status"` so screen readers announce it):
+   `showMessage(text, kind)` with kind `info` or `error` (error in red; the wording must say so too),
+   cleared by `clearMessage()` whenever the input is edited.
 
 ## Known issues and observations
 
-Observed by code reading; issue 1 is confirmed by an end-to-end test.
+Observed by code reading.
 
-1. **No feedback**: with no URLs found the popup closes silently.
-2. **Error handling**: `alert(e)` in a popup around a call
+1. **Error handling**: `alert(e)` in a popup around a call
    that does not throw synchronously for bad URLs; failures are not surfaced.
-3. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
-4. **Tab order**: `chrome.tabs.create` is not awaited, so the input order of the tabs
+2. **No tab-count safety**: pasting hundreds of URLs opens them all at once.
+3. **Tab order**: `chrome.tabs.create` is not awaited, so the input order of the tabs
    is likely but not guaranteed; the tests cannot check it without the `tabs` permission.
-   Tabs open at the end of the window; open whether they should open after the current tab.
-   Awaiting each tab keeps the popup open until all tabs exist,
-   so decide together with issues 1–3.
-5. README has no screenshots or store-listing text.
-6. Accessibility/UX: no label on the textarea, no placeholder or hint,
+   Tabs open at the end of the window.
+4. README has no screenshots or store-listing text.
+5. Accessibility/UX: no label on the textarea, no placeholder or hint,
    no keyboard hint for Shift+Enter.

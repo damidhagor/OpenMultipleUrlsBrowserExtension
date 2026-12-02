@@ -55,6 +55,19 @@ textarea:focus {
     box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
+#message {
+    margin: 0;
+}
+
+/* Stays rendered while empty so screen readers keep watching it; cancel the flex gap instead. */
+#message:empty {
+    margin-top: -0.5rem;
+}
+
+#message[data-kind="error"] {
+    color: #ea868f;
+}
+
 button {
     border: 1px solid #0d6efd;
     background-color: #0d6efd;

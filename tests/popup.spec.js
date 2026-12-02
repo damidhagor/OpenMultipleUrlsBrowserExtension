@@ -88,11 +88,24 @@ test("Enter that confirms input method text does not open the URLs", async ({
     expect(await newTabs()).toEqual([]);
 });
 
-test("currently closes without feedback when no URL is found", async ({
+test("the popup stays open with a message when no URL is found", async ({
     newTabs,
     page,
 }) => {
-    // Known issue 1.
-    await submit(page, "no urls here", (p) => p.locator("#openBtn").click());
+    await page.goto(popupUrl);
+    await expect(page.getByRole("status")).toBeEmpty();
+    await page.locator("#input").fill("no urls here");
+    await page.locator("#openBtn").click();
+    await expect(page.getByRole("status")).toHaveText("No URLs found.");
+    await expect(page.locator("#input")).toHaveValue("no urls here");
+    expect(page.isClosed()).toBe(false);
     expect(await newTabs()).toEqual([]);
+});
+
+test("editing the input clears the message", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.locator("#input").press("Enter");
+    await expect(page.getByRole("status")).toHaveText("No URLs found.");
+    await page.locator("#input").pressSequentially("x");
+    await expect(page.getByRole("status")).toBeEmpty();
 });
