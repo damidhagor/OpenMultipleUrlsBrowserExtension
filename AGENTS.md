@@ -143,9 +143,6 @@ These apply to any CI workflow that gets added.
 - Present changes for review and propose a commit message in conventional-commit format;
   the user approves changes and message.
   Pushing is a separate approval.
-- Commits made by an agent include the trailer
-  `Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>`
-  unless the user says otherwise.
 - Never change or delete anything outside this repository without explicit approval
   (other repos in `F:\` are read-only references).
 - Never commit secrets (store API keys, OAuth tokens, signing keys).
