@@ -232,6 +232,32 @@ test("tabs are created one after another in input order, each URL once", async (
         ]);
 });
 
+test("while tabs open, the input is read-only and the button shows progress", async ({
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"], delay: 500 });
+    const input = page.locator("#input");
+    const button = page.locator("#openBtn");
+    await input.fill("http://one.example http://bad.example");
+    await button.click();
+
+    await expect(button).toHaveText("Opening 2 Tabs");
+    await expect(button).toBeDisabled();
+    await expect(button.locator(".spinner")).toBeVisible();
+    await expect(input).not.toBeEditable();
+    await input.press("x");
+    await expect(input).toHaveValue("http://one.example http://bad.example");
+
+    // Failures keep the popup open, so the busy state must be undone.
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    await expect(button).toHaveText("Open 2 Tabs");
+    await expect(button).toBeEnabled();
+    await expect(button.locator(".spinner")).toHaveCount(0);
+    await expect(input).toBeEditable();
+    await expect(input).toBeFocused();
+});
+
 test("the popup layout does not change when tabs fail, even with huge messages", async ({
     page,
 }) => {

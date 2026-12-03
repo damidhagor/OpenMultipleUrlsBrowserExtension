@@ -80,6 +80,26 @@ async function openTabs() {
     }
 
     opening = true;
+    showOpening(urls.length);
+    let closing = false;
+    try {
+        const failures = await createTabs(urls);
+        if (failures.length === 0) {
+            closing = true;
+            close();
+        } else {
+            showFailures(failures, urls.length);
+        }
+    } finally {
+        opening = false;
+        // When closing, the busy state stays so the popup does not flash back before it closes.
+        if (!closing) {
+            hideOpening();
+        }
+    }
+}
+
+async function createTabs(urls) {
     const failures = [];
     for (const url of urls) {
         try {
@@ -88,13 +108,28 @@ async function openTabs() {
             failures.push({ url, error: errorText(error) });
         }
     }
-    opening = false;
+    return failures;
+}
 
-    if (failures.length === 0) {
-        close();
-    } else {
-        showFailures(failures, urls.length);
-    }
+function showOpening(count) {
+    input.readOnly = true;
+    openBtn.disabled = true;
+    openBtn.classList.add("opening");
+    const spinner = document.createElement("span");
+    spinner.className = "spinner";
+    spinner.setAttribute("aria-hidden", "true");
+    openBtn.replaceChildren(
+        spinner,
+        `Opening ${count} ${count === 1 ? "Tab" : "Tabs"}`,
+    );
+}
+
+function hideOpening() {
+    input.readOnly = false;
+    openBtn.classList.remove("opening");
+    updateOpenButton();
+    // Disabling the button drops its focus, so return it to the input.
+    input.focus();
 }
 
 function errorText(error) {

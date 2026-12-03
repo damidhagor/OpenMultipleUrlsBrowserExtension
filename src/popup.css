@@ -106,6 +106,12 @@ kbd {
     line-height: 1.4;
 }
 
+textarea:read-only {
+    background-color: #2b3035;
+    color: #adb5bd;
+    cursor: progress;
+}
+
 textarea:focus {
     outline: 0;
     border-color: #86b7fe;
@@ -129,6 +135,35 @@ button:disabled {
     background-color: #343a40;
     color: #868e96;
     cursor: not-allowed;
+}
+
+#openBtn.opening {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: progress;
+}
+
+.spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation-duration: 1.5s;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 button:focus-visible {

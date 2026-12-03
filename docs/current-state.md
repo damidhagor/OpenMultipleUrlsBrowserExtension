@@ -76,6 +76,9 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
    Tabs open in the current window at the end of the tab strip (by design).
    `openTabs()` is async and ignores calls while a previous one runs (`opening`).
    If no URL is found it does nothing.
+   While it runs, the textarea is read-only (muted) and the button is disabled
+   with a spinner and "Opening N Tabs" ("Opening 1 Tab" for one);
+   both are restored when it ends with failures or an error (on success the popup closes).
    Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
    so the tab order is guaranteed, and collects failures instead of stopping at the first.
    Without failures it calls `close()`; otherwise the popup stays open with the input kept.
