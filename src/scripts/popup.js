@@ -49,9 +49,28 @@ function updateOpenButton() {
     const count = getUrlsFromText(input.value).length;
     openBtn.disabled = count === 0;
     openBtn.textContent =
-        count === 0
-            ? "No URLs found"
-            : `Open ${count} ${count === 1 ? "Tab" : "Tabs"}`;
+        count === 0 ? "No URLs found" : `Open ${count} ${tabsWord(count)}`;
+}
+
+function tabsWord(count) {
+    return count === 1 ? "Tab" : "Tabs";
+}
+
+// Read-only rather than disabled, so the textarea keeps focus and its text stays selectable.
+function setBusy(count) {
+    const busy = count > 0;
+    input.readOnly = busy;
+    openBtn.classList.toggle("busy", busy);
+    if (busy) {
+        openBtn.disabled = true;
+        openBtn.textContent = `Opening ${count} ${tabsWord(count)}`;
+    } else {
+        updateOpenButton();
+        // Disabling the focused button moved focus to the body.
+        if (document.activeElement === document.body) {
+            input.focus();
+        }
+    }
 }
 
 function requestOpen() {
@@ -80,6 +99,8 @@ async function openTabs() {
     }
 
     opening = true;
+    clearStatus();
+    setBusy(urls.length);
     const failures = [];
     for (const url of urls) {
         try {
@@ -93,6 +114,7 @@ async function openTabs() {
     if (failures.length === 0) {
         close();
     } else {
+        setBusy(0);
         showFailures(failures, urls.length);
     }
 }

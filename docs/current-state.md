@@ -75,13 +75,17 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
    Tabs open in the current window at the end of the tab strip (by design).
    `openTabs()` is async and ignores calls while a previous one runs (`opening`).
    If no URL is found it does nothing.
+   While it runs (`setBusy()`), the textarea is read-only and grayed,
+   and the button is disabled and reads "Opening N Tabs" with a CSS spinner
+   (slower with `prefers-reduced-motion`).
    Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
    so the tab order is guaranteed, and collects failures instead of stopping at the first.
-   Without failures it calls `close()`; otherwise the popup stays open with the input kept.
+   Without failures it calls `close()`; otherwise the popup stays open with the input kept,
+   leaves the busy state and focuses the textarea if focus was lost.
 6. Failure feedback: the header has a fixed-height status slot,
    so showing it never moves the layout.
    On failures a red "N failed" button appears (`#failuresBtn`)
    and a visually hidden `role="status"` text (`#message`) says "N of M tabs failed to open."
    The button opens a modal `<dialog>` with a scrollable list of URL and error text
    (built with `textContent`, wrapped, so any length fits), closed by × or Escape.
-   Editing the input clears the status (`clearStatus()`).
+   Editing the input or starting another run clears the status (`clearStatus()`).
