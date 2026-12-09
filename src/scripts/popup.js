@@ -101,6 +101,25 @@ async function openTabs() {
     opening = true;
     clearStatus();
     setBusy(urls.length);
+    let closing = false;
+    try {
+        const failures = await createTabs(urls);
+        if (failures.length === 0) {
+            closing = true;
+            close();
+        } else {
+            showFailures(failures, urls.length);
+        }
+    } finally {
+        opening = false;
+        // When closing, the busy state stays so the popup does not flash back before it closes.
+        if (!closing) {
+            setBusy(0);
+        }
+    }
+}
+
+async function createTabs(urls) {
     const failures = [];
     for (const url of urls) {
         try {
@@ -109,14 +128,7 @@ async function openTabs() {
             failures.push({ url, error: errorText(error) });
         }
     }
-    opening = false;
-
-    if (failures.length === 0) {
-        close();
-    } else {
-        setBusy(0);
-        showFailures(failures, urls.length);
-    }
+    return failures;
 }
 
 function errorText(error) {

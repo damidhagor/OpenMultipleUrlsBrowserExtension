@@ -80,8 +80,10 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
    (slower with `prefers-reduced-motion`).
    Otherwise it awaits `chrome.tabs.create({ url, active: false })` for each URL in turn,
    so the tab order is guaranteed, and collects failures instead of stopping at the first.
-   Without failures it calls `close()`; otherwise the popup stays open with the input kept,
+   Without failures it calls `close()` and keeps the busy state until the popup closes;
+   otherwise the popup stays open with the input kept,
    leaves the busy state and focuses the textarea if focus was lost.
+   A `finally` also leaves the busy state if something unexpected throws.
 6. Failure feedback: the header has a fixed-height status slot,
    so showing it never moves the layout.
    On failures a red "N failed" button appears (`#failuresBtn`)

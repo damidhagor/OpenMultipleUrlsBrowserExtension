@@ -247,6 +247,10 @@ test("while tabs open, the input is read-only and the button shows progress", as
     await expect(button).toBeDisabled();
     await expect(button).toHaveClass(/busy/);
     await expect(input).not.toBeEditable();
+    await input.press("x");
+    await expect(input).toHaveValue("http://good.example http://bad.example");
+    // Typing focused the input; move focus back to the body as the disabled button left it.
+    await input.blur();
 
     await expect(page.locator("#failuresBtn")).toBeVisible();
     await expect(button).toHaveText("Open 2 Tabs");
