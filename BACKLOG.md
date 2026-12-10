@@ -13,17 +13,11 @@ An entry is not a request: do not start on it unless asked.
 - Packaging: zip `src/` for the stores (e.g. `Compress-Archive`).
 - Store publishing: private distribution via the Chrome Web Store and/or Edge Add-ons
   (which stores, visibility options, privacy disclosures,
-  listing text and screenshots, which also go into the README).
+  listing text and screenshots, which also go into the README,
+  and the GitHub repository's description and topics).
 - Release and publish workflow.
   Open: whether the Chrome Web Store and Edge Add-ons APIs can be used
   without stored long-lived secrets.
   Reference: the workflows in `F:\DiscogsApiClient\.github\workflows`
   (OIDC instead of stored keys, manual publish dispatch).
 - Development flow: branching, releases, versioning.
-- Automatic dependency updates, e.g. Dependabot or Renovate, for the action SHAs,
-  the npm dev dependencies and the Playwright image (tag and digest).
-  Open: `@playwright/test`, the CI image and the Docker command in `AGENTS.md`
-  must move together (a mismatch fails the tests), so updates need grouping or a custom rule;
-  whether the chosen tool updates `container:` images in workflows;
-  how often and how updates are reviewed;
-  whether workflow dependency lockfiles replace the SHA pins.

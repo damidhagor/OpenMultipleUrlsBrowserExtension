@@ -52,7 +52,10 @@ other Chromium browsers may work but are not tested or supported.
   Tests live outside `src/`, so they never enter the zip.
 - `package.json` and `package-lock.json` at the root are dev tooling only and never shipped.
 - `biome.json`, `.editorconfig` and `.gitattributes` configure formatting, linting and line endings.
-- `.github/workflows/` holds the GitHub Actions workflows.
+- `Dockerfile` only names the Playwright image (tag and digest) for lint and tests,
+  locally and in CI.
+- `.github/workflows/` holds the GitHub Actions workflows;
+  `.github/dependabot.yml` configures Dependabot.
 
 ## Extension code
 
@@ -67,7 +70,7 @@ other Chromium browsers may work but are not tested or supported.
 ## Development environment
 
 - **Node, npm and all dev tools run only in Docker**, in the official Playwright image
-  of the same version as `@playwright/test`.
+  named in `Dockerfile`, of the same version as `@playwright/test`.
   Never install them on the dev machine; no editor/IDE integration.
 - The root `package.json` (private) has exactly two dev dependencies pinned to exact versions,
   `@playwright/test` and `@biomejs/biome`, plus `package-lock.json`.
@@ -75,22 +78,21 @@ other Chromium browsers may work but are not tested or supported.
 - `node_modules` lives in an anonymous container volume and never reaches the host
   (Docker leaves an empty, gitignored `node_modules` mount folder).
 - If Docker is needed and Docker Desktop is not running, the agent may start it itself
-  (`%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`)
-  and wait for the engine without asking.
-  Start it as a detached process:
-  launched from a normal agent shell, it is terminated when that command finishes.
+  with `docker desktop start` and wait for the engine without asking.
+  Run that command detached (in the background):
+  started from a normal agent shell command, Docker Desktop stops again when the command ends.
 
 Run lint and tests from the repo root (PowerShell):
 
 ```powershell
 docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work `
-  -e NPM_CONFIG_UPDATE_NOTIFIER=false mcr.microsoft.com/playwright:v1.65.1-noble `
+  -e NPM_CONFIG_UPDATE_NOTIFIER=false (Get-Content Dockerfile | docker build -q -) `
   sh -c "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm run lint && npm test"
 ```
 
 To apply lint and format fixes, replace `npm run lint && npm test` with `npm run lint -- --write`.
-When bumping Playwright, bump the image tag to the same version,
-here and in `.github/workflows/ci.yml` (tag and digest).
+When bumping Playwright by hand, change `@playwright/test` and the image in `Dockerfile`
+(tag and digest) to the same version.
 
 ## Testing
 
@@ -120,8 +122,10 @@ and fix it by default.
 runs on every pull request and on every push to `master`.
 Its "Lint and test" check is required to merge into `master`.
 
-- One job runs lint and tests in the official Playwright image
-  of the same version as `@playwright/test`.
+- The "Read image" job reads the image from `Dockerfile`;
+  the "Lint and test" job runs lint and tests in it.
+  "Lint and test" also runs, and fails, when "Read image" fails,
+  because a skipped required check counts as passed.
   The test step also runs when lint fails.
 - Lint uses `biome ci`, which reports problems as annotations on the pull request.
 - With `CI` set, Playwright adds the `github` reporter (annotations) and an HTML report
@@ -130,6 +134,21 @@ Its "Lint and test" check is required to merge into `master`.
 - A new workflow or a change to one is tested in its pull request:
   `pull_request` runs the workflow file of the pull request's merge commit.
   Triggers such as `workflow_dispatch` and `schedule` only work once the workflow is on `master`.
+
+## Dependency updates
+
+**Dependabot** opens one pull request per month with all updates
+(npm dev dependencies, the image in `Dockerfile` and the GitHub Actions),
+taking only releases at least 7 days old.
+
+- It reads `.github/dependabot.yml` from `master` only.
+- `Dockerfile` is a workaround: Dependabot cannot update a workflow's `container:` image
+  (its `github-actions` ecosystem reads only `uses:`,
+  its `docker` ecosystem only Dockerfiles and Kubernetes YAML).
+  When working on dependencies or CI, check whether Dependabot supports `container:` images
+  by now (its changelog, and dependabot-core issue #17153 for the related `services:`);
+  once it does, move the image back into `ci.yml`
+  and remove `Dockerfile`, the "Read image" job and the build in the local command.
 
 ## CI security rules
 
