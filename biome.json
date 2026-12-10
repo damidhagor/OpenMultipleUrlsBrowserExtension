@@ -1,0 +1,17 @@
+{
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["src/**", "tests/**", "biome.json", "package.json"],
+    "ignoreUnknown": true
+  },
+  "formatter": {
+    "useEditorconfig": true
+  },
+  "javascript": {
+    "globals": ["chrome"]
+  }
+}

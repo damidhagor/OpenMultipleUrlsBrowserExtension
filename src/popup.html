@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Open multiple URLs</title>
+        <link rel="stylesheet" href="popup.css" />
+        <script type="module" src="scripts/popup.js"></script>
+    </head>
+
+    <body>
+        <main>
+            <header>
+                <h1>Open multiple URLs</h1>
+
+                <div class="status">
+                    <span id="message" role="status"></span>
+                    <button id="failuresBtn" type="button" hidden>
+                        <svg
+                            aria-hidden="true"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 16 16"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M8 1 .5 14.5h15L8 1Zm-.75 5h1.5v4.5h-1.5V6Zm0 5.75h1.5v1.5h-1.5v-1.5Z"
+                                fill-rule="evenodd"
+                            />
+                        </svg>
+                        <span id="failuresLabel"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="field">
+                <textarea
+                    id="input"
+                    aria-label="Text containing URLs"
+                    aria-describedby="hint"
+                    placeholder=" "
+                ></textarea>
+                <div id="hint" class="hint">
+                    <p>Paste or enter text containing URLs.</p>
+                    <p>
+                        <kbd>Enter</kbd> Opens the tabs<br />
+                        <kbd>Shift</kbd>+<kbd>Enter</kbd> Adds a line
+                    </p>
+                </div>
+            </div>
+
+            <button id="openBtn" type="button">Open Tabs</button>
+        </main>
+
+        <dialog id="failuresDialog" aria-labelledby="failuresTitle">
+            <form method="dialog">
+                <h2 id="failuresTitle">Tabs that failed to open</h2>
+                <button type="submit" class="close" aria-label="Close">
+                    <svg
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                    >
+                        <path d="m3 3 10 10M13 3 3 13" />
+                    </svg>
+                </button>
+            </form>
+            <ul id="failuresList"></ul>
+        </dialog>
+
+        <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+            <h2 id="confirmTitle">Open many tabs?</h2>
+            <p>This may slow down your browser.</p>
+            <div class="actions">
+                <button id="cancelBtn" type="button" class="secondary" autofocus>
+                    Cancel
+                </button>
+                <button id="confirmBtn" type="button">Open tabs</button>
+            </div>
+        </dialog>
+    </body>
+</html>

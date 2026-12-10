@@ -1,0 +1,295 @@
+:root {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #212529;
+    color: #dee2e6;
+    font-family:
+        system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+p {
+    margin: 0;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 400px;
+    height: 300px;
+    padding: 0.5rem;
+}
+
+header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.status {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+h1 {
+    flex: none;
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+textarea,
+button {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font: inherit;
+}
+
+.field {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+textarea {
+    flex: 1 1 auto;
+    min-height: 0;
+    resize: none;
+    border: 1px solid #495057;
+    background-color: #212529;
+    color: #dee2e6;
+}
+
+/* The empty-placeholder trick: the hint shows only while the textarea is empty. */
+#hint {
+    position: absolute;
+    inset: 1px;
+    padding: 0.375rem 0.75rem;
+    overflow: hidden;
+    color: #adb5bd;
+    pointer-events: none;
+}
+
+textarea:not(:placeholder-shown) + #hint {
+    display: none;
+}
+
+.hint > p {
+    margin: 0 0 0.75rem;
+}
+
+kbd {
+    display: inline-block;
+    padding: 0 0.375rem;
+    border: 1px solid #6c757d;
+    border-bottom-width: 2px;
+    border-radius: 0.25rem;
+    background-color: #343a40;
+    color: #dee2e6;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+textarea:read-only {
+    color: #adb5bd;
+}
+
+textarea:focus {
+    outline: 0;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+button {
+    border: 1px solid #0d6efd;
+    background-color: #0d6efd;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: #0a58ca;
+    background-color: #0b5ed7;
+}
+
+button:disabled {
+    border-color: #495057;
+    background-color: #343a40;
+    color: #868e96;
+    cursor: not-allowed;
+}
+
+#openBtn.busy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: progress;
+}
+
+#openBtn.busy::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #openBtn.busy::before {
+        animation-duration: 2s;
+    }
+}
+
+button:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(49, 132, 253, 0.5);
+}
+
+/* Visually hidden: the failures button shows the count, this text is for screen readers. */
+#message {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+#failuresBtn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border-color: #ea868f;
+    background-color: transparent;
+    color: #ea868f;
+}
+
+#failuresBtn[hidden] {
+    display: none;
+}
+
+#failuresBtn:hover {
+    border-color: #ea868f;
+    background-color: rgba(234, 134, 143, 0.15);
+}
+
+dialog {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: calc(100% - 1rem);
+    max-width: 384px;
+    max-height: calc(100% - 1rem);
+    padding: 0.5rem;
+    border: 1px solid #495057;
+    border-radius: 0.375rem;
+    background-color: #212529;
+    color: #dee2e6;
+}
+
+dialog[open] {
+    display: flex;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+dialog h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+dialog ul {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+dialog li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #343a40;
+    overflow-wrap: anywhere;
+}
+
+dialog .url,
+dialog .error {
+    display: block;
+}
+
+dialog .error {
+    color: #ea868f;
+    font-size: 0.875rem;
+}
+
+dialog form {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+dialog .close {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-color: transparent;
+    background-color: transparent;
+    color: #adb5bd;
+}
+
+dialog .close:hover {
+    border-color: transparent;
+    background-color: #343a40;
+    color: #fff;
+}
+
+dialog .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+dialog .secondary {
+    border-color: #495057;
+    background-color: transparent;
+    color: #dee2e6;
+}
+
+dialog .secondary:hover {
+    border-color: #6c757d;
+    background-color: #343a40;
+}
