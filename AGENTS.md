@@ -110,6 +110,10 @@ here and in `.github/workflows/ci.yml` (tag and digest).
 Formatting follows `.editorconfig` and ignored files follow `.gitignore`.
 HTML is not checked, as Biome's HTML support is experimental.
 
+Errors fail lint and CI; warnings do not, but they are never accepted silently.
+Raise every warning from any tool (lint, tests, npm, CI) with the user, new or pre-existing,
+and fix it by default.
+
 ## CI
 
 **GitHub Actions**, `.github/workflows/ci.yml`,
@@ -166,6 +170,9 @@ These apply to every CI workflow.
   the pull request's title and description become the commit message.
 - While the user reviews, answer questions without asking to commit;
   propose the commit only once the user says the review is done.
+- Change GitHub settings (repository, Actions, rulesets) or other external settings
+  only after the user has reviewed and approved each change;
+  propose each one with its effect first.
 - Never change or delete anything outside this repository without explicit approval
   (other repos in `F:\` are read-only references).
 - Never commit secrets (store API keys, OAuth tokens, signing keys).

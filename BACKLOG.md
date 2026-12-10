@@ -27,9 +27,3 @@ An entry is not a request: do not start on it unless asked.
   whether the chosen tool updates `container:` images in workflows;
   how often and how updates are reviewed;
   whether workflow dependency lockfiles replace the SHA pins.
-
-## Remaining work
-
-- GitHub settings:
-  read-only default workflow permissions, no pull request approvals by GitHub Actions,
-  allow only GitHub-authored actions, require SHA-pinned actions.
