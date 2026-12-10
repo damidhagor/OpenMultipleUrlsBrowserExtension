@@ -52,6 +52,7 @@ other Chromium browsers may work but are not tested or supported.
   Tests live outside `src/`, so they never enter the zip.
 - `package.json` and `package-lock.json` at the root are dev tooling only and never shipped.
 - `biome.json`, `.editorconfig` and `.gitattributes` configure formatting, linting and line endings.
+- `.github/workflows/` holds the GitHub Actions workflows.
 
 ## Extension code
 
@@ -88,7 +89,8 @@ docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work `
 ```
 
 To apply lint and format fixes, replace `npm run lint && npm test` with `npm run lint -- --write`.
-When bumping Playwright, bump the image tag to the same version.
+When bumping Playwright, bump the image tag to the same version,
+here and in `.github/workflows/ci.yml` (tag and digest).
 
 ## Testing
 
@@ -108,9 +110,25 @@ When bumping Playwright, bump the image tag to the same version.
 Formatting follows `.editorconfig` and ignored files follow `.gitignore`.
 HTML is not checked, as Biome's HTML support is experimental.
 
+## CI
+
+**GitHub Actions**, `.github/workflows/ci.yml`,
+runs on every pull request and on every push to `master`.
+
+- One job runs lint and tests in the official Playwright image
+  of the same version as `@playwright/test`.
+  The test step also runs when lint fails.
+- Lint uses `biome ci`, which reports problems as annotations on the pull request.
+- With `CI` set, Playwright adds the `github` reporter (annotations) and an HTML report
+  and keeps traces of failed tests;
+  on failure, the report and traces are uploaded as the `playwright-report` artifact.
+- A new workflow or a change to one is tested in its pull request:
+  `pull_request` runs the workflow file of the pull request's merge commit.
+  Triggers such as `workflow_dispatch` and `schedule` only work once the workflow is on `master`.
+
 ## CI security rules
 
-These apply to any CI workflow that gets added.
+These apply to every CI workflow.
 
 - The test and lint jobs have no secrets, `permissions: contents: read`
   and `persist-credentials: false`.
@@ -143,6 +161,8 @@ These apply to any CI workflow that gets added.
 - Present changes for review and propose a commit message in conventional-commit format;
   the user approves changes and message.
   Pushing is a separate approval.
+- While the user reviews, answer questions without asking to commit;
+  propose the commit only once the user says the review is done.
 - Never change or delete anything outside this repository without explicit approval
   (other repos in `F:\` are read-only references).
 - Never commit secrets (store API keys, OAuth tokens, signing keys).

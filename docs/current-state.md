@@ -40,7 +40,7 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 | Dependencies | none |
 | Lint / format | Biome (npm, run in Docker), see `AGENTS.md` |
 | Tests | Playwright (npm, run in Docker): unit tests for `getUrlsFromText`, end-to-end tests for the popup |
-| CI | none |
+| CI | GitHub Actions (`.github/workflows/ci.yml`): lint and tests on pull requests and pushes to `master` |
 | Store listing | none (never published through this repo) |
 
 ## Manifest
