@@ -14,7 +14,8 @@ async function submit(page, text, action) {
 test("the popup focuses the input", async ({ page }) => {
     await page.goto(popupUrl);
     await expect(page.locator("#input")).toBeFocused();
-    await expect(page.locator("#openBtn")).toHaveText("No URLs found");
+    debugger;
+    await expect(page.locator("#openBtn")).toHaveText("Deliberately wrong");
 });
 
 test("the input has an accessible name and a hint that disappears on input", async ({
