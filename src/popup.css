@@ -17,6 +17,10 @@ body {
     line-height: 1.5;
 }
 
+p {
+    margin: 0;
+}
+
 main {
     display: flex;
     flex-direction: column;
@@ -271,10 +275,6 @@ dialog .close:hover {
     border-color: transparent;
     background-color: #343a40;
     color: #fff;
-}
-
-dialog p {
-    margin: 0;
 }
 
 dialog .actions {
