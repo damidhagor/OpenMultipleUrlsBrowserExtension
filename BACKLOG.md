@@ -30,9 +30,6 @@ An entry is not a request: do not start on it unless asked.
 
 ## Remaining work
 
-- CI rollout: run the workflow in a draft pull request from `modernization` to `master`;
-  on a throwaway branch, check that lint and test failures appear as annotations
-  on the right lines and that the `playwright-report` artifact is uploaded.
-- GitHub settings once CI is green:
-  read-only default workflow permissions, require SHA-pinned actions,
-  allow only GitHub-authored actions, and a `master` ruleset requiring the "Lint and test" check.
+- GitHub settings:
+  read-only default workflow permissions, no pull request approvals by GitHub Actions,
+  allow only GitHub-authored actions, require SHA-pinned actions.

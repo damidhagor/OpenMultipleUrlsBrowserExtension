@@ -114,6 +114,7 @@ HTML is not checked, as Biome's HTML support is experimental.
 
 **GitHub Actions**, `.github/workflows/ci.yml`,
 runs on every pull request and on every push to `master`.
+Its "Lint and test" check is required to merge into `master`.
 
 - One job runs lint and tests in the official Playwright image
   of the same version as `@playwright/test`.
@@ -161,6 +162,8 @@ These apply to every CI workflow.
 - Present changes for review and propose a commit message in conventional-commit format;
   the user approves changes and message.
   Pushing is a separate approval.
+- `master` changes only through pull requests, which are squash-merged;
+  the pull request's title and description become the commit message.
 - While the user reviews, answer questions without asking to commit;
   propose the commit only once the user says the review is done.
 - Never change or delete anything outside this repository without explicit approval
