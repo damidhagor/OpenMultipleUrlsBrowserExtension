@@ -66,6 +66,13 @@ other Chromium browsers may work but are not tested or supported.
 - Comment only what is not obvious from the code; no JSDoc on private helpers.
 - Pure logic (URL parsing) lives in its own module without browser API access,
   so it can be unit tested.
+- **User-visible texts live only in `src/_locales/<lang>/messages.json`** (English and German),
+  never in HTML or JS.
+  HTML marks elements with `data-i18n` (text) or `data-i18n-label` (`aria-label`);
+  JS uses `getLocalizedText` and `getLocalizedPluralText` from `src/scripts/i18n.js`.
+  Texts with a count have one key per plural category (`_one`, `_other`).
+  Every locale has the same keys (`tests/manifest.spec.js`);
+  translate new texts into German in the same change.
 
 ## Development environment
 
@@ -110,7 +117,10 @@ When bumping Playwright by hand, change `@playwright/test` and the image in `Doc
 
 **Biome**, configured in `biome.json` with the recommended rules only.
 Formatting follows `.editorconfig` and ignored files follow `.gitignore`.
-HTML is not checked, as Biome's HTML support is experimental.
+Biome does not read `max_line_length`, so the line width of 100 is also set in `biome.json`;
+change both together.
+HTML formatting is enabled in `biome.json`, as Biome's HTML formatter is experimental
+and off by default; a Biome update can therefore change how HTML is formatted.
 
 Errors fail lint and CI; warnings do not, but they are never accepted silently.
 Raise every warning from any tool (lint, tests, npm, CI) with the user, new or pre-existing,

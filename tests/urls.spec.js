@@ -7,14 +7,11 @@ test.describe("getUrlsFromText finds", () => {
     });
 
     test("nothing in text without URLs", () => {
-        expect(getUrlsFromText("just some words\nand more\n   \t ")).toEqual(
-            [],
-        );
+        expect(getUrlsFromText("just some words\nand more\n   \t ")).toEqual([]);
     });
 
     test("one URL per line, in input order", () => {
-        const text =
-            "https://one.example\nhttp://two.example\nhttps://three.example";
+        const text = "https://one.example\nhttp://two.example\nhttps://three.example";
         expect(getUrlsFromText(text)).toEqual([
             "https://one.example/",
             "http://two.example/",
@@ -24,20 +21,15 @@ test.describe("getUrlsFromText finds", () => {
 
     test("URLs separated by Windows or old Mac line endings", () => {
         expect(
-            getUrlsFromText(
-                "https://one.example\r\nhttps://two.example\rhttps://three.example",
-            ),
-        ).toEqual([
-            "https://one.example/",
-            "https://two.example/",
-            "https://three.example/",
-        ]);
+            getUrlsFromText("https://one.example\r\nhttps://two.example\rhttps://three.example"),
+        ).toEqual(["https://one.example/", "https://two.example/", "https://three.example/"]);
     });
 
     test("a URL after text on the same line", () => {
-        expect(
-            getUrlsFromText("see https://example.com\nurl:https://example.org"),
-        ).toEqual(["https://example.com/", "https://example.org/"]);
+        expect(getUrlsFromText("see https://example.com\nurl:https://example.org")).toEqual([
+            "https://example.com/",
+            "https://example.org/",
+        ]);
     });
 
     test("several URLs on one line", () => {
@@ -54,21 +46,21 @@ test.describe("getUrlsFromText finds", () => {
     });
 
     test("URLs separated by commas", () => {
-        expect(
-            getUrlsFromText("https://one.example,https://two.example/a,b"),
-        ).toEqual(["https://one.example/", "https://two.example/a,b"]);
-    });
-
-    test("URLs with surrounding whitespace", () => {
-        expect(getUrlsFromText("   https://example.com   ")).toEqual([
-            "https://example.com/",
+        expect(getUrlsFromText("https://one.example,https://two.example/a,b")).toEqual([
+            "https://one.example/",
+            "https://two.example/a,b",
         ]);
     });
 
+    test("URLs with surrounding whitespace", () => {
+        expect(getUrlsFromText("   https://example.com   ")).toEqual(["https://example.com/"]);
+    });
+
     test("a query or fragment without a path", () => {
-        expect(
-            getUrlsFromText("https://example.com?x=1\nhttps://example.com#top"),
-        ).toEqual(["https://example.com/?x=1", "https://example.com/#top"]);
+        expect(getUrlsFromText("https://example.com?x=1\nhttps://example.com#top")).toEqual([
+            "https://example.com/?x=1",
+            "https://example.com/#top",
+        ]);
     });
 
     test("each URL only once, keeping the first occurrence", () => {
@@ -79,10 +71,7 @@ test.describe("getUrlsFromText finds", () => {
             "https://One.Example:443/",
             "HTTPS://ONE.EXAMPLE",
         ].join("\n");
-        expect(getUrlsFromText(text)).toEqual([
-            "https://one.example/",
-            "https://two.example/",
-        ]);
+        expect(getUrlsFromText(text)).toEqual(["https://one.example/", "https://two.example/"]);
     });
 
     test("URLs that differ after normalisation as different URLs", () => {
@@ -116,10 +105,7 @@ test.describe("getUrlsFromText finds", () => {
     });
 
     test("many URLs quickly", () => {
-        const urls = Array.from(
-            { length: 1000 },
-            (_, i) => `https://e${i}.example/`,
-        );
+        const urls = Array.from({ length: 1000 }, (_, i) => `https://e${i}.example/`);
         const start = Date.now();
         expect(getUrlsFromText(urls.join("\n"))).toEqual(urls);
         expect(Date.now() - start).toBeLessThan(100);
@@ -191,15 +177,15 @@ test.describe("getUrlsFromText keeps", () => {
     });
 
     test("non-ASCII paths", () => {
-        expect(getUrlsFromText("https://de.wikipedia.org/wiki/Straße")).toEqual(
-            ["https://de.wikipedia.org/wiki/Stra%C3%9Fe"],
-        );
+        expect(getUrlsFromText("https://de.wikipedia.org/wiki/Straße")).toEqual([
+            "https://de.wikipedia.org/wiki/Stra%C3%9Fe",
+        ]);
     });
 
     test("parentheses that belong to the URL", () => {
-        expect(
-            getUrlsFromText("https://en.wikipedia.org/wiki/Foo_(bar)"),
-        ).toEqual(["https://en.wikipedia.org/wiki/Foo_(bar)"]);
+        expect(getUrlsFromText("https://en.wikipedia.org/wiki/Foo_(bar)")).toEqual([
+            "https://en.wikipedia.org/wiki/Foo_(bar)",
+        ]);
     });
 
     test("very long URLs", () => {
@@ -279,9 +265,10 @@ test.describe("getUrlsFromText strips", () => {
     });
 
     test("a trailing colon or full-width period", () => {
-        expect(
-            getUrlsFromText("https://one.example:\nhttps://two.example\u3002"),
-        ).toEqual(["https://one.example/", "https://two.example/"]);
+        expect(getUrlsFromText("https://one.example:\nhttps://two.example\u3002")).toEqual([
+            "https://one.example/",
+            "https://two.example/",
+        ]);
     });
 });
 
@@ -306,10 +293,8 @@ test.describe("getUrlsFromText ignores", () => {
     });
 
     test("invalid URLs", () => {
-        expect(
-            getUrlsFromText(
-                "https://\nhttps://example.com:99999/\nhttp://999.1.1.1/",
-            ),
-        ).toEqual([]);
+        expect(getUrlsFromText("https://\nhttps://example.com:99999/\nhttp://999.1.1.1/")).toEqual(
+            [],
+        );
     });
 });

@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
-        <meta charset="utf-8" />
-        <title>Open multiple URLs</title>
-        <link rel="stylesheet" href="popup.css" />
+        <meta charset="utf-8">
+        <title data-i18n="extName"></title>
+        <link rel="stylesheet" href="popup.css">
         <script type="module" src="scripts/popup.js"></script>
     </head>
 
     <body>
         <main>
             <header>
-                <h1>Open multiple URLs</h1>
+                <h1 data-i18n="extName"></h1>
 
                 <div class="status">
                     <span id="message" role="status"></span>
@@ -35,26 +35,27 @@
             <div class="field">
                 <textarea
                     id="input"
-                    aria-label="Text containing URLs"
+                    data-i18n-label="inputLabel"
                     aria-describedby="hint"
                     placeholder=" "
                 ></textarea>
                 <div id="hint" class="hint">
-                    <p>Paste or enter text containing URLs.</p>
+                    <p data-i18n="hintPaste"></p>
                     <p>
-                        <kbd>Enter</kbd> Opens the tabs<br />
-                        <kbd>Shift</kbd>+<kbd>Enter</kbd> Adds a line
+                        <kbd>Enter</kbd> <span data-i18n="hintEnter"></span><br>
+                        <kbd>Shift</kbd>+<kbd>Enter</kbd>
+                        <span data-i18n="hintShiftEnter"></span>
                     </p>
                 </div>
             </div>
 
-            <button id="openBtn" type="button">Open Tabs</button>
+            <button id="openBtn" type="button"></button>
         </main>
 
         <dialog id="failuresDialog" aria-labelledby="failuresTitle">
             <form method="dialog">
-                <h2 id="failuresTitle">Tabs that failed to open</h2>
-                <button type="submit" class="close" aria-label="Close">
+                <h2 id="failuresTitle" data-i18n="failuresTitle"></h2>
+                <button type="submit" class="close" data-i18n-label="close">
                     <svg
                         aria-hidden="true"
                         width="16"
@@ -73,13 +74,17 @@
         </dialog>
 
         <dialog id="confirmDialog" aria-labelledby="confirmTitle">
-            <h2 id="confirmTitle">Open many tabs?</h2>
-            <p>This may slow down your browser.</p>
+            <h2 id="confirmTitle"></h2>
+            <p data-i18n="confirmText"></p>
             <div class="actions">
-                <button id="cancelBtn" type="button" class="secondary" autofocus>
-                    Cancel
-                </button>
-                <button id="confirmBtn" type="button">Open tabs</button>
+                <button
+                    id="cancelBtn"
+                    type="button"
+                    class="secondary"
+                    data-i18n="cancel"
+                    autofocus
+                ></button>
+                <button id="confirmBtn" type="button"></button>
             </div>
         </dialog>
     </body>

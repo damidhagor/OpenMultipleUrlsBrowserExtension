@@ -1,3 +1,4 @@
+import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
 import { getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
@@ -42,6 +43,7 @@ input.addEventListener("keydown", (event) => {
     requestOpen();
 });
 
+localizePage();
 updateOpenButton();
 input.focus();
 
@@ -49,11 +51,7 @@ function updateOpenButton() {
     const count = getUrlsFromText(input.value).length;
     openBtn.disabled = count === 0;
     openBtn.textContent =
-        count === 0 ? "No URLs found" : `Open ${count} ${tabsWord(count)}`;
-}
-
-function tabsWord(count) {
-    return count === 1 ? "Tab" : "Tabs";
+        count === 0 ? getLocalizedText("noUrls") : getLocalizedPluralText("openTabs", count);
 }
 
 // Read-only rather than disabled, so the textarea keeps focus and its text stays selectable.
@@ -63,7 +61,7 @@ function setBusy(count) {
     openBtn.classList.toggle("busy", busy);
     if (busy) {
         openBtn.disabled = true;
-        openBtn.textContent = `Opening ${count} ${tabsWord(count)}`;
+        openBtn.textContent = getLocalizedPluralText("openingTabs", count);
     } else {
         updateOpenButton();
         // Disabling the focused button moved focus to the body.
@@ -80,8 +78,8 @@ function requestOpen() {
 
     const count = getUrlsFromText(input.value).length;
     if (count > CONFIRM_ABOVE) {
-        confirmTitle.textContent = `Open ${count} tabs?`;
-        confirmBtn.textContent = `Open ${count} tabs`;
+        confirmTitle.textContent = getLocalizedText("confirmTitle", count);
+        confirmBtn.textContent = getLocalizedText("confirmButton", count);
         confirmDialog.showModal();
     } else {
         openTabs();
@@ -138,8 +136,8 @@ function errorText(error) {
 function showFailures(failures, total) {
     clearStatus();
     // The visible button carries the count; this text is for screen readers.
-    message.textContent = `${failures.length} of ${total} tabs failed to open.`;
-    failuresLabel.textContent = `${failures.length} failed`;
+    message.textContent = getLocalizedPluralText("failuresStatus", failures.length, total);
+    failuresLabel.textContent = getLocalizedText("failuresLabel", failures.length);
     failuresBtn.hidden = false;
 
     failuresList.replaceChildren(

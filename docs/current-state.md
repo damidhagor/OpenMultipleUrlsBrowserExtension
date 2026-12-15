@@ -33,7 +33,7 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 
 | Item | Value |
 | --- | --- |
-| Manifest | V3, version `1.0.0`, name "Open multiple URLs" |
+| Manifest | V3, version `1.0.0`, name "Open multiple URLs" (German: "Mehrere URLs öffnen") |
 | Language | JavaScript (ES modules), loaded directly by the browser; no type checking |
 | UI | Own CSS in `src/popup.css`, always dark (`color-scheme: dark`) |
 | Build | none; `src/` is the extension root |
@@ -50,7 +50,9 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 - No `incognito` key (default `spanning`): the extension only opens tabs, so it needs no separate incognito instance.
 - No `permissions`, no `host_permissions`, no background service worker, no content scripts;
   `tests/manifest.spec.js` guards this.
-- Deliberately omitted: i18n (`default_locale`/`_locales`) and `minimum_chrome_version`.
+- Localized in English (default) and German: `default_locale` is `en`,
+  name and description come from `_locales/<lang>/messages.json`.
+- Deliberately omitted: `minimum_chrome_version`.
 
 ## Behaviour (`src/scripts/popup.js`, `src/scripts/urls.js`)
 

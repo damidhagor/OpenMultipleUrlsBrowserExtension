@@ -9,9 +9,27 @@
     "ignoreUnknown": true
   },
   "formatter": {
-    "useEditorconfig": true
+    "useEditorconfig": true,
+    "lineWidth": 100
   },
   "javascript": {
     "globals": ["chrome"]
-  }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/popup.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useHeadingContent": "off"
+          }
+        }
+      }
+    }
+  ]
 }

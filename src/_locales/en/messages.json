@@ -1,0 +1,58 @@
+{
+  "locale": { "message": "en" },
+  "extName": { "message": "Open multiple URLs" },
+  "extDescription": {
+    "message": "Paste text containing URLs and open each one in its own tab."
+  },
+  "inputLabel": { "message": "Text containing URLs" },
+  "hintPaste": { "message": "Paste or enter text containing URLs." },
+  "hintEnter": { "message": "Opens the tabs" },
+  "hintShiftEnter": { "message": "Adds a line" },
+  "noUrls": { "message": "No URLs found" },
+  "openTabs_one": {
+    "message": "Open $COUNT$ Tab",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_other": {
+    "message": "Open $COUNT$ Tabs",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Opening $COUNT$ Tab",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "Opening $COUNT$ Tabs",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle": {
+    "message": "Open $COUNT$ tabs?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "This may slow down your browser." },
+  "confirmButton": {
+    "message": "Open $COUNT$ tabs",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "cancel": { "message": "Cancel" },
+  "failuresStatus_one": {
+    "message": "$FAILED$ of $TOTAL$ tabs failed to open.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_other": {
+    "message": "$FAILED$ of $TOTAL$ tabs failed to open.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ failed",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Tabs that failed to open" },
+  "close": { "message": "Close" }
+}

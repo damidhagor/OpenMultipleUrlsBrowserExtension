@@ -7,9 +7,7 @@ const extensionPath = fileURLToPath(new URL("../src", import.meta.url));
 
 // Chromium derives the ID of an unpacked extension from its path:
 // the first 32 hex digits of the SHA-256, mapped from 0-f to a-p.
-const extensionId = [
-    ...createHash("sha256").update(extensionPath).digest("hex").slice(0, 32),
-]
+const extensionId = [...createHash("sha256").update(extensionPath).digest("hex").slice(0, 32)]
     .map((digit) => String.fromCharCode(97 + Number.parseInt(digit, 16)))
     .join("");
 
@@ -26,9 +24,13 @@ export const test = base.extend({
         await new Promise((resolve) => server.close(resolve));
     },
 
-    context: async ({ server }, use) => {
+    // The browser's display language, which picks the extension's locale (LANGUAGE on Linux).
+    language: ["en", { option: true }],
+
+    context: async ({ server, language }, use) => {
         const context = await chromium.launchPersistentContext("", {
             channel: "chromium",
+            env: { ...process.env, LANGUAGE: language },
             args: [
                 `--disable-extensions-except=${extensionPath}`,
                 `--load-extension=${extensionPath}`,
@@ -62,9 +64,7 @@ export const test = base.extend({
             return tabs.filter((tab) => tab.url === undefined);
         };
         const existing = new Set((await queryTabs()).map((tab) => tab.id));
-        await use(async () =>
-            (await queryTabs()).filter((tab) => !existing.has(tab.id)),
-        );
+        await use(async () => (await queryTabs()).filter((tab) => !existing.has(tab.id)));
     },
 });
 
