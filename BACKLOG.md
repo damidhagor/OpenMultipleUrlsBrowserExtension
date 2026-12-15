@@ -8,11 +8,6 @@ Add items when such work comes up, remove them when done or dropped
 (the git history keeps the record).
 An entry is not a request: do not start on it unless asked.
 
-## Open decisions (to be discussed step by step)
-
-- Development flow: branching beyond pull requests into `master`.
-- Chrome Web Store: set aside for now; publish there later or not at all.
-
 ## Remaining work
 
 - README with the store listing text, kept in sync with the Edge listing,

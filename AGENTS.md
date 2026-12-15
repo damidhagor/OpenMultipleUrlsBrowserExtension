@@ -20,7 +20,7 @@ While this section exists:
   read it when the user asks what to do next.
   When a decision is made, document it in the matching section of this file
   and remove it from the backlog.
-- Anything not documented in this file (such as branching) is undecided.
+- Anything not documented in this file is undecided.
   Discuss options with the user before introducing it,
   and do not document commands or processes here until they are decided.
   Do not treat the current setup as a convention.
@@ -152,7 +152,7 @@ taking only releases at least 7 days old.
 
 ## Releases and publishing
 
-The extension is published on **Microsoft Edge Add-ons**; the Chrome Web Store is not used.
+The extension is published on **Microsoft Edge Add-ons**.
 The procedure is the `release` skill (`.claude/skills/release/SKILL.md`).
 
 - `src/manifest.json` is the only place the version lives, as `MAJOR.MINOR.PATCH`
@@ -211,6 +211,9 @@ These apply to every CI workflow.
   Pushing is a separate approval.
 - `master` changes only through pull requests, which are squash-merged;
   the pull request's title and description become the commit message.
+- Each change gets its own short-lived branch and pull request,
+  named `<type>/<topic>` after its conventional-commit type (e.g. `fix/trailing-bracket`);
+  releases use `release/v<version>`.
 - While the user reviews, answer questions without asking to commit;
   propose the commit only once the user says the review is done.
 - Change GitHub settings (repository, Actions, rulesets) or other external settings
