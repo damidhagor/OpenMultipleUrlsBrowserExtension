@@ -20,8 +20,7 @@ While this section exists:
   read it when the user asks what to do next.
   When a decision is made, document it in the matching section of this file
   and remove it from the backlog.
-- Anything not documented in this file (CI workflows, packaging, store publishing,
-  branching, releases and versioning) is undecided.
+- Anything not documented in this file (such as branching) is undecided.
   Discuss options with the user before introducing it,
   and do not document commands or processes here until they are decided.
   Do not treat the current setup as a convention.
@@ -56,6 +55,7 @@ other Chromium browsers may work but are not tested or supported.
   locally and in CI.
 - `.github/workflows/` holds the GitHub Actions workflows;
   `.github/dependabot.yml` configures Dependabot.
+- `.claude/skills/` holds agent skills (procedures loaded on demand), such as `release`.
 
 ## Extension code
 
@@ -150,6 +150,28 @@ taking only releases at least 7 days old.
   once it does, move the image back into `ci.yml`
   and remove `Dockerfile`, the "Read image" job and the build in the local command.
 
+## Releases and publishing
+
+The extension is published on **Microsoft Edge Add-ons**; the Chrome Web Store is not used.
+The procedure is the `release` skill (`.claude/skills/release/SKILL.md`).
+
+- `src/manifest.json` is the only place the version lives, as `MAJOR.MINOR.PATCH`
+  (semantic versioning).
+  Every release raises it in a release pull request from the branch `release/v<version>`,
+  together with the README updates and the release notes.
+- Releases come from `master` only.
+  The "Release" workflow (`.github/workflows/release.yml`, started manually)
+  zips the contents of `src/` and creates a draft GitHub release `v<version>`
+  with the zip and generated notes.
+- An agent rewrites the generated notes for users (what changed, not how),
+  presents them for approval and updates the draft with `gh release edit`;
+  the maintainer publishes the release, which creates the tag.
+- The maintainer uploads the release's zip in Partner Center and submits it for review;
+  there is no store API access.
+  Partner Center: <https://partner.microsoft.com>.
+- The store listing text and the README describe the extension the same way:
+  change them together.
+
 ## CI security rules
 
 These apply to every CI workflow.
@@ -157,7 +179,9 @@ These apply to every CI workflow.
 - The test and lint jobs have no secrets, `permissions: contents: read`
   and `persist-credentials: false`.
 - The release job runs no npm, builds the zip from a fresh checkout of the exact commit
-  (never from artifacts of other jobs) and is the only job with store credentials.
+  (never from artifacts of other jobs)
+  and is the only job with write access (`contents: write`, to create the release).
+  No workflow holds store credentials.
 - Pin versions and GitHub Actions by commit SHA, install npm dependencies with `--ignore-scripts`,
   release only on a manual trigger.
 

@@ -15,12 +15,6 @@ An entry is not a request: do not start on it unless asked.
 
 ## Remaining work
 
-- Release workflow, started manually on `master`:
-  zip the contents of `src/` from a fresh checkout
-  and create a draft GitHub release with the zip and generated notes;
-  an agent rewrites the notes, the maintainer publishes, which creates the tag `v<version>`.
-  Document it and the versioning rules in `AGENTS.md`
-  (`manifest.json` is the only source of the version, semantic versioning from `1.0.0`).
 - README with the store listing text, kept in sync with the Edge listing,
   and the GitHub repository's description and topics.
 - First Edge release: the Partner Center draft is filled in (Hidden, all markets)

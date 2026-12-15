@@ -1,0 +1,69 @@
+---
+name: release
+description: >-
+  Prepare and publish a new release of the extension:
+  a release pull request with the new version, README updates and release notes,
+  then the draft GitHub release from master and the upload to Microsoft Edge Add-ons.
+  Use when the user asks to release, publish or ship a new version.
+---
+
+# Release
+
+The rules are in `AGENTS.md` ("Releases and publishing", "Git and safety");
+this skill is the procedure.
+Every step that changes something outside the working tree
+(push, pull request, workflow run, release edit) needs the user's approval first.
+
+## 1. Check what goes into the release
+
+- `master` contains every change for the release, and CI passed on its latest commit.
+- List the pull requests merged since the last release:
+  `gh release list --limit 1` gives the last release,
+  `gh pr list --state merged --base master --search "merged:>DATE"` the pull requests after it.
+  Without a previous release, everything on `master` goes into the release.
+- If nothing user-facing changed, say so and ask whether a release is wanted at all.
+
+## 2. Propose the version and the notes
+
+- Propose the next version from the pull request titles (semantic versioning):
+  a breaking change raises MAJOR, a `feat` MINOR, otherwise PATCH.
+- Draft the release notes for users: what changed for them, not how.
+  Leave out changes that do not reach users (CI, tests, dependencies, docs).
+- Ask the user to confirm the version and the notes.
+
+## 3. Release pull request
+
+- Create the branch `release/v<version>` from the latest `master`.
+- Set `version` in `src/manifest.json`.
+- Update the README where the release changes user-facing behaviour,
+  and with it the store listing text (see `AGENTS.md`).
+- Run lint and tests with the Docker command from `AGENTS.md`.
+- Present the changes and the commit message for review, as for any change.
+- After approval: commit, push and open the pull request `chore: release v<version>`
+  with the release notes in its description.
+  The user merges it.
+
+## 4. Manual smoke test
+
+Ask the user to load the merged `src/` unpacked in branded Edge
+and check the popup and opening tabs, as automation cannot cover branded browsers.
+
+## 5. Draft release
+
+- After approval, start the workflow on `master` and follow it:
+  `gh workflow run release.yml --ref master`, then `gh run watch`.
+- Check the draft `v<version>`: it targets the merge commit of the release pull request
+  and holds `open-multiple-urls-<version>.zip`.
+- Replace the generated notes with the approved ones:
+  `gh release edit v<version> --notes-file <file>`.
+- Ask the user to review and publish the draft on GitHub; publishing creates the tag.
+
+## 6. Edge Add-ons
+
+- Download the zip: `gh release download v<version> --pattern "*.zip"`,
+  into a temporary folder outside the repository.
+- Give the user the zip's path and the Partner Center link from `AGENTS.md`.
+  The user replaces the package and submits; uploads need the user's own click.
+- Propose notes for certification if the reviewers need context
+  (for example that the extension requests no permissions and sends no data).
+- If the listing text changed, update it in Partner Center to match the README.
