@@ -10,14 +10,27 @@ An entry is not a request: do not start on it unless asked.
 
 ## Open decisions (to be discussed step by step)
 
-- Packaging: zip `src/` for the stores (e.g. `Compress-Archive`).
-- Store publishing: private distribution via the Chrome Web Store and/or Edge Add-ons
-  (which stores, visibility options, privacy disclosures,
-  listing text and screenshots, which also go into the README,
-  and the GitHub repository's description and topics).
-- Release and publish workflow.
-  Open: whether the Chrome Web Store and Edge Add-ons APIs can be used
-  without stored long-lived secrets.
-  Reference: the workflows in `F:\DiscogsApiClient\.github\workflows`
-  (OIDC instead of stored keys, manual publish dispatch).
-- Development flow: branching, releases, versioning.
+- Development flow: branching beyond pull requests into `master`.
+- Chrome Web Store: set aside for now; publish there later or not at all.
+
+## Remaining work
+
+- Release workflow, started manually on `master`:
+  zip the contents of `src/` from a fresh checkout
+  and create a draft GitHub release with the zip and generated notes;
+  an agent rewrites the notes, the maintainer publishes, which creates the tag `v<version>`.
+  Document it and the versioning rules in `AGENTS.md`
+  (`manifest.json` is the only source of the version, semantic versioning from `1.0.0`).
+- README with the store listing text, kept in sync with the Edge listing,
+  and the GitHub repository's description and topics.
+- First Edge release: the Partner Center draft is filled in (Hidden, all markets)
+  but holds a temporary package;
+  replace it with the zip of the first release, add the logo and submit.
+  Make the listing Public once the release is verified.
+- Icon before the final release: keep the Bootstrap Icons `box-arrow-up-right` SVG
+  (color `#339AF0`) in the repo as the source,
+  render the 16/32/48/128 icons and a 300×300 store logo from it,
+  and add the Bootstrap Icons MIT license notice.
+- Localization for English and German: `default_locale` and `_locales/<lang>/messages.json`
+  with `__MSG_…__` placeholders for the manifest name and description and all UI strings,
+  so Partner Center detects both languages and each gets its own store listing.

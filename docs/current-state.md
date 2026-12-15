@@ -33,7 +33,7 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 
 | Item | Value |
 | --- | --- |
-| Manifest | V3, version `1.2`, name "Open multiple URLs" |
+| Manifest | V3, version `1.0.0`, name "Open multiple URLs" |
 | Language | JavaScript (ES modules), loaded directly by the browser; no type checking |
 | UI | Own CSS in `src/popup.css`, always dark (`color-scheme: dark`) |
 | Build | none; `src/` is the extension root |
