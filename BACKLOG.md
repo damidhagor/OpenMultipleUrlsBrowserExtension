@@ -14,5 +14,6 @@ An entry is not a request: do not start on it unless asked.
   but holds a temporary package;
   replace it with the zip of the first release,
   add the German listing (Partner Center will detect German from the new package),
-  add the logo (`assets/store-logo.png`) for both languages and submit.
+  add the logo (`assets/store-logo.png`) and the screenshots (`assets/screenshots/<lang>/`)
+  for both languages and submit.
   Make the listing Public once the release is verified.

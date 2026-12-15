@@ -67,3 +67,5 @@ and check the popup and opening tabs, as automation cannot cover branded browser
 - Propose notes for certification if the reviewers need context
   (for example that the extension requests no permissions and sends no data).
 - If the listing text changed, update it in Partner Center to match the README.
+- If the logo or the screenshots in `assets/` changed since the last release,
+  the user uploads them in Partner Center for each language.

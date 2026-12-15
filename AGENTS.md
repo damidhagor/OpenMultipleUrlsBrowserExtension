@@ -47,8 +47,9 @@ other Chromium browsers may work but are not tested or supported.
 - `src/` is the extension root with everything that ships (manifest, HTML, CSS, JS, icons).
   It is exactly what gets loaded unpacked and zipped for the stores.
   It must contain no third-party code that is not reviewed in the repo.
-- `assets/` holds the icon source `icon.svg`, the script `render-icons.js`
-  and the rendered Edge Add-ons logo `store-logo.png`; it is not shipped.
+- `assets/` holds the icon source `icon.svg`, the scripts `render-icons.js`
+  and `render-screenshots.js` and the store images they render
+  (`store-logo.png`, `screenshots/<lang>/`); it is not shipped.
 - `tests/` holds the Playwright specs and `playwright.config.js`.
   Tests live outside `src/`, so they never enter the zip.
 - `package.json` and `package-lock.json` at the root are dev tooling only and never shipped.
@@ -81,6 +82,9 @@ other Chromium browsers may work but are not tested or supported.
   The SVG is drawn on a 16-unit grid as filled rectangles on whole coordinates, not strokes
   (Chromium anti-aliases the corners of 1-pixel strokes),
   so every size that is a multiple of 16 renders without anti-aliasing.
+- **The store screenshots are rendered from the real popup** by `npm run screenshots`
+  (`assets/screenshots/<lang>/`, 1280 × 800, one folder per locale);
+  render them again and commit them in the same change when the popup's look changes.
 
 ## Development environment
 
@@ -107,6 +111,17 @@ docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work `
 
 To apply lint and format fixes, replace `npm run lint && npm test` with `npm run lint -- --write`.
 To render the icons, replace it with `npm run icons`.
+The store screenshots use Segoe UI like Edge on Windows;
+the font file from Windows is mounted read-only and must never be copied into the repo
+(the popup uses only the regular weight; mount further weights if that changes):
+
+```powershell
+docker run --rm -v "${PWD}:/work" -v /work/node_modules `
+  -v "C:\Windows\Fonts\segoeui.ttf:/usr/share/fonts/segoe/segoeui.ttf:ro" -w /work `
+  -e NPM_CONFIG_UPDATE_NOTIFIER=false (Get-Content Dockerfile | docker build -q -) `
+  sh -c "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm run screenshots"
+```
+
 When bumping Playwright by hand, change `@playwright/test` and the image in `Dockerfile`
 (tag and digest) to the same version.
 
