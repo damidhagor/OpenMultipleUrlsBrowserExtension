@@ -10,8 +10,6 @@ An entry is not a request: do not start on it unless asked.
 
 ## Remaining work
 
-- README with the store listing text, kept in sync with the Edge listing,
-  and the GitHub repository's description and topics.
 - First Edge release: the Partner Center draft is filled in (Hidden, all markets)
   but holds a temporary package;
   replace it with the zip of the first release,

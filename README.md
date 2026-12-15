@@ -1,13 +1,25 @@
-# Open Multiple URLs Browser Extension
+# Open multiple URLs
 
-This extensions offers a popup for entering multiple URLs or any text containing URLs.
-With either hitting Enter or the button the extension parses the URLs from the input
-and opens a new tab for each of them.
+A browser extension for Microsoft Edge that opens all links in a piece of text at once,
+each in its own tab.
 
-See [AGENTS.md](AGENTS.md) for contributor/agent guidance
-and [docs/current-state.md](docs/current-state.md) for the current state and known issues.
+## Features
 
-## Icon
+- Finds every http and https link in the text and skips duplicates.
+- Leaves out punctuation around links,
+  such as the period at the end of a sentence or a closing bracket.
+- Opens the tabs in the background, so you stay on your current page.
+- Asks for confirmation before opening more than 30 tabs.
+- Available in English and German.
 
-The icon is drawn in [assets/icon.svg](assets/icon.svg) (color `#339AF0`);
-`npm run icons` renders the PNG icons and the store logo from it.
+## How to use it
+
+1. Click the extension icon in the toolbar.
+2. Paste or type any text containing links: a list, an email, notes or a chat message.
+   The links don't have to be on separate lines.
+3. Press Enter or click the button to open them.
+
+## Privacy
+
+The extension needs no permissions.
+The text is only processed inside the popup and is never stored or sent anywhere.
