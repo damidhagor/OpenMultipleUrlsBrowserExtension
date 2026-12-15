@@ -16,9 +16,10 @@ const sampleText = {
         "und die aktuellen Zahlen: https://example.net/numbers.",
 };
 
+// One screenshot per theme, so the store shows both.
 const scenes = [
-    { name: "empty", text: "" },
-    { name: "urls", text: (language) => sampleText[language] },
+    { name: "empty", colorScheme: "light", text: "" },
+    { name: "urls", colorScheme: "dark", text: (language) => sampleText[language] },
 ];
 
 for (const language of Object.keys(sampleText)) {
@@ -33,6 +34,7 @@ for (const language of Object.keys(sampleText)) {
     mkdirSync(new URL(`screenshots/${language}`, import.meta.url), { recursive: true });
 
     for (const scene of scenes) {
+        await page.emulateMedia({ colorScheme: scene.colorScheme });
         await page.goto(popupUrl);
         // Edge on Windows renders system-ui as Segoe UI; on Linux it would be another font.
         await page.addStyleTag({ content: 'body { font-family: "Segoe UI" }' });

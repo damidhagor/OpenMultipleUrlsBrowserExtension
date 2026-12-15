@@ -8,28 +8,6 @@ Evaluate every mistake, trap, wrong assumption, correction or style choice from 
 for inclusion here.
 Present proposed additions to the user; do not commit changes to this file without approval.
 
-## Overhaul in progress (temporary)
-
-The extension is being overhauled step by step.
-While this section exists:
-
-- [docs/current-state.md](docs/current-state.md) describes the current state and known issues.
-  Whenever a change affects something listed there (fixes an issue, changes tooling or behaviour),
-  update it in the same change.
-- [BACKLOG.md](BACKLOG.md) tracks open decisions and remaining work;
-  read it when the user asks what to do next.
-  When a decision is made, document it in the matching section of this file
-  and remove it from the backlog.
-- Anything not documented in this file is undecided.
-  Discuss options with the user before introducing it,
-  and do not document commands or processes here until they are decided.
-  Do not treat the current setup as a convention.
-- Each fact has one home: rules here, state and known issues in `docs/current-state.md`,
-  open decisions and todos in `BACKLOG.md`.
-
-When the overhaul is finished, move what is still relevant from both files
-into `README.md` and this file, then delete them together with this section.
-
 ## Project
 
 "Open multiple URLs" is a small browser extension:
@@ -69,6 +47,9 @@ other Chromium browsers may work but are not tested or supported.
 - Comment only what is not obvious from the code; no JSDoc on private helpers.
 - Pure logic (URL parsing) lives in its own module without browser API access,
   so it can be unit tested.
+- The popup follows the browser's light or dark theme:
+  every color that differs between them is a variable in `:root` of `src/popup.css`,
+  defined with `light-dark()`; rules use only these variables.
 - **User-visible texts live only in `src/_locales/<lang>/messages.json`** (English and German),
   never in HTML or JS.
   HTML marks elements with `data-i18n` (text) or `data-i18n-label` (`aria-label`);
@@ -130,6 +111,9 @@ When bumping Playwright by hand, change `@playwright/test` and the image in `Doc
 - **Playwright** runs all tests in one test run:
   unit tests for pure logic and a few end-to-end tests
   that load `src/` as an unpacked extension in Playwright's bundled Chromium.
+- Tests pin down the extension's current state, including what the rules in this file require.
+  Any change of that state makes them fail, so it is noticed and made deliberately.
+  Not everything a test checks is a rule.
 - End-to-end tests use `http://` URLs on `.example` hosts;
   every host resolves to a local test server, so opened tabs never reach the internet.
 - Known bugs are covered by tests marked `test.fail()` that state the intended behaviour;
@@ -203,8 +187,10 @@ The procedure is the `release` skill (`.claude/skills/release/SKILL.md`).
 - The maintainer uploads the release's zip in Partner Center and submits it for review;
   there is no store API access.
   Partner Center: <https://partner.microsoft.com>.
-- The store listing text and the README describe the extension the same way:
-  change them together.
+- The store listing text lives only in Partner Center and is written for store users.
+  `README.md` documents the repository; its description of the extension builds on the listing
+  but may include more.
+  When user-facing behaviour changes, check both.
 
 ## CI security rules
 
@@ -228,6 +214,8 @@ These apply to every CI workflow.
 - **Markdown: one sentence per line**; break longer sentences at clause boundaries
   so lines stay under about 100 characters (tables, links and code excepted).
 - Readmes and docs describe the current state only; history and rationale belong in git history.
+- Each fact has one home: rules in this file, the description of the repository in `README.md`,
+  nothing repeated in code comments or other files.
 
 ## Rules for agents
 
@@ -259,6 +247,9 @@ These apply to every CI workflow.
 
 ### Working style
 
+- Anything not documented in this file is undecided:
+  discuss options with the user before introducing new tools, dependencies or processes,
+  and do not document them here until they are decided.
 - Prefer the maintainable, extensible solution over the smallest diff,
   but stay within what was asked and take one step at a time.
   Make small, focused changes;

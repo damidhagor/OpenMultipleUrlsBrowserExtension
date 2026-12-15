@@ -3,6 +3,8 @@
 A browser extension for Microsoft Edge that opens all links in a piece of text at once,
 each in its own tab.
 
+![The popup with pasted text containing three links](assets/screenshots/en/urls.png)
+
 ## Features
 
 - Finds every http and https link in the text and skips duplicates.
@@ -10,7 +12,14 @@ each in its own tab.
   such as the period at the end of a sentence or a closing bracket.
 - Opens the tabs in the background, so you stay on your current page.
 - Asks for confirmation before opening more than 30 tabs.
+- Follows the browser's light or dark theme.
 - Available in English and German.
+
+## Installation
+
+1. Download or clone this repository.
+2. Open `edge://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `src` folder.
 
 ## How to use it
 
@@ -23,3 +32,12 @@ each in its own tab.
 
 The extension needs no permissions.
 The text is only processed inside the popup and is never stored or sent anywhere.
+
+## Support
+
+Report problems and ideas in the
+[issues](https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension/issues).
+
+## Development
+
+See [AGENTS.md](AGENTS.md) for the repository layout, tools and conventions.
