@@ -39,8 +39,9 @@ Every step that changes something outside the working tree
   and propose matching changes to the store listing text (see `AGENTS.md`).
 - Run lint and tests with the Docker command from `AGENTS.md`.
 - Present the changes and the commit message for review, as for any change.
-- After approval: commit, push and open the pull request `chore: release v<version>`
-  with the release notes in its description.
+- After approval: commit, push and open the pull request `chore: release v<version>`;
+  its description lists the changes made (version, README), the release notes go only
+  into the GitHub release.
   The user merges it.
 
 ## 4. Manual smoke test

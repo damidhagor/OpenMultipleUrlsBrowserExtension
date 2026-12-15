@@ -233,6 +233,8 @@ These apply to every CI workflow.
   Pushing is a separate approval.
 - `master` changes only through pull requests, which are squash-merged;
   the pull request's title and description become the commit message.
+  The description documents the changes made, not features for users,
+  and has no "Generated with" line.
 - Each change gets its own short-lived branch and pull request,
   named `<type>/<topic>` after its conventional-commit type (e.g. `fix/trailing-bracket`);
   releases use `release/v<version>`.
