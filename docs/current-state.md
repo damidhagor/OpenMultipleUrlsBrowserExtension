@@ -46,7 +46,7 @@ If no URL is found, the button is disabled and Enter does nothing; if some tabs 
 
 ## Manifest
 
-- `action.default_popup` = `popup.html`; icons 16/32/48/128.
+- `action.default_popup` = `popup.html`; icons 16/32/48/128, rendered from `assets/icon.svg`.
 - No `incognito` key (default `spanning`): the extension only opens tabs, so it needs no separate incognito instance.
 - No `permissions`, no `host_permissions`, no background service worker, no content scripts;
   `tests/manifest.spec.js` guards this.

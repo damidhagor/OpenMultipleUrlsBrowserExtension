@@ -47,6 +47,8 @@ other Chromium browsers may work but are not tested or supported.
 - `src/` is the extension root with everything that ships (manifest, HTML, CSS, JS, icons).
   It is exactly what gets loaded unpacked and zipped for the stores.
   It must contain no third-party code that is not reviewed in the repo.
+- `assets/` holds the icon source `icon.svg`, the script `render-icons.js`
+  and the rendered Edge Add-ons logo `store-logo.png`; it is not shipped.
 - `tests/` holds the Playwright specs and `playwright.config.js`.
   Tests live outside `src/`, so they never enter the zip.
 - `package.json` and `package-lock.json` at the root are dev tooling only and never shipped.
@@ -73,6 +75,12 @@ other Chromium browsers may work but are not tested or supported.
   Texts with a count have one key per plural category (`_one`, `_other`).
   Every locale has the same keys (`tests/manifest.spec.js`);
   translate new texts into German in the same change.
+- **The icons are rendered from `assets/icon.svg`** by `npm run icons`
+  (`src/images/icon*.png` and `assets/store-logo.png`); never edit the PNGs by hand,
+  and commit them together with the SVG change.
+  The SVG is drawn on a 16-unit grid as filled rectangles on whole coordinates, not strokes
+  (Chromium anti-aliases the corners of 1-pixel strokes),
+  so every size that is a multiple of 16 renders without anti-aliasing.
 
 ## Development environment
 
@@ -98,6 +106,7 @@ docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work `
 ```
 
 To apply lint and format fixes, replace `npm run lint && npm test` with `npm run lint -- --write`.
+To render the icons, replace it with `npm run icons`.
 When bumping Playwright by hand, change `@playwright/test` and the image in `Dockerfile`
 (tag and digest) to the same version.
 

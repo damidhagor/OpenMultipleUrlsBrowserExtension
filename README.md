@@ -9,5 +9,5 @@ and [docs/current-state.md](docs/current-state.md) for the current state and kno
 
 ## Icon
 
-https://icons.getbootstrap.com/icons/box-arrow-up-right/
-Color: #339AF0
+The icon is drawn in [assets/icon.svg](assets/icon.svg) (color `#339AF0`);
+`npm run icons` renders the PNG icons and the store logo from it.

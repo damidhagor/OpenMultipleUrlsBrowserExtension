@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="#339AF0">
+    <title>Open multiple URLs</title>
+    <path d="M0 6h10v10h-10z m1 1v8h8v-8z" fill-rule="evenodd" />
+    <path d="M3 3h10v1h-10z M3 4h1v3h-1z M12 4h1v9h-1z M9 12h3v1h-3z" />
+    <path d="M6 0h10v1h-10z M6 1h1v3h-1z M15 1h1v9h-1z M12 9h3v1h-3z" />
+</svg>

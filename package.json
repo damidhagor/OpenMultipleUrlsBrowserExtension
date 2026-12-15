@@ -3,7 +3,8 @@
   "type": "module",
   "scripts": {
     "lint": "biome check",
-    "test": "playwright test --config tests/playwright.config.js"
+    "test": "playwright test --config tests/playwright.config.js",
+    "icons": "node assets/render-icons.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

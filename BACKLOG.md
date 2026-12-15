@@ -16,9 +16,5 @@ An entry is not a request: do not start on it unless asked.
   but holds a temporary package;
   replace it with the zip of the first release,
   add the German listing (Partner Center will detect German from the new package),
-  add the logo for both languages and submit.
+  add the logo (`assets/store-logo.png`) for both languages and submit.
   Make the listing Public once the release is verified.
-- Icon before the final release: keep the Bootstrap Icons `box-arrow-up-right` SVG
-  (color `#339AF0`) in the repo as the source,
-  render the 16/32/48/128 icons and a 300×300 store logo from it,
-  and add the Bootstrap Icons MIT license notice.
