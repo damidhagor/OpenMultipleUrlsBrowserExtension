@@ -31,7 +31,7 @@ for (const language of Object.keys(sampleText)) {
         deviceScaleFactor: 2,
     });
     const page = await context.newPage();
-    mkdirSync(new URL(`screenshots/${language}`, import.meta.url), { recursive: true });
+    mkdirSync(new URL(`${language}/screenshots`, import.meta.url), { recursive: true });
 
     for (const scene of scenes) {
         await page.emulateMedia({ colorScheme: scene.colorScheme });
@@ -65,7 +65,7 @@ for (const language of Object.keys(sampleText)) {
                 `<img src="data:image/png;base64,${popup}" width="800" height="600" ` +
                 `style="border-radius:8px;box-shadow:0 8px 32px rgb(0 0 0 / 25%)"></body>`,
         );
-        const path = `screenshots/${language}/${scene.name}.png`;
+        const path = `${language}/screenshots/${scene.name}.png`;
         writeFileSync(new URL(path, import.meta.url), await frame.screenshot({ scale: "css" }));
         await frame.close();
         console.log(path);

@@ -36,7 +36,7 @@ Every step that changes something outside the working tree
 - Create the branch `release/v<version>` from the latest `master`.
 - Set `version` in `src/manifest.json`.
 - Update the README where the release changes user-facing behaviour,
-  and propose matching changes to the store listing text (see `AGENTS.md`).
+  and propose matching changes to the store listing in `assets/<lang>/` (see `AGENTS.md`).
 - Run lint and tests with the Docker command from `AGENTS.md`.
 - Present the changes and the commit message for review, as for any change.
 - After approval: commit, push and open the pull request `chore: release v<version>`;
@@ -67,6 +67,8 @@ and check the popup and opening tabs, as automation cannot cover branded browser
   The user replaces the package and submits; uploads need the user's own click.
 - Propose notes for certification if the reviewers need context
   (for example that the extension requests no permissions and sends no data).
-- If listing text changes were approved, update them in Partner Center for each language.
+- After the package upload, compare each language's listing in Partner Center
+  with `assets/<lang>/description.txt` and `search-terms.txt`,
+  and fill in what differs or is missing.
 - If the logo or the screenshots in `assets/` changed since the last release,
-  the user uploads them in Partner Center for each language.
+  or Partner Center lost them, the user uploads them for each language.

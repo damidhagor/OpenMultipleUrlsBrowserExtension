@@ -3,7 +3,7 @@
 A browser extension for Microsoft Edge that opens all links in a piece of text at once,
 each in its own tab.
 
-![The popup with pasted text containing three links](assets/screenshots/en/urls.png)
+![The popup with pasted text containing three links](assets/en/screenshots/urls.png)
 
 ## Features
 

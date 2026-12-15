@@ -26,8 +26,10 @@ other Chromium browsers may work but are not tested or supported.
   It is exactly what gets loaded unpacked and zipped for the stores.
   It must contain no third-party code that is not reviewed in the repo.
 - `assets/` holds the icon source `icon.svg`, the scripts `render-icons.js`
-  and `render-screenshots.js` and the store images they render
-  (`store-logo.png`, `screenshots/<lang>/`); it is not shipped.
+  and `render-screenshots.js`, the store logo `store-logo.png`
+  and one folder per locale with that language's store listing
+  (`<lang>/description.txt`, `<lang>/search-terms.txt` with one term per line,
+  `<lang>/screenshots/`); it is not shipped.
 - `tests/` holds the Playwright specs and `playwright.config.js`.
   Tests live outside `src/`, so they never enter the zip.
 - `package.json` and `package-lock.json` at the root are dev tooling only and never shipped.
@@ -64,7 +66,7 @@ other Chromium browsers may work but are not tested or supported.
   (Chromium anti-aliases the corners of 1-pixel strokes),
   so every size that is a multiple of 16 renders without anti-aliasing.
 - **The store screenshots are rendered from the real popup** by `npm run screenshots`
-  (`assets/screenshots/<lang>/`, 1280 × 800, one folder per locale);
+  (`assets/<lang>/screenshots/`, 1280 × 800);
   render them again and commit them in the same change when the popup's look changes.
 
 ## Development environment
@@ -187,7 +189,10 @@ The procedure is the `release` skill (`.claude/skills/release/SKILL.md`).
 - The maintainer uploads the release's zip in Partner Center and submits it for review;
   there is no store API access.
   Partner Center: <https://partner.microsoft.com>.
-- The store listing text lives only in Partner Center and is written for store users.
+- The store listing (description, search terms, screenshots) lives in `assets/<lang>/`
+  and is written for store users.
+  Partner Center is filled from it and never edited directly;
+  a listing change goes through a pull request like any other change.
   `README.md` documents the repository; its description of the extension builds on the listing
   but may include more.
   When user-facing behaviour changes, check both.
