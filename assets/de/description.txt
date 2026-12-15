@@ -1,0 +1,16 @@
+Diese Erweiterung öffnet alle Links in einem Text auf einmal, jeden in einem eigenen Tab.
+
+So funktioniert es:
+1. Klicken Sie in der Symbolleiste auf das Symbol der Erweiterung.
+2. Fügen Sie einen beliebigen Text mit Links ein oder tippen Sie ihn: eine Liste, eine E-Mail, Notizen oder eine Chatnachricht. Die Links müssen nicht in eigenen Zeilen stehen.
+3. Drücken Sie Enter oder klicken Sie auf die Schaltfläche, um sie zu öffnen.
+
+Funktionen:
+- Findet jeden http- und https-Link im Text und überspringt doppelte.
+- Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
+- Öffnet die Tabs im Hintergrund, sodass Sie auf Ihrer aktuellen Seite bleiben.
+- Fragt nach, bevor mehr als 30 Tabs geöffnet werden.
+
+Datenschutz: Die Erweiterung benötigt keine Berechtigungen. Der Text wird nur im Popup verarbeitet und nie gespeichert oder irgendwohin gesendet.
+
+Projekt: https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension

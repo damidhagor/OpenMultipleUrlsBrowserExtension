@@ -1,0 +1,58 @@
+{
+  "locale": { "message": "de" },
+  "extName": { "message": "Mehrere URLs öffnen" },
+  "extDescription": {
+    "message": "Text mit URLs einfügen und jede davon in einem eigenen Tab öffnen."
+  },
+  "inputLabel": { "message": "Text mit URLs" },
+  "hintPaste": { "message": "Text mit URLs einfügen oder eingeben." },
+  "hintEnter": { "message": "Öffnet die Tabs" },
+  "hintShiftEnter": { "message": "Fügt eine Zeile ein" },
+  "noUrls": { "message": "Keine URLs gefunden" },
+  "openTabs_one": {
+    "message": "$COUNT$ Tab öffnen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_other": {
+    "message": "$COUNT$ Tabs öffnen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "$COUNT$ Tab wird geöffnet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "$COUNT$ Tabs werden geöffnet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle": {
+    "message": "$COUNT$ Tabs öffnen?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Das kann den Browser verlangsamen." },
+  "confirmButton": {
+    "message": "$COUNT$ Tabs öffnen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "cancel": { "message": "Abbrechen" },
+  "failuresStatus_one": {
+    "message": "$FAILED$ von $TOTAL$ Tabs konnte nicht geöffnet werden.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_other": {
+    "message": "$FAILED$ von $TOTAL$ Tabs konnten nicht geöffnet werden.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ fehlgeschlagen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Tabs, die nicht geöffnet werden konnten" },
+  "close": { "message": "Schließen" }
+}
