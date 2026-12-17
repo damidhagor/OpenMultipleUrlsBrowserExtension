@@ -1,5 +1,8 @@
 # Open multiple URLs
 
+[![CI](https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension/actions/workflows/ci.yml)
+<a href="https://microsoftedge.microsoft.com/addons/detail/open-multiple-urls/lapombojolgaadlcklbjochpkbjinidd"><img src="assets/edge-add-ons-badge.png" alt="Get it from Microsoft Edge" height="32"></a>
+
 A browser extension for Microsoft Edge that opens all links in a piece of text at once,
 each in its own tab.
 
@@ -16,6 +19,11 @@ each in its own tab.
 - Available in English and German.
 
 ## Installation
+
+Install it from
+[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/open-multiple-urls/lapombojolgaadlcklbjochpkbjinidd).
+
+To run it from source instead:
 
 1. Download or clone this repository.
 2. Open `edge://extensions` and turn on **Developer mode**.
