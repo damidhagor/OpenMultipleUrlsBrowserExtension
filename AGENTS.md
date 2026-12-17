@@ -26,7 +26,10 @@ other Chromium browsers may work but are not tested or supported.
   It is exactly what gets loaded unpacked and zipped for the stores.
   It must contain no third-party code that is not reviewed in the repo.
 - `assets/` holds the icon source `icon.svg`, the scripts `render-icons.js`
-  and `render-screenshots.js`, the store logo `store-logo.png`
+  and `render-screenshots.js`, the store logo `store-logo.png`,
+  Microsoft's unchanged Edge Add-ons badge `edge-add-ons-badge.png` for the README
+  (the English PNG from the badge zip linked in
+  [Use the Microsoft Edge Add-ons badge](https://learn.microsoft.com/microsoft-edge/extensions/publish/add-ons-badge))
   and one folder per locale with that language's store listing
   (`<lang>/description.txt`, `<lang>/search-terms.txt` with one term per line,
   `<lang>/screenshots/`); it is not shipped.
