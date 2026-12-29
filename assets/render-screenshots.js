@@ -26,6 +26,10 @@ const sampleText = {
         "Olá, pessoal, aqui estão os links para a reunião de amanhã: " +
         "o relatório (https://example.com/report), os slides em https://example.org/slides " +
         "e os números mais recentes: https://example.net/numbers.",
+    pl:
+        "Cześć wszystkim, oto linki na jutrzejsze spotkanie: " +
+        "raport (https://example.com/report), slajdy: https://example.org/slides " +
+        "i najnowsze dane: https://example.net/numbers.",
 };
 
 // The fonts that Edge uses for system-ui on Windows in each language.

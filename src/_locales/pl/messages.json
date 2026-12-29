@@ -1,0 +1,110 @@
+{
+  "locale": { "message": "pl" },
+  "extName": { "message": "Otwórz wiele linków" },
+  "extDescription": {
+    "message": "Wklej tekst zawierający adresy URL i otwórz każdy z nich na osobnej karcie."
+  },
+  "inputLabel": { "message": "Tekst zawierający adresy URL" },
+  "hintPaste": { "message": "Wklej lub wpisz tekst zawierający adresy URL." },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "Otwiera karty" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "Dodaje wiersz" },
+  "noUrls": { "message": "Nie znaleziono adresów URL" },
+  "openTabs_one": {
+    "message": "Otwórz $COUNT$ kartę",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_few": {
+    "message": "Otwórz $COUNT$ karty",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_many": {
+    "message": "Otwórz $COUNT$ kart",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Otwieranie $COUNT$ karty",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_few": {
+    "message": "Otwieranie $COUNT$ kart",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_many": {
+    "message": "Otwieranie $COUNT$ kart",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "Otworzyć $COUNT$ kartę?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_few": {
+    "message": "Otworzyć $COUNT$ karty?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_many": {
+    "message": "Otworzyć $COUNT$ kart?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Może to spowolnić przeglądarkę." },
+  "confirmButton_one": {
+    "message": "Otwórz $COUNT$ kartę",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_few": {
+    "message": "Otwórz $COUNT$ karty",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_many": {
+    "message": "Otwórz $COUNT$ kart",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "zablokowano: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_few": {
+    "message": "zablokowano: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_many": {
+    "message": "zablokowano: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Ustawienia" },
+  "convertHttp": { "message": "Zamieniaj linki http na https" },
+  "httpsOnly": { "message": "Otwieraj tylko linki https" },
+  "newWindow": { "message": "Otwieraj w nowym oknie" },
+  "groupTabs": { "message": "Otwieraj w nowej grupie kart" },
+  "confirmAbove": { "message": "Limit kart bez potwierdzenia" },
+  "confirmNoLimit": { "message": "Brak" },
+  "cancel": { "message": "Anuluj" },
+  "failuresStatus_one": {
+    "message": "Nie udało się otworzyć kart: $FAILED$ z $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_few": {
+    "message": "Nie udało się otworzyć kart: $FAILED$ z $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_many": {
+    "message": "Nie udało się otworzyć kart: $FAILED$ z $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "Nie otwarto: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Karty, których nie udało się otworzyć" },
+  "close": { "message": "Zamknij" }
+}

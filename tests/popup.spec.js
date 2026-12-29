@@ -834,6 +834,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "Isso pode deixar o navegador lento.",
         cancel: "Cancelar",
     },
+    pl: {
+        extName: "Otwórz wiele linków",
+        settings: "Ustawienia",
+        inputLabel: "Tekst zawierający adresy URL",
+        hintPaste: "Wklej lub wpisz tekst zawierający adresy URL.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Otwiera karty",
+        hintShiftEnter: "Dodaje wiersz",
+        convertHttp: "Zamieniaj linki http na https",
+        httpsOnly: "Otwieraj tylko linki https",
+        newWindow: "Otwieraj w nowym oknie",
+        groupTabs: "Otwieraj w nowej grupie kart",
+        confirmAbove: "Limit kart bez potwierdzenia",
+        failuresTitle: "Karty, których nie udało się otworzyć",
+        close: "Zamknij",
+        confirmText: "Może to spowolnić przeglądarkę.",
+        cancel: "Anuluj",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -946,6 +965,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "Não foi possível abrir 2 de 2 guias.",
         fiveFailed: "Não foi possível abrir 5 de 5 guias.",
         failuresLabel: "2 com falha",
+    },
+    pl: {
+        noUrls: "Nie znaleziono adresów URL",
+        oneTab: "Otwórz 1 kartę (zablokowano: 1)",
+        twoTabs: "Otwórz 2 karty (zablokowano: 2)",
+        fiveTabs: "Otwórz 5 kart (zablokowano: 5)",
+        noLimit: "Brak",
+        confirmTitle: "Otworzyć 31 kart?",
+        confirmButton: "Otwórz 31 kart",
+        openingOne: "Otwieranie 1 karty",
+        openingTwo: "Otwieranie 2 kart",
+        openingFive: "Otwieranie 5 kart",
+        oneFailed: "Nie udało się otworzyć kart: 1 z 2.",
+        twoFailed: "Nie udało się otworzyć kart: 2 z 2.",
+        fiveFailed: "Nie udało się otworzyć kart: 5 z 5.",
+        failuresLabel: "Nie otwarto: 2",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {

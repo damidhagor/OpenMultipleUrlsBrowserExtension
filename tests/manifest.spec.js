@@ -36,7 +36,7 @@ const pluralKeys = Object.keys(defaultMessages)
 
 test("every locale has the messages of the default locale in its own plural categories", () => {
     const fixedKeys = Object.keys(defaultMessages).filter((key) => !key.includes("_"));
-    expect(locales.toSorted()).toEqual(["de", "en", "es", "fr", "pt_BR"]);
+    expect(locales.toSorted()).toEqual(["de", "en", "es", "fr", "pl", "pt_BR"]);
     for (const locale of locales) {
         // The folder is named pt_BR, but the language code in HTML and Intl is pt-BR.
         const language = locale.replace("_", "-");
