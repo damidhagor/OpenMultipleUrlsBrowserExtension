@@ -60,8 +60,9 @@ other Chromium browsers may work but are not tested or supported.
   never in HTML or JS.
   HTML marks elements with `data-i18n` (text) or `data-i18n-label` (`aria-label`);
   JS uses `getLocalizedText` and `getLocalizedPluralText` from `src/scripts/i18n.js`.
-  Texts with a count have one key per plural category (`_one`, `_other`).
-  Every locale has the same keys (`tests/manifest.spec.js`);
+  Texts with a count have one key per plural category that whole numbers use in the language
+  (English `_one` and `_other`, Russian `_one`, `_few` and `_many`, Japanese only `_other`).
+  Apart from that, every locale has the same keys (`tests/manifest.spec.js`);
   translate new and changed texts into every language in the same change.
   A separate agent reviews each translation before it is committed,
   checking it against dictionaries and the help pages of Edge and Chrome.
@@ -102,13 +103,19 @@ docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work `
 
 To apply lint and format fixes, replace `npm run lint && npm test` with `npm run lint -- --write`.
 To render the icons, replace it with `npm run icons`.
-The store screenshots use Segoe UI like Edge on Windows;
-the font file from Windows is mounted read-only and must never be copied into the repo
+The store screenshots use the same fonts as Edge on Windows:
+Segoe UI, and Yu Gothic UI, Microsoft YaHei UI and Microsoft JhengHei UI
+for Japanese, Simplified and Traditional Chinese.
+The font files from Windows are mounted read-only and must never be copied into the repo
 (the popup uses only the regular weight; mount further weights if that changes):
 
 ```powershell
 docker run --rm -v "${PWD}:/work" -v /work/node_modules `
-  -v "C:\Windows\Fonts\segoeui.ttf:/usr/share/fonts/segoe/segoeui.ttf:ro" -w /work `
+  -v "C:\Windows\Fonts\segoeui.ttf:/usr/share/fonts/windows/segoeui.ttf:ro" `
+  -v "C:\Windows\Fonts\YuGothM.ttc:/usr/share/fonts/windows/YuGothM.ttc:ro" `
+  -v "C:\Windows\Fonts\msyh.ttc:/usr/share/fonts/windows/msyh.ttc:ro" `
+  -v "C:\Windows\Fonts\msjh.ttc:/usr/share/fonts/windows/msjh.ttc:ro" `
+  -w /work `
   -e NPM_CONFIG_UPDATE_NOTIFIER=false (Get-Content Dockerfile | docker build -q -) `
   sh -c "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm run screenshots"
 ```

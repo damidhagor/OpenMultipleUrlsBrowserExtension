@@ -6,7 +6,9 @@
   },
   "inputLabel": { "message": "Texto com URLs" },
   "hintPaste": { "message": "Colar ou digitar um texto com URLs." },
+  "keyEnter": { "message": "Enter" },
   "hintEnter": { "message": "Abre as guias" },
+  "keyShift": { "message": "Shift" },
   "hintShiftEnter": { "message": "Adiciona uma linha" },
   "noUrls": { "message": "Nenhuma URL encontrada" },
   "openTabs_one": {
@@ -25,12 +27,20 @@
     "message": "Abrindo $COUNT$ guias",
     "placeholders": { "count": { "content": "$1" } }
   },
-  "confirmTitle": {
+  "confirmTitle_one": {
+    "message": "Abrir $COUNT$ guia?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
     "message": "Abrir $COUNT$ guias?",
     "placeholders": { "count": { "content": "$1" } }
   },
   "confirmText": { "message": "Isso pode deixar o navegador lento." },
-  "confirmButton": {
+  "confirmButton_one": {
+    "message": "Abrir $COUNT$ guia",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
     "message": "Abrir $COUNT$ guias",
     "placeholders": { "count": { "content": "$1" } }
   },

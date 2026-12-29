@@ -6,7 +6,9 @@
   },
   "inputLabel": { "message": "Texto con URL" },
   "hintPaste": { "message": "Pegar o escribir un texto con URL." },
+  "keyEnter": { "message": "Enter" },
   "hintEnter": { "message": "Abre las pestañas" },
+  "keyShift": { "message": "Mayús" },
   "hintShiftEnter": { "message": "Inserta un salto de línea" },
   "noUrls": { "message": "No se encontró ninguna URL" },
   "openTabs_one": {
@@ -25,12 +27,20 @@
     "message": "Abriendo $COUNT$ pestañas",
     "placeholders": { "count": { "content": "$1" } }
   },
-  "confirmTitle": {
+  "confirmTitle_one": {
+    "message": "¿Abrir $COUNT$ pestaña?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
     "message": "¿Abrir $COUNT$ pestañas?",
     "placeholders": { "count": { "content": "$1" } }
   },
   "confirmText": { "message": "Esto puede ralentizar el navegador." },
-  "confirmButton": {
+  "confirmButton_one": {
+    "message": "Abrir $COUNT$ pestaña",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
     "message": "Abrir $COUNT$ pestañas",
     "placeholders": { "count": { "content": "$1" } }
   },

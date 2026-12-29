@@ -24,21 +24,38 @@ test("the manifest requests only the storage permission and runs no background c
     }
 });
 
-test("every locale has the same messages as the default locale", () => {
-    const keys = Object.keys(messages[manifest.default_locale]).toSorted();
+// Every language has its own plural categories: English has two, Russian three, Japanese one.
+const getPluralCategories = (language) => {
+    const rules = new Intl.PluralRules(language);
+    return [...new Set(Array.from({ length: 1000 }, (_, count) => rules.select(count)))];
+};
+const defaultMessages = messages[manifest.default_locale];
+const pluralKeys = Object.keys(defaultMessages)
+    .filter((key) => key.endsWith("_other"))
+    .map((key) => key.replace("_other", ""));
+
+test("every locale has the messages of the default locale in its own plural categories", () => {
+    const fixedKeys = Object.keys(defaultMessages).filter((key) => !key.includes("_"));
     expect(locales.toSorted()).toEqual(["de", "en", "es", "fr", "pt_BR"]);
     for (const locale of locales) {
-        expect(Object.keys(messages[locale]).toSorted(), locale).toEqual(keys);
         // The folder is named pt_BR, but the language code in HTML and Intl is pt-BR.
-        expect(messages[locale].locale.message, locale).toBe(locale.replace("_", "-"));
+        const language = locale.replace("_", "-");
+        expect(messages[locale].locale.message, locale).toBe(language);
+        const categories = getPluralCategories(language);
+        expect(Object.keys(messages[locale]).toSorted(), locale).toEqual(
+            [
+                ...fixedKeys,
+                ...pluralKeys.flatMap((key) => categories.map((name) => `${key}_${name}`)),
+            ].toSorted(),
+        );
     }
 });
 
 test("every translation uses the placeholders of the default locale", () => {
     const usedPlaceholders = (text) => (text.match(/\$\w+\$/g) ?? []).toSorted();
-    for (const [key, original] of Object.entries(messages[manifest.default_locale])) {
-        for (const locale of locales) {
-            const translation = messages[locale][key];
+    for (const locale of locales) {
+        for (const [key, translation] of Object.entries(messages[locale])) {
+            const original = defaultMessages[key.replace(/_\w+$/, "_other")];
             expect(usedPlaceholders(translation.message), `${locale}: ${key}`).toEqual(
                 usedPlaceholders(original.message),
             );

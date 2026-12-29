@@ -744,6 +744,8 @@ for (const [language, texts] of Object.entries({
         settings: "Settings",
         inputLabel: "Text containing URLs",
         hintPaste: "Paste or enter text containing URLs.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
         hintEnter: "Opens the tabs",
         hintShiftEnter: "Adds a line",
         convertHttp: "Convert http links to https",
@@ -761,6 +763,8 @@ for (const [language, texts] of Object.entries({
         settings: "Einstellungen",
         inputLabel: "Text mit URLs",
         hintPaste: "Text mit URLs einfügen oder eingeben.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
         hintEnter: "Öffnet die Tabs",
         hintShiftEnter: "Fügt eine Zeile ein",
         convertHttp: "http-Links in https umwandeln",
@@ -778,6 +782,8 @@ for (const [language, texts] of Object.entries({
         settings: "Configuración",
         inputLabel: "Texto con URL",
         hintPaste: "Pegar o escribir un texto con URL.",
+        keyEnter: "Enter",
+        keyShift: "Mayús",
         hintEnter: "Abre las pestañas",
         hintShiftEnter: "Inserta un salto de línea",
         convertHttp: "Convertir enlaces http en https",
@@ -795,6 +801,8 @@ for (const [language, texts] of Object.entries({
         settings: "Paramètres",
         inputLabel: "Texte contenant des URL",
         hintPaste: "Coller ou saisir un texte contenant des URL.",
+        keyEnter: "Entrée",
+        keyShift: "Maj",
         hintEnter: "Ouvre les onglets",
         hintShiftEnter: "Ajoute une ligne",
         convertHttp: "Convertir les liens http en https",
@@ -812,6 +820,8 @@ for (const [language, texts] of Object.entries({
         settings: "Configurações",
         inputLabel: "Texto com URLs",
         hintPaste: "Colar ou digitar um texto com URLs.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
         hintEnter: "Abre as guias",
         hintShiftEnter: "Adiciona uma linha",
         convertHttp: "Converter links http em https",
@@ -861,65 +871,80 @@ for (const [language, texts] of Object.entries({
         noUrls: "No URLs found",
         oneTab: "Open 1 Tab (1 blocked)",
         twoTabs: "Open 2 Tabs (2 blocked)",
+        fiveTabs: "Open 5 Tabs (5 blocked)",
         noLimit: "None",
         confirmTitle: "Open 31 tabs?",
         confirmButton: "Open 31 tabs",
         openingOne: "Opening 1 Tab",
         openingTwo: "Opening 2 Tabs",
+        openingFive: "Opening 5 Tabs",
         oneFailed: "1 of 2 tabs failed to open.",
         twoFailed: "2 of 2 tabs failed to open.",
+        fiveFailed: "5 of 5 tabs failed to open.",
         failuresLabel: "2 failed",
     },
     de: {
         noUrls: "Keine URLs gefunden",
         oneTab: "1 Tab öffnen (1 blockiert)",
         twoTabs: "2 Tabs öffnen (2 blockiert)",
+        fiveTabs: "5 Tabs öffnen (5 blockiert)",
         noLimit: "Keins",
         confirmTitle: "31 Tabs öffnen?",
         confirmButton: "31 Tabs öffnen",
         openingOne: "1 Tab wird geöffnet",
         openingTwo: "2 Tabs werden geöffnet",
+        openingFive: "5 Tabs werden geöffnet",
         oneFailed: "1 von 2 Tabs konnte nicht geöffnet werden.",
         twoFailed: "2 von 2 Tabs konnten nicht geöffnet werden.",
+        fiveFailed: "5 von 5 Tabs konnten nicht geöffnet werden.",
         failuresLabel: "2 fehlgeschlagen",
     },
     es: {
         noUrls: "No se encontró ninguna URL",
         oneTab: "Abrir 1 pestaña (1 bloqueada)",
         twoTabs: "Abrir 2 pestañas (2 bloqueadas)",
+        fiveTabs: "Abrir 5 pestañas (5 bloqueadas)",
         noLimit: "Ninguno",
         confirmTitle: "¿Abrir 31 pestañas?",
         confirmButton: "Abrir 31 pestañas",
         openingOne: "Abriendo 1 pestaña",
         openingTwo: "Abriendo 2 pestañas",
+        openingFive: "Abriendo 5 pestañas",
         oneFailed: "No se pudo abrir 1 de 2 pestañas.",
         twoFailed: "No se pudieron abrir 2 de 2 pestañas.",
+        fiveFailed: "No se pudieron abrir 5 de 5 pestañas.",
         failuresLabel: "2 con error",
     },
     fr: {
         noUrls: "Aucun lien trouvé",
         oneTab: "Ouvrir 1 onglet (1 bloqué)",
         twoTabs: "Ouvrir 2 onglets (2 bloqués)",
+        fiveTabs: "Ouvrir 5 onglets (5 bloqués)",
         noLimit: "Aucune",
         confirmTitle: "Ouvrir 31 onglets ?",
         confirmButton: "Ouvrir 31 onglets",
         openingOne: "Ouverture de 1 onglet",
         openingTwo: "Ouverture de 2 onglets",
+        openingFive: "Ouverture de 5 onglets",
         oneFailed: "1 onglet sur 2 n’a pas pu s’ouvrir.",
         twoFailed: "2 onglets sur 2 n’ont pas pu s’ouvrir.",
+        fiveFailed: "5 onglets sur 5 n’ont pas pu s’ouvrir.",
         failuresLabel: "2 en échec",
     },
     pt_BR: {
         noUrls: "Nenhuma URL encontrada",
         oneTab: "Abrir 1 guia (1 bloqueada)",
         twoTabs: "Abrir 2 guias (2 bloqueadas)",
+        fiveTabs: "Abrir 5 guias (5 bloqueadas)",
         noLimit: "Nenhum",
         confirmTitle: "Abrir 31 guias?",
         confirmButton: "Abrir 31 guias",
         openingOne: "Abrindo 1 guia",
         openingTwo: "Abrindo 2 guias",
+        openingFive: "Abrindo 5 guias",
         oneFailed: "Não foi possível abrir 1 de 2 guias.",
         twoFailed: "Não foi possível abrir 2 de 2 guias.",
+        fiveFailed: "Não foi possível abrir 5 de 5 guias.",
         failuresLabel: "2 com falha",
     },
 })) {
@@ -945,6 +970,10 @@ for (const [language, texts] of Object.entries({
                 "http://a.example http://b.example https://c.example https://d.example",
             );
             await expect(button).toHaveText(texts.twoTabs);
+            await input.fill(
+                [1, 2, 3, 4, 5].map((n) => `http://a${n}.example https://b${n}.example`).join(" "),
+            );
+            await expect(button).toHaveText(texts.fiveTabs);
             await page.locator("#settingsBtn").click();
             await page.locator("#httpsOnly").click();
             await page.keyboard.press("Escape");
@@ -968,6 +997,10 @@ for (const [language, texts] of Object.entries({
             await input.press("Enter");
             await expect(page.locator("#message")).toHaveText(texts.twoFailed);
             await expect(page.locator("#failuresBtn")).toHaveAccessibleName(texts.failuresLabel);
+            await input.fill([1, 2, 3, 4, 5].map((n) => `http://bad${n}.example`).join(" "));
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingFive);
+            await expect(page.locator("#message")).toHaveText(texts.fiveFailed);
         });
     });
 }

@@ -6,7 +6,9 @@
   },
   "inputLabel": { "message": "Texte contenant des URL" },
   "hintPaste": { "message": "Coller ou saisir un texte contenant des URL." },
+  "keyEnter": { "message": "Entrée" },
   "hintEnter": { "message": "Ouvre les onglets" },
+  "keyShift": { "message": "Maj" },
   "hintShiftEnter": { "message": "Ajoute une ligne" },
   "noUrls": { "message": "Aucun lien trouvé" },
   "openTabs_one": {
@@ -25,12 +27,20 @@
     "message": "Ouverture de $COUNT$ onglets",
     "placeholders": { "count": { "content": "$1" } }
   },
-  "confirmTitle": {
+  "confirmTitle_one": {
+    "message": "Ouvrir $COUNT$ onglet ?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
     "message": "Ouvrir $COUNT$ onglets ?",
     "placeholders": { "count": { "content": "$1" } }
   },
   "confirmText": { "message": "Cela peut ralentir le navigateur." },
-  "confirmButton": {
+  "confirmButton_one": {
+    "message": "Ouvrir $COUNT$ onglet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
     "message": "Ouvrir $COUNT$ onglets",
     "placeholders": { "count": { "content": "$1" } }
   },

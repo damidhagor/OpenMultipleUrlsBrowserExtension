@@ -3,7 +3,7 @@ Cette extension ouvre en une seule fois tous les liens d’un texte, chacun dans
 Utilisation :
 1. Cliquer sur l’icône de l’extension dans la barre d’outils.
 2. Coller ou saisir un texte contenant des liens : une liste, un e-mail, des notes ou un message de chat. Les liens n’ont pas besoin d’être sur des lignes séparées.
-3. Appuyer sur Enter ou cliquer sur le bouton pour ouvrir les liens.
+3. Appuyer sur Entrée ou cliquer sur le bouton pour ouvrir les liens.
 
 Fonctionnalités :
 - Trouve tous les liens http, https et www du texte et ignore les doublons.

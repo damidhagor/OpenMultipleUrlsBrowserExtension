@@ -6,7 +6,9 @@
   },
   "inputLabel": { "message": "Text containing URLs" },
   "hintPaste": { "message": "Paste or enter text containing URLs." },
+  "keyEnter": { "message": "Enter" },
   "hintEnter": { "message": "Opens the tabs" },
+  "keyShift": { "message": "Shift" },
   "hintShiftEnter": { "message": "Adds a line" },
   "noUrls": { "message": "No URLs found" },
   "openTabs_one": {
@@ -25,12 +27,20 @@
     "message": "Opening $COUNT$ Tabs",
     "placeholders": { "count": { "content": "$1" } }
   },
-  "confirmTitle": {
+  "confirmTitle_one": {
+    "message": "Open $COUNT$ tab?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
     "message": "Open $COUNT$ tabs?",
     "placeholders": { "count": { "content": "$1" } }
   },
   "confirmText": { "message": "This may slow down the browser." },
-  "confirmButton": {
+  "confirmButton_one": {
+    "message": "Open $COUNT$ tab",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
     "message": "Open $COUNT$ tabs",
     "placeholders": { "count": { "content": "$1" } }
   },
