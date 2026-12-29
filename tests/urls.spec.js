@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { applyHttpSettings, getUrlsFromText } from "../src/scripts/urls.js";
 
@@ -174,6 +175,233 @@ test.describe("getUrlsFromText finds", () => {
     });
 });
 
+// Links as they are usually written in each language, touching the text where that is common.
+const SENTENCES = {
+    en: "The report is at https://example.com/a, the slides are on www.example.org (see also https://example.net/b).",
+    de: "Der Bericht für März steht unter https://example.com/a, die Folien auf www.example.org (siehe auch https://example.net/b).",
+    es: "¿El informe? Está en https://example.com/a, y la presentación en www.example.org (véase también https://example.net/b).",
+    fr: "Le rapport : https://example.com/a, les diapositives sur «\u00a0www.example.org\u00a0» (voir aussi https://example.net/b).",
+    pt_BR: "O relatório está em https://example.com/a, a apresentação em www.example.org (veja também https://example.net/b).",
+    pl: "Raport znajduje się na https://example.com/a, a slajdy na „www.example.org” (zobacz też https://example.net/b).",
+    ru: "Отчёт находится на https://example.com/a, а слайды — на «www.example.org» (см. также https://example.net/b).",
+    uk: "Звіт розміщено на https://example.com/a, а слайди — на «www.example.org» (див. також https://example.net/b).",
+    ja: "資料はhttps://example.com/aをご覧ください。スライドはwww.example.orgにあります（詳細はhttps://example.net/b）。",
+    ko: "보고서는 https://example.com/a에서, 슬라이드는 www.example.org에서 볼 수 있습니다(참고:https://example.net/b).",
+    zh_CN: "报告请看https://example.com/a，幻灯片在www.example.org上（另见https://example.net/b）。",
+    zh_TW: "報告請見https://example.com/a，投影片在www.example.org上（另見https://example.net/b）。",
+};
+
+test.describe("getUrlsFromText finds the links in a sentence in", () => {
+    for (const [language, sentence] of Object.entries(SENTENCES)) {
+        test(language, () => {
+            expect(getUrlsFromText(sentence)).toEqual([
+                "https://example.com/a",
+                "https://www.example.org/",
+                "https://example.net/b",
+            ]);
+        });
+    }
+
+    test("every language of the extension", () => {
+        const locales = readdirSync(new URL("../src/_locales", import.meta.url));
+        expect(Object.keys(SENTENCES)).toEqual(expect.arrayContaining(locales));
+    });
+});
+
+test.describe("getUrlsFromText separates links from text without spaces", () => {
+    test("in every script that is written like this", () => {
+        for (const letter of ["漢", "ひ", "カ", "ー", "한", "ไ", "ລ", "ខ", "မ"]) {
+            const text = `${letter}https://example.com/a${letter}www.example.org${letter}`;
+            expect(getUrlsFromText(text), letter).toEqual([
+                "https://example.com/a",
+                "https://www.example.org/",
+            ]);
+        }
+    });
+
+    test("after every part of a URL", () => {
+        const urls = [
+            "https://example.com",
+            "https://example.com:8080",
+            "https://example.com/a?b=1",
+            "https://example.com?b=1",
+            "https://example.com/a#c",
+        ];
+        for (const url of urls) {
+            expect(getUrlsFromText(`看${url}看看`), url).toEqual([new URL(url).href]);
+        }
+    });
+
+    test("with punctuation or brackets in between", () => {
+        for (const text of [
+            "https://example.com/a(官网)",
+            "https://example.com/a[官网]",
+            "(官网https://example.com/a)看",
+            "https://example.com/a（官网）",
+            "https://example.com/a。看",
+            "https://example.com/a、看",
+            "https://example.com/a,看",
+            "「https://example.com/a」",
+        ]) {
+            expect(getUrlsFromText(text), text).toEqual(["https://example.com/a"]);
+        }
+        expect(getUrlsFromText("https://example.com(官网)")).toEqual(["https://example.com/"]);
+    });
+
+    test("but keeps it in host names", () => {
+        expect(
+            getUrlsFromText("见https://日本語.jp/a看 https://www.例え.テスト www.中国.example看"),
+        ).toEqual([
+            "https://xn--wgv71a119e.jp/a",
+            "https://www.xn--r8jz45g.xn--zckzah/",
+            "https://www.xn--fiqs8s.example/",
+        ]);
+    });
+
+    test("but keeps it where a part of the URL starts with it", () => {
+        for (const url of [
+            "https://ja.example/wiki/日本語",
+            "https://ja.example/wiki/第2次世界大戦",
+            "https://ja.example/wiki/東京_(曖昧さ回避)",
+            "https://ja.example/wiki/東京(駅)",
+            "https://ja.example/wiki/Category:日本",
+            "https://ja.example/wiki/日本#歴史",
+            "https://ja.example/wiki/日本/地理/",
+            "https://ja.example/a-日本_語",
+            "https://ja.example/s?q=日本+東京&l=日本語",
+            "https://ja.example/s?a=1&名=2",
+            "https://ja.example/s?q=ひらがな",
+            "https://ja.example/s?q=をに",
+            "https://ja.example/日本語",
+            "https://ja.example/コナミ-真・麻雀/dp/1",
+            "https://ja.example/wiki/アルベルト・アインシュタイン",
+            "https://ja.example/wiki/佐々木",
+            "https://ja.example/wiki/スーパーマリオ",
+            "https://ja.example/word/電気-102136",
+            "https://ja.example/word/るくらんしぇ電池-1",
+            "https://ja.example/wiki/特別:差分/70859249",
+            "https://zh.example/w?title=悖论&oldid=1",
+            "https://ko.example/@핑크퐁",
+            "https://ja.example/wiki/日本語C言語2024年",
+            "https://ja.example#歴史",
+            "https://ko.example/wiki/한국어",
+            "https://th.example/wiki/ไทย",
+        ]) {
+            expect(getUrlsFromText(`(${url}) x`), url).toEqual([new URL(url).href]);
+        }
+    });
+
+    test("and ends such a URL at punctuation, spaces and quotes", () => {
+        const url = "https://ja.example/wiki/日本語";
+        for (const end of [
+            "。",
+            "、",
+            "，",
+            "！",
+            "？",
+            "：",
+            "；",
+            "」",
+            "』",
+            "）",
+            "】",
+            "》",
+        ]) {
+            expect(getUrlsFromText(`「${url}${end}次`), end).toEqual([new URL(url).href]);
+        }
+        for (const end of [
+            ".",
+            ",",
+            "!",
+            "?",
+            ":",
+            ";",
+            ")",
+            "]",
+            ">",
+            '"',
+            " 次",
+            "\u3000次",
+            "\n次",
+        ]) {
+            expect(getUrlsFromText(`${url}${end}`), end).toEqual([new URL(url).href]);
+        }
+    });
+
+    test("and ends a URL with a slash before a Japanese particle", () => {
+        for (const url of ["https://example.com/", "https://example.com/a/"]) {
+            for (const text of [
+                "をご覧",
+                "を見る",
+                "に変更",
+                "へ移動",
+                "と比較",
+                "の説明",
+                "は便利",
+                "が公開",
+                "も参照",
+                "で公開",
+                "から変更",
+                "まで連絡",
+                "にアクセス",
+                "に。",
+            ]) {
+                expect(getUrlsFromText(url + text), text).toEqual([url]);
+            }
+        }
+        expect(getUrlsFromText("https://one.example/からhttps://two.example/に変更")).toEqual([
+            "https://one.example/",
+            "https://two.example/",
+        ]);
+    });
+
+    test("but keeps words that start like a Japanese particle", () => {
+        for (const word of [
+            "となりのトトロ",
+            "もののけ姫",
+            "のだめカンタービレ",
+            "はてな",
+            "からあげ",
+            "まどか",
+        ]) {
+            const url = `https://ja.example/wiki/${word}`;
+            expect(getUrlsFromText(`${url} x`), word).toEqual([new URL(url).href]);
+        }
+    });
+
+    // Links and sentences look the same here, so one of them is always wrong.
+    test("but cuts these readable URLs too early", () => {
+        for (const [url, found] of [
+            ["https://ja.example/wiki/2024年", "https://ja.example/wiki/2024"],
+            ["https://ja.example/wiki/C言語", "https://ja.example/wiki/C"],
+            ["https://ja.example/s?q=2022年", "https://ja.example/s?q=2022"],
+            ["https://ja.example/wiki/から揚げ", "https://ja.example/wiki/"],
+        ]) {
+            expect(getUrlsFromText(url), url).toEqual([found]);
+        }
+    });
+
+    test("but takes this text as part of the URL", () => {
+        for (const text of [
+            "https://example.com/查看",
+            "https://example.com/a/查看",
+            "https://example.com/はこちら",
+            "https://example.com/への移行",
+            "https://ja.example/wiki/日本語を見て",
+        ]) {
+            expect(getUrlsFromText(text), text).toEqual([new URL(text).href]);
+        }
+    });
+
+    test("quickly in long text", () => {
+        const start = Date.now();
+        getUrlsFromText(
+            `${"看https://".repeat(10_000)} https://${"看".repeat(50_000)} https://x.example/a/${"看a".repeat(25_000)} https://x.example/${"(".repeat(50_000)} https://x.example/${"の".repeat(50_000)} https://x.example/看${"a".repeat(50_000)}`,
+        );
+        expect(Date.now() - start).toBeLessThan(100);
+    });
+});
+
 test.describe("getUrlsFromText keeps", () => {
     test("path, query and fragment", () => {
         const text = [
@@ -192,6 +420,10 @@ test.describe("getUrlsFromText keeps", () => {
             "https://example.com/a%20b",
             "https://example.com/r?to=https://other.example/x",
         ]);
+    });
+
+    test("a host after too many slashes", () => {
+        expect(getUrlsFromText("https:///example.com/a")).toEqual(["https://example.com/a"]);
     });
 
     test("ports, IP addresses, credentials, subdomains and hosts without a TLD", () => {
@@ -231,8 +463,11 @@ test.describe("getUrlsFromText keeps", () => {
     });
 
     test("non-ASCII paths", () => {
-        expect(getUrlsFromText("https://de.wikipedia.org/wiki/Straße")).toEqual([
+        expect(
+            getUrlsFromText("https://de.wikipedia.org/wiki/Straße https://ru.example/wiki/Мир"),
+        ).toEqual([
             "https://de.wikipedia.org/wiki/Stra%C3%9Fe",
+            "https://ru.example/wiki/%D0%9C%D0%B8%D1%80",
         ]);
     });
 
@@ -373,6 +608,9 @@ test.describe("getUrlsFromText ignores", () => {
             "git+https://example.com/",
             "view-https://example.com/",
             "a.https://example.com/",
+            "яhttps://example.com/",
+            "яwww.example.com",
+            "ftp://看@www.example.com",
             "www./example",
         ].join("\n");
         expect(getUrlsFromText(text)).toEqual([]);
