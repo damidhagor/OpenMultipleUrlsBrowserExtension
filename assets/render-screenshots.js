@@ -18,6 +18,10 @@ const sampleText = {
         "Hola a todos, estos son los enlaces para la reunión de mañana: " +
         "el informe (https://example.com/report), las diapositivas en https://example.org/slides " +
         "y las últimas cifras: https://example.net/numbers.",
+    fr:
+        "Bonjour à tous, voici les liens pour la réunion de demain : " +
+        "le rapport (https://example.com/report), les diapositives sur https://example.org/slides " +
+        "et les derniers chiffres : https://example.net/numbers.",
 };
 
 // One screenshot per theme, so the store shows both.

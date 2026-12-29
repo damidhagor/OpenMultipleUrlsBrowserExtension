@@ -790,6 +790,23 @@ for (const [language, texts] of Object.entries({
         confirmText: "Esto puede ralentizar el navegador.",
         cancel: "Cancelar",
     },
+    fr: {
+        extName: "Ouvrir plusieurs URL",
+        settings: "Paramètres",
+        inputLabel: "Texte contenant des URL",
+        hintPaste: "Coller ou saisir un texte contenant des URL.",
+        hintEnter: "Ouvre les onglets",
+        hintShiftEnter: "Ajoute une ligne",
+        convertHttp: "Convertir les liens http en https",
+        httpsOnly: "Ouvrir uniquement les liens https",
+        newWindow: "Ouvrir dans une nouvelle fenêtre",
+        groupTabs: "Ouvrir dans un groupe d’onglets",
+        confirmAbove: "Limite d’onglets avant confirmation",
+        failuresTitle: "Onglets qui n’ont pas pu s’ouvrir",
+        close: "Fermer",
+        confirmText: "Cela peut ralentir le navigateur.",
+        cancel: "Annuler",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -861,6 +878,19 @@ for (const [language, texts] of Object.entries({
         oneFailed: "No se pudo abrir 1 de 2 pestañas.",
         twoFailed: "No se pudieron abrir 2 de 2 pestañas.",
         failuresLabel: "2 con error",
+    },
+    fr: {
+        noUrls: "Aucun lien trouvé",
+        oneTab: "Ouvrir 1 onglet (1 bloqué)",
+        twoTabs: "Ouvrir 2 onglets (2 bloqués)",
+        noLimit: "Aucune",
+        confirmTitle: "Ouvrir 31 onglets ?",
+        confirmButton: "Ouvrir 31 onglets",
+        openingOne: "Ouverture de 1 onglet",
+        openingTwo: "Ouverture de 2 onglets",
+        oneFailed: "1 onglet sur 2 n’a pas pu s’ouvrir.",
+        twoFailed: "2 onglets sur 2 n’ont pas pu s’ouvrir.",
+        failuresLabel: "2 en échec",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {
@@ -954,7 +984,7 @@ test.describe("in a German browser", () => {
 });
 
 test.describe("in a browser language without translation", () => {
-    test.use({ language: "fr" });
+    test.use({ language: "fi" });
 
     test("the popup falls back to English", async ({ page }) => {
         await page.goto(popupUrl);

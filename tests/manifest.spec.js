@@ -26,7 +26,7 @@ test("the manifest requests only the storage permission and runs no background c
 
 test("every locale has the same messages as the default locale", () => {
     const keys = Object.keys(messages[manifest.default_locale]).toSorted();
-    expect(locales.toSorted()).toEqual(["de", "en", "es"]);
+    expect(locales.toSorted()).toEqual(["de", "en", "es", "fr"]);
     for (const locale of locales) {
         expect(Object.keys(messages[locale]).toSorted(), locale).toEqual(keys);
         // The folder is named pt_BR, but the language code in HTML and Intl is pt-BR.
