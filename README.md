@@ -21,7 +21,7 @@ each in its own tab.
   - Open the tabs in a new window.
   - Open the tabs as a tab group.
 - Follows the browser's light or dark theme.
-- Available in English, German, Spanish, French, Brazilian Portuguese and Polish.
+- Available in English, German, Spanish, French, Brazilian Portuguese, Polish and Russian.
 
 ## Installation
 

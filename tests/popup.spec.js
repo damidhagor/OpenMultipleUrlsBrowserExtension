@@ -853,6 +853,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "Może to spowolnić przeglądarkę.",
         cancel: "Anuluj",
     },
+    ru: {
+        extName: "Открыть несколько URL",
+        settings: "Параметры",
+        inputLabel: "Текст с URL-адресами",
+        hintPaste: "Вставить или ввести текст с URL-адресами.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Открывает вкладки",
+        hintShiftEnter: "Добавляет строку",
+        convertHttp: "Преобразовывать http в https",
+        httpsOnly: "Открывать только ссылки https",
+        newWindow: "Открывать в новом окне",
+        groupTabs: "Открывать в новой группе вкладок",
+        confirmAbove: "Лимит вкладок без подтверждения",
+        failuresTitle: "Вкладки, которые не удалось открыть",
+        close: "Закрыть",
+        confirmText: "Это может замедлить работу браузера.",
+        cancel: "Отмена",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -981,6 +1000,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "Nie udało się otworzyć kart: 2 z 2.",
         fiveFailed: "Nie udało się otworzyć kart: 5 z 5.",
         failuresLabel: "Nie otwarto: 2",
+    },
+    ru: {
+        noUrls: "URL-адреса не найдены",
+        oneTab: "Открыть 1 вкладку (заблокировано: 1)",
+        twoTabs: "Открыть 2 вкладки (заблокировано: 2)",
+        fiveTabs: "Открыть 5 вкладок (заблокировано: 5)",
+        noLimit: "Нет",
+        confirmTitle: "Открыть 31 вкладку?",
+        confirmButton: "Открыть 31 вкладку",
+        openingOne: "Открывается 1 вкладка",
+        openingTwo: "Открываются 2 вкладки",
+        openingFive: "Открывается 5 вкладок",
+        oneFailed: "Не удалось открыть вкладки: 1 из 2.",
+        twoFailed: "Не удалось открыть вкладки: 2 из 2.",
+        fiveFailed: "Не удалось открыть вкладки: 5 из 5.",
+        failuresLabel: "Не открыто: 2",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {
