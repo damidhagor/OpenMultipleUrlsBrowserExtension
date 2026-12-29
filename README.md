@@ -14,7 +14,7 @@ each in its own tab.
 - Leaves out punctuation around links,
   such as the period at the end of a sentence or a closing bracket.
 - Opens the tabs in the background, so you stay on your current page.
-- Asks for confirmation before opening more than 30 tabs.
+- Asks for confirmation before opening more than 30 tabs; you can change this limit or turn it off.
 - Optional settings: convert http links to https and only open https links.
 - Follows the browser's light or dark theme.
 - Available in English and German.

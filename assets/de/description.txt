@@ -9,7 +9,7 @@ Funktionen:
 - Findet jeden http- und https-Link im Text und überspringt doppelte.
 - Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
 - Öffnet die Tabs im Hintergrund, sodass Sie auf Ihrer aktuellen Seite bleiben.
-- Fragt nach, bevor mehr als 30 Tabs geöffnet werden.
+- Fragt nach, bevor mehr als 30 Tabs geöffnet werden; diese Grenze können Sie ändern oder abschalten.
 - Optionale Einstellungen: http-Links in https umwandeln und nur https-Links öffnen.
 
 Datenschutz: Die Erweiterung benötigt nur die Berechtigung, Ihre Einstellungen zu speichern. Sie werden in Ihrem Browser gespeichert und synchronisiert, wenn die Browsersynchronisierung aktiviert ist. Der Text wird nur im Popup verarbeitet und nie gespeichert oder irgendwohin gesendet.
