@@ -929,6 +929,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "这可能会降低浏览器的运行速度。",
         cancel: "取消",
     },
+    zh_TW: {
+        extName: "開啟多個網址",
+        settings: "設定",
+        inputLabel: "包含網址的文字",
+        hintPaste: "貼上或輸入包含網址的文字。",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "開啟索引標籤",
+        hintShiftEnter: "換行",
+        convertHttp: "將 http 連結轉換為 https",
+        httpsOnly: "僅開啟 https 連結",
+        newWindow: "在新視窗中開啟",
+        groupTabs: "在新索引標籤群組中開啟",
+        confirmAbove: "無需確認的索引標籤上限",
+        failuresTitle: "無法開啟的索引標籤",
+        close: "關閉",
+        confirmText: "這可能會讓瀏覽器變慢。",
+        cancel: "取消",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -1121,6 +1140,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "2 个标签页中有 2 个未能打开。",
         fiveFailed: "5 个标签页中有 5 个未能打开。",
         failuresLabel: "2 个失败",
+    },
+    zh_TW: {
+        noUrls: "找不到網址",
+        oneTab: "開啟 1 個索引標籤 (已封鎖 1 個)",
+        twoTabs: "開啟 2 個索引標籤 (已封鎖 2 個)",
+        fiveTabs: "開啟 5 個索引標籤 (已封鎖 5 個)",
+        noLimit: "無上限",
+        confirmTitle: "要開啟 31 個索引標籤嗎？",
+        confirmButton: "開啟 31 個索引標籤",
+        openingOne: "正在開啟 1 個索引標籤",
+        openingTwo: "正在開啟 2 個索引標籤",
+        openingFive: "正在開啟 5 個索引標籤",
+        oneFailed: "2 個索引標籤中有 1 個無法開啟。",
+        twoFailed: "2 個索引標籤中有 2 個無法開啟。",
+        fiveFailed: "5 個索引標籤中有 5 個無法開啟。",
+        failuresLabel: "2 個失敗",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {

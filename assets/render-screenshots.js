@@ -46,6 +46,10 @@ const sampleText = {
         "大家好，以下是明天会议的链接：" +
         "报告（https://example.com/report）、幻灯片https://example.org/slides，" +
         "最新数据请看https://example.net/numbers。",
+    zh_TW:
+        "大家好，以下是明天會議的連結：" +
+        "報告（https://example.com/report）、投影片https://example.org/slides，" +
+        "最新數據請看https://example.net/numbers。",
 };
 
 // The fonts that Edge uses for system-ui on Windows in each language.

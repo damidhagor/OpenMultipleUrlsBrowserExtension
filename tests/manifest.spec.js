@@ -47,6 +47,7 @@ test("every locale has the messages of the default locale in its own plural cate
         "ru",
         "uk",
         "zh_CN",
+        "zh_TW",
     ]);
     for (const locale of locales) {
         // The folder is named pt_BR, but the language code in HTML and Intl is pt-BR.
