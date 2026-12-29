@@ -26,10 +26,24 @@ test("the manifest requests only the storage permission and runs no background c
 
 test("every locale has the same messages as the default locale", () => {
     const keys = Object.keys(messages[manifest.default_locale]).toSorted();
-    expect(locales.toSorted()).toEqual(["de", "en"]);
+    expect(locales.toSorted()).toEqual(["de", "en", "es"]);
     for (const locale of locales) {
         expect(Object.keys(messages[locale]).toSorted(), locale).toEqual(keys);
-        expect(messages[locale].locale.message, locale).toBe(locale);
+        // The folder is named pt_BR, but the language code in HTML and Intl is pt-BR.
+        expect(messages[locale].locale.message, locale).toBe(locale.replace("_", "-"));
+    }
+});
+
+test("every translation uses the placeholders of the default locale", () => {
+    const usedPlaceholders = (text) => (text.match(/\$\w+\$/g) ?? []).toSorted();
+    for (const [key, original] of Object.entries(messages[manifest.default_locale])) {
+        for (const locale of locales) {
+            const translation = messages[locale][key];
+            expect(usedPlaceholders(translation.message), `${locale}: ${key}`).toEqual(
+                usedPlaceholders(original.message),
+            );
+            expect(translation.placeholders, `${locale}: ${key}`).toEqual(original.placeholders);
+        }
     }
 });
 

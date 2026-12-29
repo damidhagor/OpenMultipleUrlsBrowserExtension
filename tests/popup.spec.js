@@ -773,6 +773,23 @@ for (const [language, texts] of Object.entries({
         confirmText: "Das kann den Browser verlangsamen.",
         cancel: "Abbrechen",
     },
+    es: {
+        extName: "Abrir varias URL",
+        settings: "Configuración",
+        inputLabel: "Texto con URL",
+        hintPaste: "Pegar o escribir un texto con URL.",
+        hintEnter: "Abre las pestañas",
+        hintShiftEnter: "Inserta un salto de línea",
+        convertHttp: "Convertir enlaces http en https",
+        httpsOnly: "Abrir solo enlaces https",
+        newWindow: "Abrir en una ventana nueva",
+        groupTabs: "Abrir como grupo de pestañas",
+        confirmAbove: "Límite para pedir confirmación",
+        failuresTitle: "Pestañas que no se pudieron abrir",
+        close: "Cerrar",
+        confirmText: "Esto puede ralentizar el navegador.",
+        cancel: "Cancelar",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -801,6 +818,96 @@ for (const [language, texts] of Object.entries({
             ]) {
                 await expect(page.getByLabel(texts[id], { exact: true })).toHaveId(id);
             }
+        });
+    });
+}
+
+for (const [language, texts] of Object.entries({
+    en: {
+        noUrls: "No URLs found",
+        oneTab: "Open 1 Tab (1 blocked)",
+        twoTabs: "Open 2 Tabs (2 blocked)",
+        noLimit: "None",
+        confirmTitle: "Open 31 tabs?",
+        confirmButton: "Open 31 tabs",
+        openingOne: "Opening 1 Tab",
+        openingTwo: "Opening 2 Tabs",
+        oneFailed: "1 of 2 tabs failed to open.",
+        twoFailed: "2 of 2 tabs failed to open.",
+        failuresLabel: "2 failed",
+    },
+    de: {
+        noUrls: "Keine URLs gefunden",
+        oneTab: "1 Tab öffnen (1 blockiert)",
+        twoTabs: "2 Tabs öffnen (2 blockiert)",
+        noLimit: "Keins",
+        confirmTitle: "31 Tabs öffnen?",
+        confirmButton: "31 Tabs öffnen",
+        openingOne: "1 Tab wird geöffnet",
+        openingTwo: "2 Tabs werden geöffnet",
+        oneFailed: "1 von 2 Tabs konnte nicht geöffnet werden.",
+        twoFailed: "2 von 2 Tabs konnten nicht geöffnet werden.",
+        failuresLabel: "2 fehlgeschlagen",
+    },
+    es: {
+        noUrls: "No se encontró ninguna URL",
+        oneTab: "Abrir 1 pestaña (1 bloqueada)",
+        twoTabs: "Abrir 2 pestañas (2 bloqueadas)",
+        noLimit: "Ninguno",
+        confirmTitle: "¿Abrir 31 pestañas?",
+        confirmButton: "Abrir 31 pestañas",
+        openingOne: "Abriendo 1 pestaña",
+        openingTwo: "Abriendo 2 pestañas",
+        oneFailed: "No se pudo abrir 1 de 2 pestañas.",
+        twoFailed: "No se pudieron abrir 2 de 2 pestañas.",
+        failuresLabel: "2 con error",
+    },
+})) {
+    test.describe(`the changing texts (${language})`, () => {
+        test.use({ language });
+
+        test("fit the number of tabs, and the settings fit into the popup", async ({ page }) => {
+            const input = page.locator("#input");
+            const button = page.locator("#openBtn");
+            await page.setViewportSize({ width: 400, height: 300 });
+            await page.goto(popupUrl);
+            await expect(page.locator("html")).toHaveAttribute("lang", language.replace("_", "-"));
+            await expect(button).toHaveText(texts.noUrls);
+
+            await page.locator("#settingsBtn").click();
+            await expectSettingsToFit(page);
+            await expect(page.locator("#confirmAbove option").last()).toHaveText(texts.noLimit);
+            await page.locator("#httpsOnly").click();
+            await page.keyboard.press("Escape");
+            await input.fill("http://one.example https://two.example");
+            await expect(button).toHaveText(texts.oneTab);
+            await input.fill(
+                "http://a.example http://b.example https://c.example https://d.example",
+            );
+            await expect(button).toHaveText(texts.twoTabs);
+            await page.locator("#settingsBtn").click();
+            await page.locator("#httpsOnly").click();
+            await page.keyboard.press("Escape");
+
+            await input.fill(manyUrls(31).join("\n"));
+            await input.press("Enter");
+            await expect(page.locator("#confirmTitle")).toHaveText(texts.confirmTitle);
+            await expect(page.locator("#confirmBtn")).toHaveText(texts.confirmButton);
+            await page.locator("#cancelBtn").click();
+
+            await stubTabCreation(page, { failing: ["bad"], delay: 300 });
+            await input.fill("http://bad.example");
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingOne);
+            await expect(page.locator("#failuresBtn")).toBeVisible();
+            await input.fill("http://bad.example http://good.example");
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingTwo);
+            await expect(page.locator("#message")).toHaveText(texts.oneFailed);
+            await input.fill("http://bad1.example http://bad2.example");
+            await input.press("Enter");
+            await expect(page.locator("#message")).toHaveText(texts.twoFailed);
+            await expect(page.locator("#failuresBtn")).toHaveAccessibleName(texts.failuresLabel);
         });
     });
 }
