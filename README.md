@@ -10,7 +10,7 @@ each in its own tab.
 
 ## Features
 
-- Finds every http and https link in the text and skips duplicates.
+- Finds every http, https and www link in the text and skips duplicates.
 - Leaves out punctuation around links,
   such as the period at the end of a sentence or a closing bracket.
 - Opens the tabs in the background and stays on the current page.

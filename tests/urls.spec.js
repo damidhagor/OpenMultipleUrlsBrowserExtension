@@ -52,6 +52,60 @@ test.describe("getUrlsFromText finds", () => {
         ]);
     });
 
+    test("links without a scheme that start with www", () => {
+        const text = "See www.one.example, (WWW.Two.example/a?b=1#c) or www.three.example:8080.";
+        expect(getUrlsFromText(text)).toEqual([
+            "https://www.one.example/",
+            "https://www.two.example/a?b=1#c",
+            "https://www.three.example:8080/",
+        ]);
+    });
+
+    test("a www link whose name starts with a digit", () => {
+        expect(getUrlsFromText("www.1.example")).toEqual(["https://www.1.example/"]);
+    });
+
+    test("links that start with www next to other URLs", () => {
+        expect(
+            getUrlsFromText("https://one.example,www.two.example,www.three.example/a,b"),
+        ).toEqual([
+            "https://one.example/",
+            "https://www.two.example/",
+            "https://www.three.example/a,b",
+        ]);
+    });
+
+    // A comma can also belong to a URL; lists without spaces are the more common case.
+    test("a new URL after every comma that is followed by a scheme or www", () => {
+        expect(
+            getUrlsFromText(
+                "https://a.example/?sites=www.b.example,www.c.example,http://d.example,HTTPS://e.example,WWW.f.example",
+            ),
+        ).toEqual([
+            "https://a.example/?sites=www.b.example",
+            "https://www.c.example/",
+            "http://d.example/",
+            "https://e.example/",
+            "https://www.f.example/",
+        ]);
+    });
+
+    test("commas that are not followed by another URL as part of it", () => {
+        const url = "https://example.com/a,b?c=1,2,ftp://x,awww.example,www";
+        expect(getUrlsFromText(url)).toEqual([url]);
+    });
+
+    test("www inside a URL as part of it", () => {
+        const url = "https://web.example/save/www.example.com?next=www.other.example";
+        expect(getUrlsFromText(url)).toEqual([url]);
+    });
+
+    test("a www link and the same https URL once, but the http URL separately", () => {
+        expect(
+            getUrlsFromText("www.example.com https://www.example.com http://www.example.com"),
+        ).toEqual(["https://www.example.com/", "http://www.example.com/"]);
+    });
+
     test("URLs with surrounding whitespace", () => {
         expect(getUrlsFromText("   https://example.com   ")).toEqual(["https://example.com/"]);
     });
@@ -114,7 +168,7 @@ test.describe("getUrlsFromText finds", () => {
     test("nothing slowly in long input", () => {
         const start = Date.now();
         getUrlsFromText(
-            `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)} https://x.example/${").".repeat(50_000)}`,
+            `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)} ${"www. ".repeat(10_000)} https://x.example/${").".repeat(50_000)}`,
         );
         expect(Date.now() - start).toBeLessThan(100);
     });
@@ -179,6 +233,12 @@ test.describe("getUrlsFromText keeps", () => {
     test("non-ASCII paths", () => {
         expect(getUrlsFromText("https://de.wikipedia.org/wiki/Straße")).toEqual([
             "https://de.wikipedia.org/wiki/Stra%C3%9Fe",
+        ]);
+    });
+
+    test("paths with combining characters", () => {
+        expect(getUrlsFromText("https://example.com/cafe\u0301/a")).toEqual([
+            "https://example.com/cafe%CC%81/a",
         ]);
     });
 
@@ -270,6 +330,13 @@ test.describe("getUrlsFromText strips", () => {
             "https://two.example/",
         ]);
     });
+
+    test("a colon and Markdown emphasis after a path", () => {
+        expect(getUrlsFromText("https://one.example/a: **https://two.example/b**")).toEqual([
+            "https://one.example/a",
+            "https://two.example/b",
+        ]);
+    });
 });
 
 test.describe("getUrlsFromText ignores", () => {
@@ -284,10 +351,29 @@ test.describe("getUrlsFromText ignores", () => {
             "ws://example.com/",
             "wss://example.com/",
             "ftps://example.com/",
-            "www.example.com",
+            "example.com",
             "ftp://example.com/file",
+            "ftp://www.example.com/file",
+            "xhttps://www.example.com/",
+            "//www.example.com/",
+            "\\\\www.example.com\\share",
+            "mail@www.example.com",
+            "awww.example.com",
+            "1www.example.com",
+            "my-www.example.com",
+            "my_www.example.com",
+            "a+www.example.com",
+            "sub.www.example.com",
+            "www",
+            "www.",
+            "www...",
             "sftp://example.com/x",
             "xhttps://example.com/",
+            "1https://example.com/",
+            "git+https://example.com/",
+            "view-https://example.com/",
+            "a.https://example.com/",
+            "www./example",
         ].join("\n");
         expect(getUrlsFromText(text)).toEqual([]);
     });

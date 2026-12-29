@@ -6,7 +6,7 @@ So funktioniert es:
 3. Enter drücken oder auf die Schaltfläche klicken, um die Links zu öffnen.
 
 Funktionen:
-- Findet jeden http- und https-Link im Text und überspringt doppelte.
+- Findet jeden http-, https- und www-Link im Text und überspringt Duplikate.
 - Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
 - Öffnet die Tabs im Hintergrund und bleibt auf der aktuellen Seite.
 - Fragt nach, bevor mehr als 30 Tabs geöffnet werden; dieses Limit kann geändert oder abgeschaltet werden.
