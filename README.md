@@ -22,7 +22,7 @@ each in its own tab.
   - Open the tabs as a tab group.
 - Follows the browser's light or dark theme.
 - Available in English, German, Spanish, French, Brazilian Portuguese, Polish, Russian,
-  Ukrainian and Japanese.
+  Ukrainian, Japanese and Simplified Chinese.
 
 ## Installation
 

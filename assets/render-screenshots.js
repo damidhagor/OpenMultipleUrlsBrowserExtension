@@ -42,6 +42,10 @@ const sampleText = {
         "お疲れさまです。明日の会議のリンクを共有します。" +
         "報告書（https://example.com/report）、スライドはhttps://example.org/slides、" +
         "最新の数値はhttps://example.net/numbersです。",
+    zh_CN:
+        "大家好，以下是明天会议的链接：" +
+        "报告（https://example.com/report）、幻灯片https://example.org/slides，" +
+        "最新数据请看https://example.net/numbers。",
 };
 
 // The fonts that Edge uses for system-ui on Windows in each language.

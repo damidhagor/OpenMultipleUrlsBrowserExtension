@@ -1,0 +1,56 @@
+{
+  "locale": { "message": "zh-CN" },
+  "extName": { "message": "打开多个网址" },
+  "extDescription": {
+    "message": "粘贴包含网址的文本，每个网址都会在单独的标签页中打开。"
+  },
+  "inputLabel": { "message": "包含网址的文本" },
+  "hintPaste": { "message": "粘贴或输入包含网址的文本。" },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "打开标签页" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "换行" },
+  "noUrls": { "message": "未找到网址" },
+  "openTabs_other": {
+    "message": "打开 $COUNT$ 个标签页",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "正在打开 $COUNT$ 个标签页",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "是否打开 $COUNT$ 个标签页？",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "这可能会降低浏览器的运行速度。" },
+  "confirmButton_other": {
+    "message": "打开 $COUNT$ 个标签页",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "已阻止 $COUNT$ 个",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "设置" },
+  "convertHttp": { "message": "将 http 链接转换为 https" },
+  "httpsOnly": { "message": "仅打开 https 链接" },
+  "newWindow": { "message": "在新窗口中打开" },
+  "groupTabs": { "message": "在新标签页组中打开" },
+  "confirmAbove": { "message": "无需确认的标签页上限" },
+  "confirmNoLimit": { "message": "不限" },
+  "cancel": { "message": "取消" },
+  "failuresStatus_other": {
+    "message": "$TOTAL$ 个标签页中有 $FAILED$ 个未能打开。",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ 个失败",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "未能打开的标签页" },
+  "close": { "message": "关闭" }
+}

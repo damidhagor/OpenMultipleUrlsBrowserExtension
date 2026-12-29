@@ -910,6 +910,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "ブラウザーの動作が遅くなる可能性があります。",
         cancel: "キャンセル",
     },
+    zh_CN: {
+        extName: "打开多个网址",
+        settings: "设置",
+        inputLabel: "包含网址的文本",
+        hintPaste: "粘贴或输入包含网址的文本。",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "打开标签页",
+        hintShiftEnter: "换行",
+        convertHttp: "将 http 链接转换为 https",
+        httpsOnly: "仅打开 https 链接",
+        newWindow: "在新窗口中打开",
+        groupTabs: "在新标签页组中打开",
+        confirmAbove: "无需确认的标签页上限",
+        failuresTitle: "未能打开的标签页",
+        close: "关闭",
+        confirmText: "这可能会降低浏览器的运行速度。",
+        cancel: "取消",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -1086,6 +1105,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "2 個中 2 個のタブを開けませんでした。",
         fiveFailed: "5 個中 5 個のタブを開けませんでした。",
         failuresLabel: "2 件失敗",
+    },
+    zh_CN: {
+        noUrls: "未找到网址",
+        oneTab: "打开 1 个标签页 (已阻止 1 个)",
+        twoTabs: "打开 2 个标签页 (已阻止 2 个)",
+        fiveTabs: "打开 5 个标签页 (已阻止 5 个)",
+        noLimit: "不限",
+        confirmTitle: "是否打开 31 个标签页？",
+        confirmButton: "打开 31 个标签页",
+        openingOne: "正在打开 1 个标签页",
+        openingTwo: "正在打开 2 个标签页",
+        openingFive: "正在打开 5 个标签页",
+        oneFailed: "2 个标签页中有 1 个未能打开。",
+        twoFailed: "2 个标签页中有 2 个未能打开。",
+        fiveFailed: "5 个标签页中有 5 个未能打开。",
+        failuresLabel: "2 个失败",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {
