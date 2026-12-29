@@ -807,6 +807,23 @@ for (const [language, texts] of Object.entries({
         confirmText: "Cela peut ralentir le navigateur.",
         cancel: "Annuler",
     },
+    pt_BR: {
+        extName: "Abrir várias URLs",
+        settings: "Configurações",
+        inputLabel: "Texto com URLs",
+        hintPaste: "Colar ou digitar um texto com URLs.",
+        hintEnter: "Abre as guias",
+        hintShiftEnter: "Adiciona uma linha",
+        convertHttp: "Converter links http em https",
+        httpsOnly: "Abrir somente links https",
+        newWindow: "Abrir em uma nova janela",
+        groupTabs: "Abrir como grupo de guias",
+        confirmAbove: "Limite de guias sem confirmação",
+        failuresTitle: "Guias que não puderam ser abertas",
+        close: "Fechar",
+        confirmText: "Isso pode deixar o navegador lento.",
+        cancel: "Cancelar",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -891,6 +908,19 @@ for (const [language, texts] of Object.entries({
         oneFailed: "1 onglet sur 2 n’a pas pu s’ouvrir.",
         twoFailed: "2 onglets sur 2 n’ont pas pu s’ouvrir.",
         failuresLabel: "2 en échec",
+    },
+    pt_BR: {
+        noUrls: "Nenhuma URL encontrada",
+        oneTab: "Abrir 1 guia (1 bloqueada)",
+        twoTabs: "Abrir 2 guias (2 bloqueadas)",
+        noLimit: "Nenhum",
+        confirmTitle: "Abrir 31 guias?",
+        confirmButton: "Abrir 31 guias",
+        openingOne: "Abrindo 1 guia",
+        openingTwo: "Abrindo 2 guias",
+        oneFailed: "Não foi possível abrir 1 de 2 guias.",
+        twoFailed: "Não foi possível abrir 2 de 2 guias.",
+        failuresLabel: "2 com falha",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {

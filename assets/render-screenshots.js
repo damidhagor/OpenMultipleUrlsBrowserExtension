@@ -22,6 +22,10 @@ const sampleText = {
         "Bonjour à tous, voici les liens pour la réunion de demain : " +
         "le rapport (https://example.com/report), les diapositives sur https://example.org/slides " +
         "et les derniers chiffres : https://example.net/numbers.",
+    pt_BR:
+        "Olá, pessoal, aqui estão os links para a reunião de amanhã: " +
+        "o relatório (https://example.com/report), os slides em https://example.org/slides " +
+        "e os números mais recentes: https://example.net/numbers.",
 };
 
 // One screenshot per theme, so the store shows both.
