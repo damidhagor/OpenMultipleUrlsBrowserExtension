@@ -13,8 +13,8 @@ each in its own tab.
 - Finds every http and https link in the text and skips duplicates.
 - Leaves out punctuation around links,
   such as the period at the end of a sentence or a closing bracket.
-- Opens the tabs in the background, so you stay on your current page.
-- Asks for confirmation before opening more than 30 tabs; you can change this limit or turn it off.
+- Opens the tabs in the background and stays on the current page.
+- Asks for confirmation before opening more than 30 tabs; this limit can be changed or turned off.
 - Optional settings: convert http links to https and only open https links.
 - Follows the browser's light or dark theme.
 - Available in English and German.
@@ -39,8 +39,8 @@ To run it from source instead:
 
 ## Privacy
 
-The extension only needs permission to save your settings.
-They are saved in your browser and synced if you have browser sync turned on.
+The extension only needs permission to save its settings.
+They are saved in the browser and synced if browser sync is turned on.
 The text is only processed inside the popup and is never stored or sent anywhere.
 
 ## Support

@@ -29,7 +29,7 @@
     "message": "Open $COUNT$ tabs?",
     "placeholders": { "count": { "content": "$1" } }
   },
-  "confirmText": { "message": "This may slow down your browser." },
+  "confirmText": { "message": "This may slow down the browser." },
   "confirmButton": {
     "message": "Open $COUNT$ tabs",
     "placeholders": { "count": { "content": "$1" } }
