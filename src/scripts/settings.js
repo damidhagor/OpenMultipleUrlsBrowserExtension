@@ -1,6 +1,8 @@
 export const DEFAULT_SETTINGS = {
     convertHttp: false,
     httpsOnly: false,
+    newWindow: false,
+    groupTabs: false,
     // 0 never asks.
     confirmAbove: 30,
 };

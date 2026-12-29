@@ -1,5 +1,6 @@
 import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
+import { openInTabs } from "./tabs.js";
 import { applyHttpSettings, getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
@@ -159,7 +160,7 @@ async function openTabs() {
     setBusy(urls.length);
     let closing = false;
     try {
-        const failures = await createTabs(urls);
+        const failures = await openInTabs(urls, settings);
         if (failures.length === 0) {
             closing = true;
             close();
@@ -173,22 +174,6 @@ async function openTabs() {
             setBusy(0);
         }
     }
-}
-
-async function createTabs(urls) {
-    const failures = [];
-    for (const url of urls) {
-        try {
-            await chrome.tabs.create({ url, active: false });
-        } catch (error) {
-            failures.push({ url, error: errorText(error) });
-        }
-    }
-    return failures;
-}
-
-function errorText(error) {
-    return error instanceof Error ? error.message : String(error);
 }
 
 function showFailures(failures, total) {
