@@ -27,10 +27,41 @@
                                 fill-rule="evenodd"
                             />
                         </svg>
-                        <span id="failuresLabel"></span>
+                        <span id="failuresCount"></span>
                     </button>
                 </div>
+
+                <button
+                    id="settingsBtn"
+                    type="button"
+                    class="icon-button"
+                    popovertarget="settings"
+                    disabled
+                    data-i18n-label="settings"
+                >
+                    <svg
+                        aria-hidden="true"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                    >
+                        <circle cx="8" cy="8" r="3.75" stroke-width="2" />
+                        <path
+                            d="M8 1v3M8 12v3M1 8h3M12 8h3M3.05 3.05l2.1 2.1M10.85 10.85l2.1 2.1M3.05 12.95l2.1-2.1M10.85 5.15l2.1-2.1"
+                            stroke-width="2.25"
+                        />
+                    </svg>
+                </button>
             </header>
+
+            <fieldset id="settings" popover data-i18n-label="settings">
+                <label for="convertHttp" data-i18n="convertHttp"></label>
+                <input id="convertHttp" type="checkbox" data-setting="convertHttp" autofocus>
+                <label for="httpsOnly" data-i18n="httpsOnly"></label>
+                <input id="httpsOnly" type="checkbox" data-setting="httpsOnly">
+            </fieldset>
 
             <div class="field">
                 <textarea
@@ -55,7 +86,7 @@
         <dialog id="failuresDialog" aria-labelledby="failuresTitle">
             <form method="dialog">
                 <h2 id="failuresTitle" data-i18n="failuresTitle"></h2>
-                <button type="submit" class="close" data-i18n-label="close">
+                <button type="submit" class="icon-button" data-i18n-label="close">
                     <svg
                         aria-hidden="true"
                         width="16"

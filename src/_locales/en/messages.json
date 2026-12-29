@@ -34,6 +34,17 @@
     "message": "Open $COUNT$ tabs",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "blocked_one": {
+    "message": "$COUNT$ blocked",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ blocked",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Settings" },
+  "convertHttp": { "message": "Convert http links to https" },
+  "httpsOnly": { "message": "Only open https links" },
   "cancel": { "message": "Cancel" },
   "failuresStatus_one": {
     "message": "$FAILED$ of $TOTAL$ tabs failed to open.",

@@ -10,7 +10,8 @@ Funktionen:
 - Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
 - Öffnet die Tabs im Hintergrund, sodass Sie auf Ihrer aktuellen Seite bleiben.
 - Fragt nach, bevor mehr als 30 Tabs geöffnet werden.
+- Optionale Einstellungen: http-Links in https umwandeln und nur https-Links öffnen.
 
-Datenschutz: Die Erweiterung benötigt keine Berechtigungen. Der Text wird nur im Popup verarbeitet und nie gespeichert oder irgendwohin gesendet.
+Datenschutz: Die Erweiterung benötigt nur die Berechtigung, Ihre Einstellungen zu speichern. Sie werden in Ihrem Browser gespeichert und synchronisiert, wenn die Browsersynchronisierung aktiviert ist. Der Text wird nur im Popup verarbeitet und nie gespeichert oder irgendwohin gesendet.
 
 Projekt: https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension

@@ -48,3 +48,22 @@ function trimTrailing(url) {
 
     return url.slice(0, end);
 }
+
+/**
+ * Applies the settings for http links to URLs from `getUrlsFromText`.
+ * Converting comes first, so converted URLs are not blocked.
+ * @param {string[]} urls
+ * @param {{convertHttp: boolean, httpsOnly: boolean}} settings
+ * @returns {{urls: string[], blockedCount: number}}
+ */
+export function applyHttpSettings(urls, { convertHttp, httpsOnly }) {
+    const converted = convertHttp ? [...new Set(urls.map(convertToHttps))] : urls;
+    const allowed = httpsOnly ? converted.filter((url) => url.startsWith("https:")) : converted;
+    return { urls: allowed, blockedCount: converted.length - allowed.length };
+}
+
+function convertToHttps(href) {
+    const url = new URL(href);
+    url.protocol = "https:";
+    return url.href;
+}
