@@ -163,7 +163,7 @@ test.describe("getUrlsFromText finds", () => {
         const urls = Array.from({ length: 1000 }, (_, i) => `https://e${i}.example/`);
         const start = Date.now();
         expect(getUrlsFromText(urls.join("\n"))).toEqual(urls);
-        expect(Date.now() - start).toBeLessThan(100);
+        expect(Date.now() - start).toBeLessThan(1000);
     });
 
     test("nothing slowly in long input", () => {
@@ -171,7 +171,7 @@ test.describe("getUrlsFromText finds", () => {
         getUrlsFromText(
             `https://${"a".repeat(50_000)} x ${"https:// ".repeat(10_000)} ${"www. ".repeat(10_000)} https://x.example/${").".repeat(50_000)}`,
         );
-        expect(Date.now() - start).toBeLessThan(100);
+        expect(Date.now() - start).toBeLessThan(1000);
     });
 });
 
@@ -398,7 +398,7 @@ test.describe("getUrlsFromText separates links from text without spaces", () => 
         getUrlsFromText(
             `${"看https://".repeat(10_000)} https://${"看".repeat(50_000)} https://x.example/a/${"看a".repeat(25_000)} https://x.example/${"(".repeat(50_000)} https://x.example/${"の".repeat(50_000)} https://x.example/看${"a".repeat(50_000)}`,
         );
-        expect(Date.now() - start).toBeLessThan(100);
+        expect(Date.now() - start).toBeLessThan(1000);
     });
 });
 

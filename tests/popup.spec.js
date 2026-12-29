@@ -111,14 +111,19 @@ test("the button shows the number of URLs and is disabled without any", async ({
 });
 
 // Replaces the creation of tabs and windows in the popup: URLs containing a marker reject.
-async function stubTabCreation(page, { failing = [], delay = 0, error = "" }) {
+// While `held`, no tab is created, until `holdTabs` lets them go.
+async function stubTabCreation(page, { failing = [], delay = 0, held = false, error = "" }) {
     await page.evaluate(
-        ({ failing, delay, error }) => {
+        ({ failing, delay, held, error }) => {
+            window.tabsHeld = held;
             const create = chrome.tabs.create.bind(chrome.tabs);
             window.createCalls = [];
             chrome.tabs.create = async (properties) => {
                 window.createCalls.push(properties.url);
                 await new Promise((resolve) => setTimeout(resolve, delay));
+                while (window.tabsHeld) {
+                    await new Promise((resolve) => setTimeout(resolve, 10));
+                }
                 if (failing.some((marker) => properties.url.includes(marker))) {
                     throw new Error(`Simulated failure ${error}`);
                 }
@@ -133,8 +138,14 @@ async function stubTabCreation(page, { failing = [], delay = 0, error = "" }) {
                 return createWindow(properties);
             };
         },
-        { failing, delay, error },
+        { failing, delay, held, error },
     );
+}
+
+async function holdTabs(page, held) {
+    await page.evaluate((held) => {
+        window.tabsHeld = held;
+    }, held);
 }
 
 test("failed tabs keep the popup open and are listed in a dialog", async ({ openedUrls, page }) => {
@@ -169,13 +180,15 @@ test("failed tabs keep the popup open and are listed in a dialog", async ({ open
 
 test("opening again hides the earlier failures", async ({ page }) => {
     await page.goto(popupUrl);
-    await stubTabCreation(page, { failing: ["bad"], delay: 500 });
+    await stubTabCreation(page, { failing: ["bad"] });
     await page.locator("#input").fill("http://bad.example");
     await page.locator("#input").press("Enter");
     await expect(page.locator("#failuresBtn")).toBeVisible();
+    await holdTabs(page, true);
     await page.locator("#input").press("Enter");
     await expect(page.locator("#openBtn")).toHaveText("Opening 1 Tab");
     expect(await page.locator("#failuresBtn").isVisible()).toBe(false);
+    await holdTabs(page, false);
     await expect(page.locator("#failuresBtn")).toBeVisible();
 });
 
@@ -235,7 +248,7 @@ test("tabs are created one after another in input order, each URL once", async (
 
 test("while tabs open, the input is read-only and the button shows progress", async ({ page }) => {
     await page.goto(popupUrl);
-    await stubTabCreation(page, { failing: ["bad"], delay: 500 });
+    await stubTabCreation(page, { failing: ["bad"], held: true });
     const input = page.locator("#input");
     const button = page.locator("#openBtn");
     await input.fill("http://good.example http://bad.example");
@@ -250,6 +263,7 @@ test("while tabs open, the input is read-only and the button shows progress", as
     await expect(input).toHaveValue("http://good.example http://bad.example");
     // Typing focused the input; move focus back to the body as the disabled button left it.
     await input.blur();
+    await holdTabs(page, false);
 
     await expect(page.locator("#failuresBtn")).toBeVisible();
     await expect(button).toHaveText("Open 2 Tabs");
@@ -368,13 +382,14 @@ test("confirming closes the question even if the tabs fail", async ({ page }) =>
 
 test("Enter while tabs open does not ask again", async ({ page }) => {
     await page.goto(popupUrl);
-    await stubTabCreation(page, { failing: ["many"], delay: 50 });
+    await stubTabCreation(page, { failing: ["many"], held: true });
     await page.locator("#input").fill(manyUrls(31).join("\n"));
     await page.locator("#input").press("Enter");
     await page.getByRole("dialog").getByRole("button", { name: "Open 31 tabs" }).click();
     await expect(page.locator("#openBtn")).toHaveText("Opening 31 Tabs");
     await page.locator("#input").press("Enter");
     expect(await page.getByRole("dialog").isVisible()).toBe(false);
+    await holdTabs(page, false);
     await expect(page.locator("#failuresBtn")).toHaveText("31");
     await expect(page.getByRole("dialog")).toBeHidden();
     expect(await page.evaluate(() => window.createCalls.length)).toBe(31);
@@ -488,7 +503,7 @@ test("text changed after Enter does not open when the settings are loaded", asyn
 
 test("changing a setting while tabs open keeps the progress on the button", async ({ page }) => {
     await page.goto(popupUrl);
-    await stubTabCreation(page, { failing: ["bad"], delay: 2000 });
+    await stubTabCreation(page, { failing: ["bad"], held: true });
     const button = page.locator("#openBtn");
     await page.locator("#input").fill("http://bad.example");
     await button.click();
@@ -497,6 +512,7 @@ test("changing a setting while tabs open keeps the progress on the button", asyn
     await expect(page.locator("#httpsOnly")).toBeChecked();
     expect(await button.textContent()).toBe("Opening 1 Tab");
     await expect(button).toBeDisabled();
+    await holdTabs(page, false);
 
     await expect(page.locator("#failuresBtn")).toBeVisible();
     await expect(button).toHaveText("No URLs found (1 blocked)");
@@ -1194,22 +1210,27 @@ for (const [language, texts] of Object.entries({
             await expect(page.locator("#confirmBtn")).toHaveText(texts.confirmButton);
             await page.locator("#cancelBtn").click();
 
-            await stubTabCreation(page, { failing: ["bad"], delay: 300 });
+            await stubTabCreation(page, { failing: ["bad"], held: true });
             await input.fill("http://bad.example");
             await input.press("Enter");
             await expect(button).toHaveText(texts.openingOne);
+            await holdTabs(page, false);
             await expect(page.locator("#failuresBtn")).toBeVisible();
+            await holdTabs(page, true);
             await input.fill("http://bad.example http://good.example");
             await input.press("Enter");
             await expect(button).toHaveText(texts.openingTwo);
+            await holdTabs(page, false);
             await expect(page.locator("#message")).toHaveText(texts.oneFailed);
             await input.fill("http://bad1.example http://bad2.example");
             await input.press("Enter");
             await expect(page.locator("#message")).toHaveText(texts.twoFailed);
             await expect(page.locator("#failuresBtn")).toHaveAccessibleName(texts.failuresLabel);
+            await holdTabs(page, true);
             await input.fill([1, 2, 3, 4, 5].map((n) => `http://bad${n}.example`).join(" "));
             await input.press("Enter");
             await expect(button).toHaveText(texts.openingFive);
+            await holdTabs(page, false);
             await expect(page.locator("#message")).toHaveText(texts.fiveFailed);
         });
     });
