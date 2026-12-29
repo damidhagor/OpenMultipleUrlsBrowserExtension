@@ -63,6 +63,8 @@ other Chromium browsers may work but are not tested or supported.
   Texts with a count have one key per plural category (`_one`, `_other`).
   Every locale has the same keys (`tests/manifest.spec.js`);
   translate new texts into German in the same change.
+- User-facing texts (popup, store listing, `README.md`) are worded impersonally,
+  without addressing the user ("can be changed", not "you can change"; in German no "Sie").
 - **The icons are rendered from `assets/icon.svg`** by `npm run icons`
   (`src/images/icon*.png` and `assets/store-logo.png`); never edit the PNGs by hand,
   and commit them together with the SVG change.
