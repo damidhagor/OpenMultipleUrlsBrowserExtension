@@ -38,6 +38,10 @@ const sampleText = {
         "Усім привіт, ось посилання для завтрашньої зустрічі: " +
         "звіт (https://example.com/report), слайди на https://example.org/slides " +
         "і свіжі цифри: https://example.net/numbers.",
+    ja:
+        "お疲れさまです。明日の会議のリンクを共有します。" +
+        "報告書（https://example.com/report）、スライドはhttps://example.org/slides、" +
+        "最新の数値はhttps://example.net/numbersです。",
 };
 
 // The fonts that Edge uses for system-ui on Windows in each language.

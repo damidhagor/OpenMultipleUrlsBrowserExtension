@@ -891,6 +891,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "Це може сповільнити роботу браузера.",
         cancel: "Скасувати",
     },
+    ja: {
+        extName: "複数の URL を開く",
+        settings: "設定",
+        inputLabel: "URL を含むテキスト",
+        hintPaste: "URL を含むテキストを貼り付けまたは入力",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "タブを開く",
+        hintShiftEnter: "改行を追加",
+        convertHttp: "http リンクを https に変換",
+        httpsOnly: "https リンクのみ開く",
+        newWindow: "新しいウィンドウで開く",
+        groupTabs: "新しいタブ グループで開く",
+        confirmAbove: "確認なしで開くタブの上限",
+        failuresTitle: "開けなかったタブ",
+        close: "閉じる",
+        confirmText: "ブラウザーの動作が遅くなる可能性があります。",
+        cancel: "キャンセル",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -1051,6 +1070,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "Не вдалося відкрити вкладки: 2 з 2.",
         fiveFailed: "Не вдалося відкрити вкладки: 5 з 5.",
         failuresLabel: "Не відкрито: 2",
+    },
+    ja: {
+        noUrls: "URL が見つかりません",
+        oneTab: "1 個のタブを開く (1 件をブロック)",
+        twoTabs: "2 個のタブを開く (2 件をブロック)",
+        fiveTabs: "5 個のタブを開く (5 件をブロック)",
+        noLimit: "なし",
+        confirmTitle: "31 個のタブを開きますか?",
+        confirmButton: "31 個のタブを開く",
+        openingOne: "1 個のタブを開いています",
+        openingTwo: "2 個のタブを開いています",
+        openingFive: "5 個のタブを開いています",
+        oneFailed: "2 個中 1 個のタブを開けませんでした。",
+        twoFailed: "2 個中 2 個のタブを開けませんでした。",
+        fiveFailed: "5 個中 5 個のタブを開けませんでした。",
+        failuresLabel: "2 件失敗",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {
