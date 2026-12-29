@@ -1,0 +1,110 @@
+{
+  "locale": { "message": "ru" },
+  "extName": { "message": "Открыть несколько URL" },
+  "extDescription": {
+    "message": "Вставить текст с URL-адресами и открыть каждый из них в отдельной вкладке."
+  },
+  "inputLabel": { "message": "Текст с URL-адресами" },
+  "hintPaste": { "message": "Вставить или ввести текст с URL-адресами." },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "Открывает вкладки" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "Добавляет строку" },
+  "noUrls": { "message": "URL-адреса не найдены" },
+  "openTabs_one": {
+    "message": "Открыть $COUNT$ вкладку",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_few": {
+    "message": "Открыть $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_many": {
+    "message": "Открыть $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Открывается $COUNT$ вкладка",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_few": {
+    "message": "Открываются $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_many": {
+    "message": "Открывается $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "Открыть $COUNT$ вкладку?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_few": {
+    "message": "Открыть $COUNT$ вкладки?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_many": {
+    "message": "Открыть $COUNT$ вкладок?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Это может замедлить работу браузера." },
+  "confirmButton_one": {
+    "message": "Открыть $COUNT$ вкладку",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_few": {
+    "message": "Открыть $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_many": {
+    "message": "Открыть $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "заблокировано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_few": {
+    "message": "заблокировано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_many": {
+    "message": "заблокировано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Параметры" },
+  "convertHttp": { "message": "Преобразовывать http в https" },
+  "httpsOnly": { "message": "Открывать только ссылки https" },
+  "newWindow": { "message": "Открывать в новом окне" },
+  "groupTabs": { "message": "Открывать в новой группе вкладок" },
+  "confirmAbove": { "message": "Лимит вкладок без подтверждения" },
+  "confirmNoLimit": { "message": "Нет" },
+  "cancel": { "message": "Отмена" },
+  "failuresStatus_one": {
+    "message": "Не удалось открыть вкладки: $FAILED$ из $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_few": {
+    "message": "Не удалось открыть вкладки: $FAILED$ из $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_many": {
+    "message": "Не удалось открыть вкладки: $FAILED$ из $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "Не открыто: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Вкладки, которые не удалось открыть" },
+  "close": { "message": "Закрыть" }
+}

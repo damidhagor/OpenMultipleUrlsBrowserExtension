@@ -137,8 +137,8 @@ async function requestOpen() {
 
     const count = getUrlsToOpen().urls.length;
     if (settings.confirmAbove > 0 && count > settings.confirmAbove) {
-        confirmTitle.textContent = getLocalizedText("confirmTitle", count);
-        confirmBtn.textContent = getLocalizedText("confirmButton", count);
+        confirmTitle.textContent = getLocalizedPluralText("confirmTitle", count);
+        confirmBtn.textContent = getLocalizedPluralText("confirmButton", count);
         confirmDialog.showModal();
     } else {
         openTabs();

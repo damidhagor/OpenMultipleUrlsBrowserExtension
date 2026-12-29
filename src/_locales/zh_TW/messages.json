@@ -1,0 +1,56 @@
+{
+  "locale": { "message": "zh-TW" },
+  "extName": { "message": "開啟多個網址" },
+  "extDescription": {
+    "message": "貼上包含網址的文字，並在個別的索引標籤中開啟每個網址。"
+  },
+  "inputLabel": { "message": "包含網址的文字" },
+  "hintPaste": { "message": "貼上或輸入包含網址的文字。" },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "開啟索引標籤" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "換行" },
+  "noUrls": { "message": "找不到網址" },
+  "openTabs_other": {
+    "message": "開啟 $COUNT$ 個索引標籤",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "正在開啟 $COUNT$ 個索引標籤",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "要開啟 $COUNT$ 個索引標籤嗎？",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "這可能會讓瀏覽器變慢。" },
+  "confirmButton_other": {
+    "message": "開啟 $COUNT$ 個索引標籤",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "已封鎖 $COUNT$ 個",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "設定" },
+  "convertHttp": { "message": "將 http 連結轉換為 https" },
+  "httpsOnly": { "message": "僅開啟 https 連結" },
+  "newWindow": { "message": "在新視窗中開啟" },
+  "groupTabs": { "message": "在新索引標籤群組中開啟" },
+  "confirmAbove": { "message": "無需確認的索引標籤上限" },
+  "confirmNoLimit": { "message": "無上限" },
+  "cancel": { "message": "取消" },
+  "failuresStatus_other": {
+    "message": "$TOTAL$ 個索引標籤中有 $FAILED$ 個無法開啟。",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ 個失敗",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "無法開啟的索引標籤" },
+  "close": { "message": "關閉" }
+}

@@ -1,0 +1,21 @@
+To rozszerzenie otwiera jednocześnie wszystkie linki z tekstu, każdy na osobnej karcie.
+
+Sposób użycia:
+1. Kliknąć ikonę rozszerzenia na pasku narzędzi.
+2. Wkleić lub wpisać dowolny tekst zawierający linki: listę, wiadomość e-mail, notatki lub wiadomość z czatu. Linki nie muszą znajdować się w osobnych wierszach.
+3. Nacisnąć Enter lub kliknąć przycisk, aby otworzyć linki.
+
+Funkcje:
+- Znajduje w tekście wszystkie linki http, https i www oraz pomija duplikaty.
+- Pomija znaki interpunkcyjne wokół linków, na przykład kropkę na końcu zdania lub nawias zamykający.
+- Otwiera karty w tle, bez opuszczania bieżącej strony.
+- Prosi o potwierdzenie przed otwarciem więcej niż 30 kart; ten limit można zmienić lub wyłączyć.
+- Ustawienia otwierania linków:
+  - Zamiana linków http na https.
+  - Otwieranie tylko linków https.
+  - Otwieranie kart w nowym oknie.
+  - Otwieranie kart w nowej grupie.
+
+Prywatność: rozszerzenie potrzebuje tylko uprawnienia do zapisywania swoich ustawień. Są one zapisywane w przeglądarce i synchronizowane, jeśli synchronizacja przeglądarki jest włączona. Tekst jest przetwarzany wyłącznie w wyskakującym okienku rozszerzenia i nigdy nie jest zapisywany ani nigdzie wysyłany.
+
+Projekt: https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension

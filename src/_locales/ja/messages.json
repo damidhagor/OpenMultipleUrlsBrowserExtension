@@ -1,0 +1,56 @@
+{
+  "locale": { "message": "ja" },
+  "extName": { "message": "複数の URL を開く" },
+  "extDescription": {
+    "message": "URL を含むテキストを貼り付けて、それぞれの URL を個別のタブで開きます。"
+  },
+  "inputLabel": { "message": "URL を含むテキスト" },
+  "hintPaste": { "message": "URL を含むテキストを貼り付けまたは入力" },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "タブを開く" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "改行を追加" },
+  "noUrls": { "message": "URL が見つかりません" },
+  "openTabs_other": {
+    "message": "$COUNT$ 個のタブを開く",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "$COUNT$ 個のタブを開いています",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "$COUNT$ 個のタブを開きますか?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "ブラウザーの動作が遅くなる可能性があります。" },
+  "confirmButton_other": {
+    "message": "$COUNT$ 個のタブを開く",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ 件をブロック",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "設定" },
+  "convertHttp": { "message": "http リンクを https に変換" },
+  "httpsOnly": { "message": "https リンクのみ開く" },
+  "newWindow": { "message": "新しいウィンドウで開く" },
+  "groupTabs": { "message": "新しいタブ グループで開く" },
+  "confirmAbove": { "message": "確認なしで開くタブの上限" },
+  "confirmNoLimit": { "message": "なし" },
+  "cancel": { "message": "キャンセル" },
+  "failuresStatus_other": {
+    "message": "$TOTAL$ 個中 $FAILED$ 個のタブを開けませんでした。",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ 件失敗",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "開けなかったタブ" },
+  "close": { "message": "閉じる" }
+}

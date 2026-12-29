@@ -744,6 +744,8 @@ for (const [language, texts] of Object.entries({
         settings: "Settings",
         inputLabel: "Text containing URLs",
         hintPaste: "Paste or enter text containing URLs.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
         hintEnter: "Opens the tabs",
         hintShiftEnter: "Adds a line",
         convertHttp: "Convert http links to https",
@@ -761,6 +763,8 @@ for (const [language, texts] of Object.entries({
         settings: "Einstellungen",
         inputLabel: "Text mit URLs",
         hintPaste: "Text mit URLs einfügen oder eingeben.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
         hintEnter: "Öffnet die Tabs",
         hintShiftEnter: "Fügt eine Zeile ein",
         convertHttp: "http-Links in https umwandeln",
@@ -772,6 +776,177 @@ for (const [language, texts] of Object.entries({
         close: "Schließen",
         confirmText: "Das kann den Browser verlangsamen.",
         cancel: "Abbrechen",
+    },
+    es: {
+        extName: "Abrir varias URL",
+        settings: "Configuración",
+        inputLabel: "Texto con URL",
+        hintPaste: "Pegar o escribir un texto con URL.",
+        keyEnter: "Enter",
+        keyShift: "Mayús",
+        hintEnter: "Abre las pestañas",
+        hintShiftEnter: "Inserta un salto de línea",
+        convertHttp: "Convertir enlaces http en https",
+        httpsOnly: "Abrir solo enlaces https",
+        newWindow: "Abrir en una ventana nueva",
+        groupTabs: "Abrir como grupo de pestañas",
+        confirmAbove: "Límite para pedir confirmación",
+        failuresTitle: "Pestañas que no se pudieron abrir",
+        close: "Cerrar",
+        confirmText: "Esto puede ralentizar el navegador.",
+        cancel: "Cancelar",
+    },
+    fr: {
+        extName: "Ouvrir plusieurs URL",
+        settings: "Paramètres",
+        inputLabel: "Texte contenant des URL",
+        hintPaste: "Coller ou saisir un texte contenant des URL.",
+        keyEnter: "Entrée",
+        keyShift: "Maj",
+        hintEnter: "Ouvre les onglets",
+        hintShiftEnter: "Ajoute une ligne",
+        convertHttp: "Convertir les liens http en https",
+        httpsOnly: "Ouvrir uniquement les liens https",
+        newWindow: "Ouvrir dans une nouvelle fenêtre",
+        groupTabs: "Ouvrir dans un groupe d’onglets",
+        confirmAbove: "Limite d’onglets avant confirmation",
+        failuresTitle: "Onglets qui n’ont pas pu s’ouvrir",
+        close: "Fermer",
+        confirmText: "Cela peut ralentir le navigateur.",
+        cancel: "Annuler",
+    },
+    pt_BR: {
+        extName: "Abrir várias URLs",
+        settings: "Configurações",
+        inputLabel: "Texto com URLs",
+        hintPaste: "Colar ou digitar um texto com URLs.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Abre as guias",
+        hintShiftEnter: "Adiciona uma linha",
+        convertHttp: "Converter links http em https",
+        httpsOnly: "Abrir somente links https",
+        newWindow: "Abrir em uma nova janela",
+        groupTabs: "Abrir como grupo de guias",
+        confirmAbove: "Limite de guias sem confirmação",
+        failuresTitle: "Guias que não puderam ser abertas",
+        close: "Fechar",
+        confirmText: "Isso pode deixar o navegador lento.",
+        cancel: "Cancelar",
+    },
+    pl: {
+        extName: "Otwórz wiele linków",
+        settings: "Ustawienia",
+        inputLabel: "Tekst zawierający adresy URL",
+        hintPaste: "Wklej lub wpisz tekst zawierający adresy URL.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Otwiera karty",
+        hintShiftEnter: "Dodaje wiersz",
+        convertHttp: "Zamieniaj linki http na https",
+        httpsOnly: "Otwieraj tylko linki https",
+        newWindow: "Otwieraj w nowym oknie",
+        groupTabs: "Otwieraj w nowej grupie kart",
+        confirmAbove: "Limit kart bez potwierdzenia",
+        failuresTitle: "Karty, których nie udało się otworzyć",
+        close: "Zamknij",
+        confirmText: "Może to spowolnić przeglądarkę.",
+        cancel: "Anuluj",
+    },
+    ru: {
+        extName: "Открыть несколько URL",
+        settings: "Параметры",
+        inputLabel: "Текст с URL-адресами",
+        hintPaste: "Вставить или ввести текст с URL-адресами.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Открывает вкладки",
+        hintShiftEnter: "Добавляет строку",
+        convertHttp: "Преобразовывать http в https",
+        httpsOnly: "Открывать только ссылки https",
+        newWindow: "Открывать в новом окне",
+        groupTabs: "Открывать в новой группе вкладок",
+        confirmAbove: "Лимит вкладок без подтверждения",
+        failuresTitle: "Вкладки, которые не удалось открыть",
+        close: "Закрыть",
+        confirmText: "Это может замедлить работу браузера.",
+        cancel: "Отмена",
+    },
+    uk: {
+        extName: "Відкрити кілька URL",
+        settings: "Параметри",
+        inputLabel: "Текст з URL-адресами",
+        hintPaste: "Вставити або ввести текст з URL-адресами.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Відкриває вкладки",
+        hintShiftEnter: "Додає рядок",
+        convertHttp: "Перетворювати http на https",
+        httpsOnly: "Відкривати лише посилання https",
+        newWindow: "Відкривати в новому вікні",
+        groupTabs: "Відкривати в новій групі вкладок",
+        confirmAbove: "Ліміт вкладок без підтвердження",
+        failuresTitle: "Вкладки, які не вдалося відкрити",
+        close: "Закрити",
+        confirmText: "Це може сповільнити роботу браузера.",
+        cancel: "Скасувати",
+    },
+    ja: {
+        extName: "複数の URL を開く",
+        settings: "設定",
+        inputLabel: "URL を含むテキスト",
+        hintPaste: "URL を含むテキストを貼り付けまたは入力",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "タブを開く",
+        hintShiftEnter: "改行を追加",
+        convertHttp: "http リンクを https に変換",
+        httpsOnly: "https リンクのみ開く",
+        newWindow: "新しいウィンドウで開く",
+        groupTabs: "新しいタブ グループで開く",
+        confirmAbove: "確認なしで開くタブの上限",
+        failuresTitle: "開けなかったタブ",
+        close: "閉じる",
+        confirmText: "ブラウザーの動作が遅くなる可能性があります。",
+        cancel: "キャンセル",
+    },
+    zh_CN: {
+        extName: "打开多个网址",
+        settings: "设置",
+        inputLabel: "包含网址的文本",
+        hintPaste: "粘贴或输入包含网址的文本。",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "打开标签页",
+        hintShiftEnter: "换行",
+        convertHttp: "将 http 链接转换为 https",
+        httpsOnly: "仅打开 https 链接",
+        newWindow: "在新窗口中打开",
+        groupTabs: "在新标签页组中打开",
+        confirmAbove: "无需确认的标签页上限",
+        failuresTitle: "未能打开的标签页",
+        close: "关闭",
+        confirmText: "这可能会降低浏览器的运行速度。",
+        cancel: "取消",
+    },
+    zh_TW: {
+        extName: "開啟多個網址",
+        settings: "設定",
+        inputLabel: "包含網址的文字",
+        hintPaste: "貼上或輸入包含網址的文字。",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "開啟索引標籤",
+        hintShiftEnter: "換行",
+        convertHttp: "將 http 連結轉換為 https",
+        httpsOnly: "僅開啟 https 連結",
+        newWindow: "在新視窗中開啟",
+        groupTabs: "在新索引標籤群組中開啟",
+        confirmAbove: "無需確認的索引標籤上限",
+        failuresTitle: "無法開啟的索引標籤",
+        close: "關閉",
+        confirmText: "這可能會讓瀏覽器變慢。",
+        cancel: "取消",
     },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
@@ -801,6 +976,241 @@ for (const [language, texts] of Object.entries({
             ]) {
                 await expect(page.getByLabel(texts[id], { exact: true })).toHaveId(id);
             }
+        });
+    });
+}
+
+for (const [language, texts] of Object.entries({
+    en: {
+        noUrls: "No URLs found",
+        oneTab: "Open 1 Tab (1 blocked)",
+        twoTabs: "Open 2 Tabs (2 blocked)",
+        fiveTabs: "Open 5 Tabs (5 blocked)",
+        noLimit: "None",
+        confirmTitle: "Open 31 tabs?",
+        confirmButton: "Open 31 tabs",
+        openingOne: "Opening 1 Tab",
+        openingTwo: "Opening 2 Tabs",
+        openingFive: "Opening 5 Tabs",
+        oneFailed: "1 of 2 tabs failed to open.",
+        twoFailed: "2 of 2 tabs failed to open.",
+        fiveFailed: "5 of 5 tabs failed to open.",
+        failuresLabel: "2 failed",
+    },
+    de: {
+        noUrls: "Keine URLs gefunden",
+        oneTab: "1 Tab öffnen (1 blockiert)",
+        twoTabs: "2 Tabs öffnen (2 blockiert)",
+        fiveTabs: "5 Tabs öffnen (5 blockiert)",
+        noLimit: "Keins",
+        confirmTitle: "31 Tabs öffnen?",
+        confirmButton: "31 Tabs öffnen",
+        openingOne: "1 Tab wird geöffnet",
+        openingTwo: "2 Tabs werden geöffnet",
+        openingFive: "5 Tabs werden geöffnet",
+        oneFailed: "1 von 2 Tabs konnte nicht geöffnet werden.",
+        twoFailed: "2 von 2 Tabs konnten nicht geöffnet werden.",
+        fiveFailed: "5 von 5 Tabs konnten nicht geöffnet werden.",
+        failuresLabel: "2 fehlgeschlagen",
+    },
+    es: {
+        noUrls: "No se encontró ninguna URL",
+        oneTab: "Abrir 1 pestaña (1 bloqueada)",
+        twoTabs: "Abrir 2 pestañas (2 bloqueadas)",
+        fiveTabs: "Abrir 5 pestañas (5 bloqueadas)",
+        noLimit: "Ninguno",
+        confirmTitle: "¿Abrir 31 pestañas?",
+        confirmButton: "Abrir 31 pestañas",
+        openingOne: "Abriendo 1 pestaña",
+        openingTwo: "Abriendo 2 pestañas",
+        openingFive: "Abriendo 5 pestañas",
+        oneFailed: "No se pudo abrir 1 de 2 pestañas.",
+        twoFailed: "No se pudieron abrir 2 de 2 pestañas.",
+        fiveFailed: "No se pudieron abrir 5 de 5 pestañas.",
+        failuresLabel: "2 con error",
+    },
+    fr: {
+        noUrls: "Aucun lien trouvé",
+        oneTab: "Ouvrir 1 onglet (1 bloqué)",
+        twoTabs: "Ouvrir 2 onglets (2 bloqués)",
+        fiveTabs: "Ouvrir 5 onglets (5 bloqués)",
+        noLimit: "Aucune",
+        confirmTitle: "Ouvrir 31 onglets ?",
+        confirmButton: "Ouvrir 31 onglets",
+        openingOne: "Ouverture de 1 onglet",
+        openingTwo: "Ouverture de 2 onglets",
+        openingFive: "Ouverture de 5 onglets",
+        oneFailed: "1 onglet sur 2 n’a pas pu s’ouvrir.",
+        twoFailed: "2 onglets sur 2 n’ont pas pu s’ouvrir.",
+        fiveFailed: "5 onglets sur 5 n’ont pas pu s’ouvrir.",
+        failuresLabel: "2 en échec",
+    },
+    pt_BR: {
+        noUrls: "Nenhuma URL encontrada",
+        oneTab: "Abrir 1 guia (1 bloqueada)",
+        twoTabs: "Abrir 2 guias (2 bloqueadas)",
+        fiveTabs: "Abrir 5 guias (5 bloqueadas)",
+        noLimit: "Nenhum",
+        confirmTitle: "Abrir 31 guias?",
+        confirmButton: "Abrir 31 guias",
+        openingOne: "Abrindo 1 guia",
+        openingTwo: "Abrindo 2 guias",
+        openingFive: "Abrindo 5 guias",
+        oneFailed: "Não foi possível abrir 1 de 2 guias.",
+        twoFailed: "Não foi possível abrir 2 de 2 guias.",
+        fiveFailed: "Não foi possível abrir 5 de 5 guias.",
+        failuresLabel: "2 com falha",
+    },
+    pl: {
+        noUrls: "Nie znaleziono adresów URL",
+        oneTab: "Otwórz 1 kartę (zablokowano: 1)",
+        twoTabs: "Otwórz 2 karty (zablokowano: 2)",
+        fiveTabs: "Otwórz 5 kart (zablokowano: 5)",
+        noLimit: "Brak",
+        confirmTitle: "Otworzyć 31 kart?",
+        confirmButton: "Otwórz 31 kart",
+        openingOne: "Otwieranie 1 karty",
+        openingTwo: "Otwieranie 2 kart",
+        openingFive: "Otwieranie 5 kart",
+        oneFailed: "Nie udało się otworzyć kart: 1 z 2.",
+        twoFailed: "Nie udało się otworzyć kart: 2 z 2.",
+        fiveFailed: "Nie udało się otworzyć kart: 5 z 5.",
+        failuresLabel: "Nie otwarto: 2",
+    },
+    ru: {
+        noUrls: "URL-адреса не найдены",
+        oneTab: "Открыть 1 вкладку (заблокировано: 1)",
+        twoTabs: "Открыть 2 вкладки (заблокировано: 2)",
+        fiveTabs: "Открыть 5 вкладок (заблокировано: 5)",
+        noLimit: "Нет",
+        confirmTitle: "Открыть 31 вкладку?",
+        confirmButton: "Открыть 31 вкладку",
+        openingOne: "Открывается 1 вкладка",
+        openingTwo: "Открываются 2 вкладки",
+        openingFive: "Открывается 5 вкладок",
+        oneFailed: "Не удалось открыть вкладки: 1 из 2.",
+        twoFailed: "Не удалось открыть вкладки: 2 из 2.",
+        fiveFailed: "Не удалось открыть вкладки: 5 из 5.",
+        failuresLabel: "Не открыто: 2",
+    },
+    uk: {
+        noUrls: "URL-адрес не знайдено",
+        oneTab: "Відкрити 1 вкладку (заблоковано: 1)",
+        twoTabs: "Відкрити 2 вкладки (заблоковано: 2)",
+        fiveTabs: "Відкрити 5 вкладок (заблоковано: 5)",
+        noLimit: "Немає",
+        confirmTitle: "Відкрити 31 вкладку?",
+        confirmButton: "Відкрити 31 вкладку",
+        openingOne: "Відкривається 1 вкладка",
+        openingTwo: "Відкриваються 2 вкладки",
+        openingFive: "Відкривається 5 вкладок",
+        oneFailed: "Не вдалося відкрити вкладки: 1 з 2.",
+        twoFailed: "Не вдалося відкрити вкладки: 2 з 2.",
+        fiveFailed: "Не вдалося відкрити вкладки: 5 з 5.",
+        failuresLabel: "Не відкрито: 2",
+    },
+    ja: {
+        noUrls: "URL が見つかりません",
+        oneTab: "1 個のタブを開く (1 件をブロック)",
+        twoTabs: "2 個のタブを開く (2 件をブロック)",
+        fiveTabs: "5 個のタブを開く (5 件をブロック)",
+        noLimit: "なし",
+        confirmTitle: "31 個のタブを開きますか?",
+        confirmButton: "31 個のタブを開く",
+        openingOne: "1 個のタブを開いています",
+        openingTwo: "2 個のタブを開いています",
+        openingFive: "5 個のタブを開いています",
+        oneFailed: "2 個中 1 個のタブを開けませんでした。",
+        twoFailed: "2 個中 2 個のタブを開けませんでした。",
+        fiveFailed: "5 個中 5 個のタブを開けませんでした。",
+        failuresLabel: "2 件失敗",
+    },
+    zh_CN: {
+        noUrls: "未找到网址",
+        oneTab: "打开 1 个标签页 (已阻止 1 个)",
+        twoTabs: "打开 2 个标签页 (已阻止 2 个)",
+        fiveTabs: "打开 5 个标签页 (已阻止 5 个)",
+        noLimit: "不限",
+        confirmTitle: "是否打开 31 个标签页？",
+        confirmButton: "打开 31 个标签页",
+        openingOne: "正在打开 1 个标签页",
+        openingTwo: "正在打开 2 个标签页",
+        openingFive: "正在打开 5 个标签页",
+        oneFailed: "2 个标签页中有 1 个未能打开。",
+        twoFailed: "2 个标签页中有 2 个未能打开。",
+        fiveFailed: "5 个标签页中有 5 个未能打开。",
+        failuresLabel: "2 个失败",
+    },
+    zh_TW: {
+        noUrls: "找不到網址",
+        oneTab: "開啟 1 個索引標籤 (已封鎖 1 個)",
+        twoTabs: "開啟 2 個索引標籤 (已封鎖 2 個)",
+        fiveTabs: "開啟 5 個索引標籤 (已封鎖 5 個)",
+        noLimit: "無上限",
+        confirmTitle: "要開啟 31 個索引標籤嗎？",
+        confirmButton: "開啟 31 個索引標籤",
+        openingOne: "正在開啟 1 個索引標籤",
+        openingTwo: "正在開啟 2 個索引標籤",
+        openingFive: "正在開啟 5 個索引標籤",
+        oneFailed: "2 個索引標籤中有 1 個無法開啟。",
+        twoFailed: "2 個索引標籤中有 2 個無法開啟。",
+        fiveFailed: "5 個索引標籤中有 5 個無法開啟。",
+        failuresLabel: "2 個失敗",
+    },
+})) {
+    test.describe(`the changing texts (${language})`, () => {
+        test.use({ language });
+
+        test("fit the number of tabs, and the settings fit into the popup", async ({ page }) => {
+            const input = page.locator("#input");
+            const button = page.locator("#openBtn");
+            await page.setViewportSize({ width: 400, height: 300 });
+            await page.goto(popupUrl);
+            await expect(page.locator("html")).toHaveAttribute("lang", language.replace("_", "-"));
+            await expect(button).toHaveText(texts.noUrls);
+
+            await page.locator("#settingsBtn").click();
+            await expectSettingsToFit(page);
+            await expect(page.locator("#confirmAbove option").last()).toHaveText(texts.noLimit);
+            await page.locator("#httpsOnly").click();
+            await page.keyboard.press("Escape");
+            await input.fill("http://one.example https://two.example");
+            await expect(button).toHaveText(texts.oneTab);
+            await input.fill(
+                "http://a.example http://b.example https://c.example https://d.example",
+            );
+            await expect(button).toHaveText(texts.twoTabs);
+            await input.fill(
+                [1, 2, 3, 4, 5].map((n) => `http://a${n}.example https://b${n}.example`).join(" "),
+            );
+            await expect(button).toHaveText(texts.fiveTabs);
+            await page.locator("#settingsBtn").click();
+            await page.locator("#httpsOnly").click();
+            await page.keyboard.press("Escape");
+
+            await input.fill(manyUrls(31).join("\n"));
+            await input.press("Enter");
+            await expect(page.locator("#confirmTitle")).toHaveText(texts.confirmTitle);
+            await expect(page.locator("#confirmBtn")).toHaveText(texts.confirmButton);
+            await page.locator("#cancelBtn").click();
+
+            await stubTabCreation(page, { failing: ["bad"], delay: 300 });
+            await input.fill("http://bad.example");
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingOne);
+            await expect(page.locator("#failuresBtn")).toBeVisible();
+            await input.fill("http://bad.example http://good.example");
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingTwo);
+            await expect(page.locator("#message")).toHaveText(texts.oneFailed);
+            await input.fill("http://bad1.example http://bad2.example");
+            await input.press("Enter");
+            await expect(page.locator("#message")).toHaveText(texts.twoFailed);
+            await expect(page.locator("#failuresBtn")).toHaveAccessibleName(texts.failuresLabel);
+            await input.fill([1, 2, 3, 4, 5].map((n) => `http://bad${n}.example`).join(" "));
+            await input.press("Enter");
+            await expect(button).toHaveText(texts.openingFive);
+            await expect(page.locator("#message")).toHaveText(texts.fiveFailed);
         });
     });
 }
@@ -847,7 +1257,7 @@ test.describe("in a German browser", () => {
 });
 
 test.describe("in a browser language without translation", () => {
-    test.use({ language: "fr" });
+    test.use({ language: "fi" });
 
     test("the popup falls back to English", async ({ page }) => {
         await page.goto(popupUrl);

@@ -1,0 +1,83 @@
+{
+  "locale": { "message": "pt-BR" },
+  "extName": { "message": "Abrir várias URLs" },
+  "extDescription": {
+    "message": "Colar um texto com URLs e abrir cada uma em sua própria guia."
+  },
+  "inputLabel": { "message": "Texto com URLs" },
+  "hintPaste": { "message": "Colar ou digitar um texto com URLs." },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "Abre as guias" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "Adiciona uma linha" },
+  "noUrls": { "message": "Nenhuma URL encontrada" },
+  "openTabs_one": {
+    "message": "Abrir $COUNT$ guia",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_other": {
+    "message": "Abrir $COUNT$ guias",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Abrindo $COUNT$ guia",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "Abrindo $COUNT$ guias",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "Abrir $COUNT$ guia?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "Abrir $COUNT$ guias?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Isso pode deixar o navegador lento." },
+  "confirmButton_one": {
+    "message": "Abrir $COUNT$ guia",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
+    "message": "Abrir $COUNT$ guias",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "$COUNT$ bloqueada",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ bloqueadas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Configurações" },
+  "convertHttp": { "message": "Converter links http em https" },
+  "httpsOnly": { "message": "Abrir somente links https" },
+  "newWindow": { "message": "Abrir em uma nova janela" },
+  "groupTabs": { "message": "Abrir como grupo de guias" },
+  "confirmAbove": { "message": "Limite de guias sem confirmação" },
+  "confirmNoLimit": { "message": "Nenhum" },
+  "cancel": { "message": "Cancelar" },
+  "failuresStatus_one": {
+    "message": "Não foi possível abrir $FAILED$ de $TOTAL$ guias.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_other": {
+    "message": "Não foi possível abrir $FAILED$ de $TOTAL$ guias.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ com falha",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Guias que não puderam ser abertas" },
+  "close": { "message": "Fechar" }
+}

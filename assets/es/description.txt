@@ -1,0 +1,21 @@
+Esta extensión abre a la vez todos los enlaces de un texto, cada uno en su propia pestaña.
+
+Cómo se usa:
+1. Hacer clic en el icono de la extensión en la barra de herramientas.
+2. Pegar o escribir cualquier texto que contenga enlaces: una lista, un correo electrónico, notas o un mensaje de chat. No es necesario que los enlaces estén en líneas separadas.
+3. Presionar Enter o hacer clic en el botón para abrir los enlaces.
+
+Funciones:
+- Encuentra todos los enlaces http, https y www del texto y omite los duplicados.
+- Excluye los signos de puntuación que rodean los enlaces, como el punto al final de una frase o un paréntesis de cierre.
+- Abre las pestañas en segundo plano y permanece en la página actual.
+- Pide confirmación antes de abrir más de 30 pestañas; este límite se puede cambiar o desactivar.
+- Configuración para la apertura de los enlaces:
+  - Convertir enlaces http en https.
+  - Abrir solo enlaces https.
+  - Abrir las pestañas en una ventana nueva.
+  - Abrir las pestañas como grupo de pestañas.
+
+Privacidad: la extensión solo necesita permiso para guardar su configuración. Esta se guarda en el navegador y se sincroniza si la sincronización del navegador está activada. El texto solo se procesa en la ventana emergente y nunca se guarda ni se envía a ningún sitio.
+
+Proyecto: https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension

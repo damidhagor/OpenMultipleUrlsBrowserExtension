@@ -1,0 +1,6 @@
+ouvrir plusieurs url
+ouvrir plusieurs liens
+ouvrir liens dans onglets
+ouvrir tous les liens
+coller des liens
+extraire liens texte

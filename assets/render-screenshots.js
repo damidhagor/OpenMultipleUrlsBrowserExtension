@@ -14,6 +14,51 @@ const sampleText = {
         "Hallo zusammen, hier die Links für das Meeting morgen: " +
         "der Bericht (https://example.com/report), die Folien unter https://example.org/slides " +
         "und die aktuellen Zahlen: https://example.net/numbers.",
+    es:
+        "Hola a todos, estos son los enlaces para la reunión de mañana: " +
+        "el informe (https://example.com/report), las diapositivas en https://example.org/slides " +
+        "y las últimas cifras: https://example.net/numbers.",
+    fr:
+        "Bonjour à tous, voici les liens pour la réunion de demain : " +
+        "le rapport (https://example.com/report), les diapositives sur https://example.org/slides " +
+        "et les derniers chiffres : https://example.net/numbers.",
+    pt_BR:
+        "Olá, pessoal, aqui estão os links para a reunião de amanhã: " +
+        "o relatório (https://example.com/report), os slides em https://example.org/slides " +
+        "e os números mais recentes: https://example.net/numbers.",
+    pl:
+        "Cześć wszystkim, oto linki na jutrzejsze spotkanie: " +
+        "raport (https://example.com/report), slajdy: https://example.org/slides " +
+        "i najnowsze dane: https://example.net/numbers.",
+    ru:
+        "Всем привет, вот ссылки для завтрашней встречи: " +
+        "отчёт (https://example.com/report), слайды на https://example.org/slides " +
+        "и свежие цифры: https://example.net/numbers.",
+    uk:
+        "Усім привіт, ось посилання для завтрашньої зустрічі: " +
+        "звіт (https://example.com/report), слайди на https://example.org/slides " +
+        "і свіжі цифри: https://example.net/numbers.",
+    ja:
+        "お疲れさまです。明日の会議のリンクを共有します。" +
+        "報告書（https://example.com/report）、スライドはhttps://example.org/slides、" +
+        "最新の数値はhttps://example.net/numbersです。",
+    zh_CN:
+        "大家好，以下是明天会议的链接：" +
+        "报告（https://example.com/report）、幻灯片https://example.org/slides，" +
+        "最新数据请看https://example.net/numbers。",
+    zh_TW:
+        "大家好，以下是明天會議的連結：" +
+        "報告（https://example.com/report）、投影片https://example.org/slides，" +
+        "最新數據請看https://example.net/numbers。",
+};
+
+// The fonts that Edge uses for system-ui on Windows in each language.
+// The container has none of them, so they are mounted from C:\Windows\Fonts (see AGENTS.md).
+const defaultFont = "Segoe UI";
+const fonts = {
+    ja: "Yu Gothic UI",
+    zh_CN: "Microsoft YaHei UI",
+    zh_TW: "Microsoft JhengHei UI",
 };
 
 // One screenshot per theme, so the store shows both.
@@ -23,6 +68,7 @@ const scenes = [
 ];
 
 for (const language of Object.keys(sampleText)) {
+    const font = fonts[language] ?? defaultFont;
     const context = await chromium.launchPersistentContext("", {
         channel: "chromium",
         env: { ...process.env, LANGUAGE: language },
@@ -36,19 +82,18 @@ for (const language of Object.keys(sampleText)) {
     for (const scene of scenes) {
         await page.emulateMedia({ colorScheme: scene.colorScheme });
         await page.goto(popupUrl);
-        // Edge on Windows renders system-ui as Segoe UI; on Linux it would be another font.
-        await page.addStyleTag({ content: 'body { font-family: "Segoe UI" }' });
-        const hasSegoe = await page.evaluate(() => {
-            const width = (font) => {
+        await page.addStyleTag({ content: `body { font-family: "${font}" }` });
+        const hasFont = await page.evaluate((font) => {
+            const width = (family) => {
                 const context = document.createElement("canvas").getContext("2d");
-                context.font = `16px ${font}`;
+                context.font = `16px ${family}`;
                 return context.measureText("Open multiple URLs").width;
             };
-            return width('"Segoe UI", monospace') !== width("monospace");
-        });
-        if (!hasSegoe) {
+            return width(`"${font}", monospace`) !== width("monospace");
+        }, font);
+        if (!hasFont) {
             throw new Error(
-                "Segoe UI is missing: mount it from C:\\Windows\\Fonts (see AGENTS.md).",
+                `${font} is missing: mount it from C:\\Windows\\Fonts (see AGENTS.md).`,
             );
         }
         const text = typeof scene.text === "function" ? scene.text(language) : scene.text;

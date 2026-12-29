@@ -1,0 +1,83 @@
+{
+  "locale": { "message": "fr" },
+  "extName": { "message": "Ouvrir plusieurs URL" },
+  "extDescription": {
+    "message": "Coller un texte contenant des URL et ouvrir chacune dans son propre onglet."
+  },
+  "inputLabel": { "message": "Texte contenant des URL" },
+  "hintPaste": { "message": "Coller ou saisir un texte contenant des URL." },
+  "keyEnter": { "message": "Entrée" },
+  "hintEnter": { "message": "Ouvre les onglets" },
+  "keyShift": { "message": "Maj" },
+  "hintShiftEnter": { "message": "Ajoute une ligne" },
+  "noUrls": { "message": "Aucun lien trouvé" },
+  "openTabs_one": {
+    "message": "Ouvrir $COUNT$ onglet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_other": {
+    "message": "Ouvrir $COUNT$ onglets",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Ouverture de $COUNT$ onglet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "Ouverture de $COUNT$ onglets",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "Ouvrir $COUNT$ onglet ?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "Ouvrir $COUNT$ onglets ?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Cela peut ralentir le navigateur." },
+  "confirmButton_one": {
+    "message": "Ouvrir $COUNT$ onglet",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
+    "message": "Ouvrir $COUNT$ onglets",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "$COUNT$ bloqué",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ bloqués",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Paramètres" },
+  "convertHttp": { "message": "Convertir les liens http en https" },
+  "httpsOnly": { "message": "Ouvrir uniquement les liens https" },
+  "newWindow": { "message": "Ouvrir dans une nouvelle fenêtre" },
+  "groupTabs": { "message": "Ouvrir dans un groupe d’onglets" },
+  "confirmAbove": { "message": "Limite d’onglets avant confirmation" },
+  "confirmNoLimit": { "message": "Aucune" },
+  "cancel": { "message": "Annuler" },
+  "failuresStatus_one": {
+    "message": "$FAILED$ onglet sur $TOTAL$ n’a pas pu s’ouvrir.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_other": {
+    "message": "$FAILED$ onglets sur $TOTAL$ n’ont pas pu s’ouvrir.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ en échec",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Onglets qui n’ont pas pu s’ouvrir" },
+  "close": { "message": "Fermer" }
+}

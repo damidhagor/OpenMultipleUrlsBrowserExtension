@@ -1,0 +1,83 @@
+{
+  "locale": { "message": "es" },
+  "extName": { "message": "Abrir varias URL" },
+  "extDescription": {
+    "message": "Pegar un texto con varias URL y abrir cada una en su propia pestaña."
+  },
+  "inputLabel": { "message": "Texto con URL" },
+  "hintPaste": { "message": "Pegar o escribir un texto con URL." },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "Abre las pestañas" },
+  "keyShift": { "message": "Mayús" },
+  "hintShiftEnter": { "message": "Inserta un salto de línea" },
+  "noUrls": { "message": "No se encontró ninguna URL" },
+  "openTabs_one": {
+    "message": "Abrir $COUNT$ pestaña",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_other": {
+    "message": "Abrir $COUNT$ pestañas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Abriendo $COUNT$ pestaña",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_other": {
+    "message": "Abriendo $COUNT$ pestañas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "¿Abrir $COUNT$ pestaña?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_other": {
+    "message": "¿Abrir $COUNT$ pestañas?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Esto puede ralentizar el navegador." },
+  "confirmButton_one": {
+    "message": "Abrir $COUNT$ pestaña",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_other": {
+    "message": "Abrir $COUNT$ pestañas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "$COUNT$ bloqueada",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ bloqueadas",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Configuración" },
+  "convertHttp": { "message": "Convertir enlaces http en https" },
+  "httpsOnly": { "message": "Abrir solo enlaces https" },
+  "newWindow": { "message": "Abrir en una ventana nueva" },
+  "groupTabs": { "message": "Abrir como grupo de pestañas" },
+  "confirmAbove": { "message": "Límite para pedir confirmación" },
+  "confirmNoLimit": { "message": "Ninguno" },
+  "cancel": { "message": "Cancelar" },
+  "failuresStatus_one": {
+    "message": "No se pudo abrir $FAILED$ de $TOTAL$ pestañas.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_other": {
+    "message": "No se pudieron abrir $FAILED$ de $TOTAL$ pestañas.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "$COUNT$ con error",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Pestañas que no se pudieron abrir" },
+  "close": { "message": "Cerrar" }
+}

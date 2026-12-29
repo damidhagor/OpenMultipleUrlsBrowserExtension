@@ -1,0 +1,21 @@
+Esta extensão abre de uma só vez todos os links de um texto, cada um em sua própria guia.
+
+Como usar:
+1. Clicar no ícone da extensão na barra de ferramentas.
+2. Colar ou digitar qualquer texto que contenha links: uma lista, um e-mail, anotações ou uma mensagem de chat. Os links não precisam estar em linhas separadas.
+3. Pressionar Enter ou clicar no botão para abrir os links.
+
+Recursos:
+- Encontra todos os links http, https e www do texto e ignora os duplicados.
+- Desconsidera a pontuação ao redor dos links, como o ponto no final de uma frase ou um parêntese de fechamento.
+- Abre as guias em segundo plano e permanece na página atual.
+- Pede confirmação antes de abrir mais de 30 guias; esse limite pode ser alterado ou desativado.
+- Configurações para a abertura dos links:
+  - Converter links http em https.
+  - Abrir somente links https.
+  - Abrir as guias em uma nova janela.
+  - Abrir as guias como grupo de guias.
+
+Privacidade: a extensão só precisa de permissão para salvar as próprias configurações. Elas são salvas no navegador e sincronizadas se a sincronização do navegador estiver ativada. O texto é processado apenas no pop-up e nunca é salvo nem enviado para nenhum lugar.
+
+Projeto: https://github.com/damidhagor/OpenMultipleUrlsBrowserExtension
