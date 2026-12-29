@@ -137,7 +137,9 @@ test("failed tabs keep the popup open and are listed in a dialog", async ({ open
         .fill("http://good.example http://bad1.example http://bad2.example");
     await page.locator("#openBtn").click();
 
-    await expect(page.locator("#failuresBtn")).toHaveText("2 failed");
+    await expect(page.locator("#failuresBtn")).toHaveText("2");
+    await expect(page.locator("#failuresBtn")).toHaveAccessibleName("2 failed");
+    await expect(page.locator("#failuresBtn")).toHaveAttribute("title", "2 failed");
     await expect(page.getByRole("status")).toHaveText("2 of 3 tabs failed to open.");
     await expect(page.locator("#input")).toHaveValue(
         "http://good.example http://bad1.example http://bad2.example",
@@ -307,6 +309,178 @@ test("confirming opens all URLs and closes the popup", async ({ openedUrls, page
     await expect.poll(async () => (await openedUrls()).length).toBe(31);
 });
 
+test("the settings are off by default and are kept when the popup opens again", async ({
+    page,
+}) => {
+    await page.goto(popupUrl);
+    const settings = page.getByRole("group", { name: "Settings" });
+    await expect(settings).toBeHidden();
+    await page.getByRole("button", { name: "Settings" }).click();
+    const convertHttp = settings.getByRole("checkbox", { name: "Convert http links to https" });
+    const httpsOnly = settings.getByRole("checkbox", { name: "Only open https links" });
+    await expect(convertHttp).toBeFocused();
+    await expect(convertHttp).not.toBeChecked();
+    await expect(httpsOnly).not.toBeChecked();
+
+    const savedSettings = () => page.evaluate(() => chrome.storage.sync.get());
+    await httpsOnly.click();
+    await expect.poll(savedSettings).toEqual({ httpsOnly: true });
+    await page.reload();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(convertHttp).not.toBeChecked();
+    await expect(httpsOnly).toBeChecked();
+
+    await convertHttp.click();
+    await httpsOnly.click();
+    await expect.poll(savedSettings).toEqual({ convertHttp: true, httpsOnly: false });
+    await page.reload();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(convertHttp).toBeChecked();
+    await expect(httpsOnly).not.toBeChecked();
+});
+
+// Keeps the popup from loading its settings until window.releaseSettings is called.
+async function holdSettings(page) {
+    await page.addInitScript(() => {
+        const get = chrome.storage.sync.get.bind(chrome.storage.sync);
+        const released = new Promise((resolve) => {
+            window.releaseSettings = resolve;
+        });
+        chrome.storage.sync.get = async (defaults) => {
+            await released;
+            return get(defaults);
+        };
+    });
+}
+
+test("until the settings are loaded, their button is disabled and Enter waits for them", async ({
+    page,
+}) => {
+    await holdSettings(page);
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ httpsOnly: true }));
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill("http://one.example https://bad.example");
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#settingsBtn")).toBeDisabled();
+
+    await page.evaluate(() => window.releaseSettings());
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    expect(await page.evaluate(() => window.createCalls)).toEqual(["https://bad.example/"]);
+    await expect(page.locator("#settingsBtn")).toBeEnabled();
+});
+
+test("text changed after Enter does not open when the settings are loaded", async ({ page }) => {
+    await holdSettings(page);
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill("no urls here");
+    await page.locator("#input").press("Enter");
+    await page.locator("#input").fill("http://bad.example");
+
+    await page.evaluate(() => window.releaseSettings());
+    await expect(page.locator("#settingsBtn")).toBeEnabled();
+    await expect(page.locator("#openBtn")).toHaveText("Open 1 Tab");
+    expect(await page.evaluate(() => window.createCalls)).toEqual([]);
+});
+
+test("changing a setting while tabs open keeps the progress on the button", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"], delay: 2000 });
+    const button = page.locator("#openBtn");
+    await page.locator("#input").fill("http://bad.example");
+    await button.click();
+    await page.locator("#settingsBtn").click();
+    await page.locator("#httpsOnly").click();
+    await expect(page.locator("#httpsOnly")).toBeChecked();
+    expect(await button.textContent()).toBe("Opening 1 Tab");
+    await expect(button).toBeDisabled();
+
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    await expect(button).toHaveText("No URLs found (1 blocked)");
+});
+
+test("blocked links do not count towards the confirmation", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ httpsOnly: true }));
+    await page.reload();
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill([...manyUrls(31), "https://bad.example"].join("\n"));
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    await expect(page.getByRole("dialog")).toBeHidden();
+    expect(await page.evaluate(() => window.createCalls)).toEqual(["https://bad.example/"]);
+});
+
+async function expectSettingsToFit(page) {
+    const settings = page.locator("#settings");
+    await expect(settings).toBeVisible();
+    const box = await settings.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(400);
+    expect(box.y + box.height).toBeLessThanOrEqual(300);
+    expect(await settings.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+}
+
+test("Escape closes the settings, which fit into the popup", async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 300 });
+    await page.goto(popupUrl);
+    await page.getByRole("button", { name: "Settings" }).click();
+    const settings = page.locator("#settings");
+    await expectSettingsToFit(page);
+
+    await page.keyboard.press("Escape");
+    await expect(settings).toBeHidden();
+    await expect(page.locator("#settingsBtn")).toBeFocused();
+    expect(page.isClosed()).toBe(false);
+});
+
+test("changing the settings updates the button", async ({ page }) => {
+    await page.goto(popupUrl);
+    const button = page.locator("#openBtn");
+    await page
+        .locator("#input")
+        .fill("http://one.example https://one.example http://localhost https://two.example");
+    await expect(button).toHaveText("Open 4 Tabs");
+    await page.locator("#settingsBtn").click();
+    await page.locator("#httpsOnly").click();
+    await expect(button).toHaveText("Open 2 Tabs (2 blocked)");
+    await page.locator("#convertHttp").click();
+    await expect(button).toHaveText("Open 3 Tabs");
+    await page.locator("#httpsOnly").click();
+    await expect(button).toHaveText("Open 3 Tabs");
+});
+
+test("with only blocked links, the button is disabled and Enter opens nothing", async ({
+    newTabs,
+    page,
+}) => {
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ httpsOnly: true }));
+    await page.reload();
+    await page.locator("#input").fill("http://one.example");
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#openBtn")).toHaveText("No URLs found (1 blocked)");
+    await expect(page.locator("#openBtn")).toBeDisabled();
+    expect(await newTabs()).toEqual([]);
+});
+
+test("the settings decide which tabs open", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ convertHttp: true, httpsOnly: true }));
+    await page.reload();
+    // The failing tab keeps the popup open, so the calls can be read.
+    await stubTabCreation(page, { failing: ["bad"] });
+    await page.locator("#input").fill("http://one.example http://localhost http://bad.example");
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    expect(await page.evaluate(() => window.createCalls)).toEqual([
+        "https://one.example/",
+        "https://localhost/",
+        "https://bad.example/",
+    ]);
+});
+
 test.describe("in a German browser", () => {
     test.use({ language: "de" });
 
@@ -329,6 +503,20 @@ test.describe("in a German browser", () => {
         await expect(button).toHaveText("1 Tab öffnen");
         await input.fill("http://one.example http://two.example");
         await expect(button).toHaveText("2 Tabs öffnen");
+    });
+
+    test("the settings are German and fit into the popup", async ({ page }) => {
+        await page.setViewportSize({ width: 400, height: 300 });
+        await page.goto(popupUrl);
+        await page.locator("#input").fill("http://one.example https://two.example");
+        await page.getByRole("button", { name: "Einstellungen" }).click();
+        await expectSettingsToFit(page);
+        const settings = page.getByRole("group", { name: "Einstellungen" });
+        await expect(
+            settings.getByRole("checkbox", { name: "http-Links in https umwandeln" }),
+        ).toBeVisible();
+        await settings.getByRole("checkbox", { name: "Nur https-Links öffnen" }).click();
+        await expect(page.locator("#openBtn")).toHaveText("1 Tab öffnen (1 blockiert)");
     });
 });
 

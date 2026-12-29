@@ -1,10 +1,11 @@
 import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
-import { getUrlsFromText } from "./urls.js";
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
+import { applyHttpSettings, getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
 const message = document.getElementById("message");
 const failuresBtn = document.getElementById("failuresBtn");
-const failuresLabel = document.getElementById("failuresLabel");
+const failuresCount = document.getElementById("failuresCount");
 const failuresDialog = document.getElementById("failuresDialog");
 const failuresList = document.getElementById("failuresList");
 const openBtn = document.getElementById("openBtn");
@@ -12,10 +13,14 @@ const confirmDialog = document.getElementById("confirmDialog");
 const confirmTitle = document.getElementById("confirmTitle");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancelBtn = document.getElementById("cancelBtn");
+const settingsBtn = document.getElementById("settingsBtn");
+const settingSwitches = document.querySelectorAll("[data-setting]");
 
 const CONFIRM_ABOVE = 30;
 
 let opening = false;
+let settings = DEFAULT_SETTINGS;
+const settingsReady = initSettings();
 
 openBtn.addEventListener("click", requestOpen);
 cancelBtn.addEventListener("click", () => confirmDialog.close());
@@ -47,11 +52,45 @@ localizePage();
 updateOpenButton();
 input.focus();
 
+async function initSettings() {
+    settings = await loadSettings();
+    for (const element of settingSwitches) {
+        element.checked = settings[element.dataset.setting];
+        element.addEventListener("change", () => changeSetting(element));
+    }
+    // Before this, a click on a switch would be lost.
+    settingsBtn.disabled = false;
+    updateOpenButton();
+}
+
+function changeSetting(element) {
+    const change = { [element.dataset.setting]: element.checked };
+    Object.assign(settings, change);
+    saveSettings(change);
+    updateOpenButton();
+}
+
+function getUrlsToOpen() {
+    return applyHttpSettings(getUrlsFromText(input.value), settings);
+}
+
 function updateOpenButton() {
-    const count = getUrlsFromText(input.value).length;
-    openBtn.disabled = count === 0;
+    if (opening) {
+        return;
+    }
+
+    const { urls, blockedCount } = getUrlsToOpen();
+    openBtn.disabled = urls.length === 0;
     openBtn.textContent =
-        count === 0 ? getLocalizedText("noUrls") : getLocalizedPluralText("openTabs", count);
+        urls.length === 0
+            ? getLocalizedText("noUrls")
+            : getLocalizedPluralText("openTabs", urls.length);
+    if (blockedCount > 0) {
+        const blocked = document.createElement("span");
+        blocked.className = "blocked";
+        blocked.textContent = `(${getLocalizedPluralText("blocked", blockedCount)})`;
+        openBtn.append(" ", blocked);
+    }
 }
 
 // Read-only rather than disabled, so the textarea keeps focus and its text stays selectable.
@@ -71,12 +110,16 @@ function setBusy(count) {
     }
 }
 
-function requestOpen() {
-    if (opening) {
+async function requestOpen() {
+    // Without the saved settings, a link the user blocks could open.
+    // Text that changed while they load is not what the user asked to open.
+    const text = input.value;
+    await settingsReady;
+    if (opening || input.value !== text) {
         return;
     }
 
-    const count = getUrlsFromText(input.value).length;
+    const count = getUrlsToOpen().urls.length;
     if (count > CONFIRM_ABOVE) {
         confirmTitle.textContent = getLocalizedText("confirmTitle", count);
         confirmBtn.textContent = getLocalizedText("confirmButton", count);
@@ -91,7 +134,7 @@ async function openTabs() {
         return;
     }
 
-    const urls = getUrlsFromText(input.value);
+    const { urls } = getUrlsToOpen();
     if (urls.length === 0) {
         return;
     }
@@ -137,7 +180,11 @@ function showFailures(failures, total) {
     clearStatus();
     // The visible button carries the count; this text is for screen readers.
     message.textContent = getLocalizedPluralText("failuresStatus", failures.length, total);
-    failuresLabel.textContent = getLocalizedText("failuresLabel", failures.length);
+    // Only the number is visible: next to the title there is no room for the text in every language.
+    const label = getLocalizedText("failuresLabel", failures.length);
+    failuresCount.textContent = failures.length;
+    failuresBtn.setAttribute("aria-label", label);
+    failuresBtn.title = label;
     failuresBtn.hidden = false;
 
     failuresList.replaceChildren(

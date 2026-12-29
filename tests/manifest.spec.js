@@ -10,9 +10,9 @@ const messages = Object.fromEntries(
     locales.map((locale) => [locale, readJson(`_locales/${locale}/messages.json`)]),
 );
 
-test("the manifest requests no permissions and runs no background code", () => {
+test("the manifest requests only the storage permission and runs no background code", () => {
+    expect(manifest.permissions).toEqual(["storage"]);
     for (const key of [
-        "permissions",
         "optional_permissions",
         "host_permissions",
         "optional_host_permissions",

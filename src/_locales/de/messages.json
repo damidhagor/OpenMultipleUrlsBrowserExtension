@@ -34,6 +34,17 @@
     "message": "$COUNT$ Tabs öffnen",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "blocked_one": {
+    "message": "$COUNT$ blockiert",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_other": {
+    "message": "$COUNT$ blockiert",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Einstellungen" },
+  "convertHttp": { "message": "http-Links in https umwandeln" },
+  "httpsOnly": { "message": "Nur https-Links öffnen" },
   "cancel": { "message": "Abbrechen" },
   "failuresStatus_one": {
     "message": "$FAILED$ von $TOTAL$ Tabs konnte nicht geöffnet werden.",

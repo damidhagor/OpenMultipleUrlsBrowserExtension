@@ -49,7 +49,8 @@ other Chromium browsers may work but are not tested or supported.
   No build step, bundler, framework or TypeScript, and no runtime dependencies.
 - No type checking (no `@ts-check`, no type declaration packages);
   JSDoc comments are fine as documentation.
-- Comment only what is not obvious from the code; no JSDoc on private helpers.
+- Comment only what is not obvious from the code.
+  Exported functions always have JSDoc, so editors show it (IntelliSense); private helpers have none.
 - Pure logic (URL parsing) lives in its own module without browser API access,
   so it can be unit tested.
 - The popup follows the browser's light or dark theme:

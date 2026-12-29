@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { getUrlsFromText } from "../src/scripts/urls.js";
+import { applyHttpSettings, getUrlsFromText } from "../src/scripts/urls.js";
 
 test.describe("getUrlsFromText finds", () => {
     test("nothing in empty text", () => {
@@ -296,5 +296,51 @@ test.describe("getUrlsFromText ignores", () => {
         expect(getUrlsFromText("https://\nhttps://example.com:99999/\nhttp://999.1.1.1/")).toEqual(
             [],
         );
+    });
+});
+
+test.describe("applyHttpSettings", () => {
+    const urls = ["http://one.example/a", "https://two.example/", "http://localhost/"];
+
+    test("changes nothing when both settings are off", () => {
+        expect(applyHttpSettings(urls, { convertHttp: false, httpsOnly: false })).toEqual({
+            urls,
+            blockedCount: 0,
+        });
+    });
+
+    test("blocks http URLs", () => {
+        expect(applyHttpSettings(urls, { convertHttp: false, httpsOnly: true })).toEqual({
+            urls: ["https://two.example/"],
+            blockedCount: 2,
+        });
+    });
+
+    test("does not block converted http URLs", () => {
+        expect(applyHttpSettings(urls, { convertHttp: true, httpsOnly: true })).toEqual({
+            urls: ["https://one.example/a", "https://two.example/", "https://localhost/"],
+            blockedCount: 0,
+        });
+    });
+
+    test("converts http URLs and removes the duplicates this creates", () => {
+        expect(
+            applyHttpSettings(
+                ["http://one.example/a?b=http://c#d", "https://one.example/a?b=http://c#d"],
+                { convertHttp: true, httpsOnly: false },
+            ),
+        ).toEqual({ urls: ["https://one.example/a?b=http://c#d"], blockedCount: 0 });
+    });
+
+    test("converts local hosts and keeps explicit ports", () => {
+        expect(
+            applyHttpSettings(
+                ["http://localhost:3000/", "http://127.0.0.1/", "http://one.example:8080/"],
+                {
+                    convertHttp: true,
+                    httpsOnly: false,
+                },
+            ).urls,
+        ).toEqual(["https://localhost:3000/", "https://127.0.0.1/", "https://one.example:8080/"]);
     });
 });

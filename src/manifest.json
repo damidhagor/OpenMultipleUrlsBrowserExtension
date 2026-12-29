@@ -5,6 +5,7 @@
   "author": "Alexander Jurk",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
+  "permissions": ["storage"],
   "icons": {
     "128": "images/icon128.png",
     "48": "images/icon48.png",
