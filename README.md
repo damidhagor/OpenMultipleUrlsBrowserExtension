@@ -15,7 +15,11 @@ each in its own tab.
   such as the period at the end of a sentence or a closing bracket.
 - Opens the tabs in the background and stays on the current page.
 - Asks for confirmation before opening more than 30 tabs; this limit can be changed or turned off.
-- Optional settings: convert http links to https and only open https links.
+- Settings for how links are opened:
+  - Convert http links to https.
+  - Only open https links.
+  - Open the tabs in a new window.
+  - Open the tabs as a tab group.
 - Follows the browser's light or dark theme.
 - Available in English and German.
 

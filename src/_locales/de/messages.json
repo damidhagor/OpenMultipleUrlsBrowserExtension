@@ -45,6 +45,8 @@
   "settings": { "message": "Einstellungen" },
   "convertHttp": { "message": "http-Links in https umwandeln" },
   "httpsOnly": { "message": "Nur https-Links öffnen" },
+  "newWindow": { "message": "In neuem Fenster öffnen" },
+  "groupTabs": { "message": "Als Tab-Gruppe öffnen" },
   "confirmAbove": { "message": "Limit für Tab-Bestätigung" },
   "confirmNoLimit": { "message": "Keins" },
   "cancel": { "message": "Abbrechen" },

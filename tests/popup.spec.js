@@ -110,7 +110,7 @@ test("the button shows the number of URLs and is disabled without any", async ({
     await expect(button).toHaveText("Open 2 Tabs");
 });
 
-// Replaces chrome.tabs.create in the popup: URLs containing a marker reject.
+// Replaces the creation of tabs and windows in the popup: URLs containing a marker reject.
 async function stubTabCreation(page, { failing = [], delay = 0, error = "" }) {
     await page.evaluate(
         ({ failing, delay, error }) => {
@@ -123,6 +123,14 @@ async function stubTabCreation(page, { failing = [], delay = 0, error = "" }) {
                     throw new Error(`Simulated failure ${error}`);
                 }
                 return create(properties);
+            };
+            const createWindow = chrome.windows.create.bind(chrome.windows);
+            chrome.windows.create = async (properties) => {
+                window.createCalls.push(properties.url);
+                if (failing.some((marker) => properties.url.includes(marker))) {
+                    throw new Error(`Simulated failure ${error}`);
+                }
+                return createWindow(properties);
             };
         },
         { failing, delay, error },
@@ -157,6 +165,29 @@ test("failed tabs keep the popup open and are listed in a dialog", async ({ open
     ]);
     await dialog.getByRole("button", { name: "Close" }).click();
     await expect(dialog).toBeHidden();
+});
+
+test("opening again hides the earlier failures", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["bad"], delay: 500 });
+    await page.locator("#input").fill("http://bad.example");
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#openBtn")).toHaveText("Opening 1 Tab");
+    expect(await page.locator("#failuresBtn").isVisible()).toBe(false);
+    await expect(page.locator("#failuresBtn")).toBeVisible();
+});
+
+test("an error that is not an Error object is listed as text", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.evaluate(() => {
+        chrome.tabs.create = () => Promise.reject("plain text");
+    });
+    await page.locator("#input").fill("http://bad.example");
+    await page.locator("#input").press("Enter");
+    await page.locator("#failuresBtn").click();
+    await expect(page.getByRole("listitem")).toHaveText("http://bad.example/plain text");
 });
 
 test("Escape closes the failures dialog", async ({ page }) => {
@@ -325,6 +356,30 @@ test("without a limit, many URLs open without asking", async ({ page }) => {
     await expect(page.locator("#failuresBtn")).toHaveText("60");
 });
 
+test("confirming closes the question even if the tabs fail", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["many"] });
+    await page.locator("#input").fill(manyUrls(31).join("\n"));
+    await page.locator("#input").press("Enter");
+    await page.getByRole("dialog").getByRole("button", { name: "Open 31 tabs" }).click();
+    await expect(page.locator("#failuresBtn")).toHaveText("31");
+    await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("Enter while tabs open does not ask again", async ({ page }) => {
+    await page.goto(popupUrl);
+    await stubTabCreation(page, { failing: ["many"], delay: 50 });
+    await page.locator("#input").fill(manyUrls(31).join("\n"));
+    await page.locator("#input").press("Enter");
+    await page.getByRole("dialog").getByRole("button", { name: "Open 31 tabs" }).click();
+    await expect(page.locator("#openBtn")).toHaveText("Opening 31 Tabs");
+    await page.locator("#input").press("Enter");
+    expect(await page.getByRole("dialog").isVisible()).toBe(false);
+    await expect(page.locator("#failuresBtn")).toHaveText("31");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    expect(await page.evaluate(() => window.createCalls.length)).toBe(31);
+});
+
 test("Escape cancels the confirmation", async ({ newTabs, page }) => {
     await page.goto(popupUrl);
     await page.locator("#input").fill(manyUrls(31).join("\n"));
@@ -407,6 +462,16 @@ test("until the settings are loaded, their button is disabled and Enter waits fo
     await expect(page.locator("#settingsBtn")).toBeEnabled();
 });
 
+test("the button follows the saved settings as soon as they are loaded", async ({ page }) => {
+    await holdSettings(page);
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ httpsOnly: true }));
+    await page.locator("#input").fill("http://one.example");
+    await expect(page.locator("#openBtn")).toHaveText("Open 1 Tab");
+    await page.evaluate(() => window.releaseSettings());
+    await expect(page.locator("#openBtn")).toHaveText("No URLs found (1 blocked)");
+});
+
 test("text changed after Enter does not open when the settings are loaded", async ({ page }) => {
     await holdSettings(page);
     await page.goto(popupUrl);
@@ -435,6 +500,7 @@ test("changing a setting while tabs open keeps the progress on the button", asyn
 
     await expect(page.locator("#failuresBtn")).toBeVisible();
     await expect(button).toHaveText("No URLs found (1 blocked)");
+    await expect(page.locator("#httpsOnly")).toBeFocused();
 });
 
 test("blocked links do not count towards the confirmation", async ({ page }) => {
@@ -518,6 +584,227 @@ test("the settings decide which tabs open", async ({ page }) => {
     ]);
 });
 
+test.describe("where the tabs open", () => {
+    const NO_GROUP = -1;
+
+    // Opens two links and returns their tabs and the ID of the window with the popup.
+    async function openTwoLinks(page, newTabs, settings) {
+        await page.goto(popupUrl);
+        await page.evaluate((changes) => chrome.storage.sync.set(changes), settings);
+        const popupWindowId = await page.evaluate(
+            async () => (await chrome.windows.getCurrent()).id,
+        );
+        await submit(page, "http://one.example http://two.example", (p) =>
+            p.keyboard.press("Enter"),
+        );
+        const tabs = await newTabs();
+        expect(tabs).toHaveLength(2);
+        return { tabs, popupWindowId };
+    }
+
+    test("by default in the current window, without a group", async ({ newTabs, page }) => {
+        const { tabs, popupWindowId } = await openTwoLinks(page, newTabs, {});
+        for (const tab of tabs) {
+            expect(tab.windowId).toBe(popupWindowId);
+            expect(tab.groupId).toBe(NO_GROUP);
+        }
+    });
+
+    test("in one new window", async ({ newTabs, openedUrls, page }) => {
+        const { tabs, popupWindowId } = await openTwoLinks(page, newTabs, { newWindow: true });
+        expect(tabs[0].windowId).not.toBe(popupWindowId);
+        expect(tabs[1].windowId).toBe(tabs[0].windowId);
+        expect(tabs.map((tab) => tab.groupId)).toEqual([NO_GROUP, NO_GROUP]);
+        // The pages connect to Playwright in any order; the test of the focus checks the order.
+        await expect
+            .poll(() => openedUrls().sort())
+            .toEqual(["http://one.example/", "http://two.example/"]);
+    });
+
+    test("in one group in the current window", async ({ newTabs, page }) => {
+        const { tabs, popupWindowId } = await openTwoLinks(page, newTabs, { groupTabs: true });
+        expect(tabs.map((tab) => tab.windowId)).toEqual([popupWindowId, popupWindowId]);
+        expect(tabs[0].groupId).not.toBe(NO_GROUP);
+        expect(tabs[1].groupId).toBe(tabs[0].groupId);
+    });
+
+    test("in one group in a new window", async ({ newTabs, page }) => {
+        const { tabs, popupWindowId } = await openTwoLinks(page, newTabs, {
+            newWindow: true,
+            groupTabs: true,
+        });
+        expect(tabs[0].windowId).not.toBe(popupWindowId);
+        expect(tabs[1].windowId).toBe(tabs[0].windowId);
+        expect(tabs[0].groupId).not.toBe(NO_GROUP);
+        expect(tabs[1].groupId).toBe(tabs[0].groupId);
+    });
+
+    test("a new window gets the focus only after all tabs are open and grouped", async ({
+        page,
+    }) => {
+        await page.goto(popupUrl);
+        await page.evaluate(() => {
+            window.calls = [];
+            for (const [api, method] of [
+                [chrome.windows, "create"],
+                [chrome.tabs, "create"],
+                [chrome.tabs, "group"],
+                [chrome.windows, "update"],
+            ]) {
+                const original = api[method].bind(api);
+                api[method] = (...args) => {
+                    const { focused, active, url } = args.at(-1);
+                    window.calls.push([method, focused ?? active, url]);
+                    return original(...args);
+                };
+            }
+            window.close = () => window.calls.push(["close"]);
+        });
+        await page.locator("#settingsBtn").click();
+        await page.locator("#newWindow").click();
+        await page.locator("#groupTabs").click();
+        await page.keyboard.press("Escape");
+        await page.locator("#input").fill("http://one.example http://two.example");
+        await page.locator("#input").press("Enter");
+        await expect
+            .poll(() => page.evaluate(() => window.calls))
+            .toEqual([
+                ["create", false, "http://one.example/"],
+                ["create", false, "http://two.example/"],
+                ["group", undefined, undefined],
+                ["update", true, undefined],
+                ["close"],
+            ]);
+        // The popup keeps showing the progress until it is gone.
+        await expect(page.locator("#openBtn")).toHaveText("Opening 2 Tabs");
+    });
+
+    test("failed links neither stop the others nor join them", async ({ newTabs, page }) => {
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ newWindow: true, groupTabs: true }));
+        await page.reload();
+        await stubTabCreation(page, { failing: ["bad"] });
+        await page.evaluate(() => {
+            window.focusCalls = 0;
+            chrome.windows.update = async () => window.focusCalls++;
+        });
+        await page
+            .locator("#input")
+            .fill("http://bad1.example http://one.example http://bad2.example http://two.example");
+        await page.locator("#input").press("Enter");
+        await expect(page.locator("#failuresBtn")).toHaveText("2");
+        expect(page.isClosed()).toBe(false);
+        // Focusing the window would close the popup and hide the failures.
+        expect(await page.evaluate(() => window.focusCalls)).toBe(0);
+
+        const tabs = await newTabs();
+        expect(tabs).toHaveLength(2);
+        expect(tabs[1].windowId).toBe(tabs[0].windowId);
+        expect(tabs[0].groupId).not.toBe(NO_GROUP);
+        expect(tabs[1].groupId).toBe(tabs[0].groupId);
+    });
+
+    test("nowhere if all links fail", async ({ newTabs, page }) => {
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ newWindow: true, groupTabs: true }));
+        await page.reload();
+        await stubTabCreation(page, { failing: ["bad"] });
+        await page.evaluate(() => {
+            window.groupCalls = 0;
+            chrome.tabs.group = async () => window.groupCalls++;
+        });
+        await page.locator("#input").fill("http://bad1.example http://bad2.example");
+        await page.locator("#input").press("Enter");
+        await expect(page.locator("#failuresBtn")).toHaveText("2");
+        expect(await newTabs()).toEqual([]);
+        expect(await page.evaluate(() => window.groupCalls)).toBe(0);
+    });
+
+    test("links stay open when grouping fails", async ({ openedUrls, page }) => {
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ groupTabs: true }));
+        await page.reload();
+        await page.evaluate(() => {
+            chrome.tabs.group = () => Promise.reject(new Error("Simulated failure"));
+        });
+        await page.locator("#input").fill("http://one.example");
+        const closed = page.waitForEvent("close");
+        await page
+            .locator("#input")
+            .press("Enter")
+            .catch(() => {});
+        await closed;
+        await expect.poll(() => openedUrls()).toEqual(["http://one.example/"]);
+    });
+});
+
+for (const [language, texts] of Object.entries({
+    en: {
+        extName: "Open multiple URLs",
+        settings: "Settings",
+        inputLabel: "Text containing URLs",
+        hintPaste: "Paste or enter text containing URLs.",
+        hintEnter: "Opens the tabs",
+        hintShiftEnter: "Adds a line",
+        convertHttp: "Convert http links to https",
+        httpsOnly: "Only open https links",
+        newWindow: "Open in new window",
+        groupTabs: "Open as tab group",
+        confirmAbove: "Tab confirmation limit",
+        failuresTitle: "Tabs that failed to open",
+        close: "Close",
+        confirmText: "This may slow down the browser.",
+        cancel: "Cancel",
+    },
+    de: {
+        extName: "Mehrere URLs öffnen",
+        settings: "Einstellungen",
+        inputLabel: "Text mit URLs",
+        hintPaste: "Text mit URLs einfügen oder eingeben.",
+        hintEnter: "Öffnet die Tabs",
+        hintShiftEnter: "Fügt eine Zeile ein",
+        convertHttp: "http-Links in https umwandeln",
+        httpsOnly: "Nur https-Links öffnen",
+        newWindow: "In neuem Fenster öffnen",
+        groupTabs: "Als Tab-Gruppe öffnen",
+        confirmAbove: "Limit für Tab-Bestätigung",
+        failuresTitle: "Tabs, die nicht geöffnet werden konnten",
+        close: "Schließen",
+        confirmText: "Das kann den Browser verlangsamen.",
+        cancel: "Abbrechen",
+    },
+})) {
+    test.describe(`the fixed texts (${language})`, () => {
+        test.use({ language });
+
+        test("are complete and name the right settings", async ({ page }) => {
+            await page.goto(popupUrl);
+            const shown = await page.evaluate(() =>
+                Object.fromEntries(
+                    [...document.querySelectorAll("[data-i18n], [data-i18n-label]")].map(
+                        (element) => [
+                            element.dataset.i18n ?? element.dataset.i18nLabel,
+                            element.dataset.i18n ? element.textContent : element.ariaLabel,
+                        ],
+                    ),
+                ),
+            );
+            expect(shown).toEqual(texts);
+
+            await page.locator("#settingsBtn").click();
+            for (const id of [
+                "convertHttp",
+                "httpsOnly",
+                "newWindow",
+                "groupTabs",
+                "confirmAbove",
+            ]) {
+                await expect(page.getByLabel(texts[id], { exact: true })).toHaveId(id);
+            }
+        });
+    });
+}
+
 test.describe("in a German browser", () => {
     test.use({ language: "de" });
 
@@ -549,9 +836,6 @@ test.describe("in a German browser", () => {
         await page.getByRole("button", { name: "Einstellungen" }).click();
         await expectSettingsToFit(page);
         const settings = page.getByRole("group", { name: "Einstellungen" });
-        await expect(
-            settings.getByRole("checkbox", { name: "http-Links in https umwandeln" }),
-        ).toBeVisible();
         await expect(
             settings
                 .getByRole("combobox", { name: "Limit für Tab-Bestätigung" })

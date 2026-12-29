@@ -10,7 +10,11 @@ Funktionen:
 - Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
 - Öffnet die Tabs im Hintergrund und bleibt auf der aktuellen Seite.
 - Fragt nach, bevor mehr als 30 Tabs geöffnet werden; dieses Limit kann geändert oder abgeschaltet werden.
-- Optionale Einstellungen: http-Links in https umwandeln und nur https-Links öffnen.
+- Einstellungen zum Öffnen der Links:
+  - http-Links in https umwandeln.
+  - Nur https-Links öffnen.
+  - Die Tabs in einem neuen Fenster öffnen.
+  - Die Tabs als Tab-Gruppe öffnen.
 
 Datenschutz: Die Erweiterung benötigt nur die Berechtigung, ihre Einstellungen zu speichern. Diese werden im Browser gespeichert und synchronisiert, wenn die Browsersynchronisierung aktiviert ist. Der Text wird nur im Popup verarbeitet und nie gespeichert oder irgendwohin gesendet.
 
