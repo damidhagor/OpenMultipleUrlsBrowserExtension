@@ -45,6 +45,8 @@
   "settings": { "message": "Einstellungen" },
   "convertHttp": { "message": "http-Links in https umwandeln" },
   "httpsOnly": { "message": "Nur https-Links öffnen" },
+  "confirmAbove": { "message": "Limit für Tab-Bestätigung" },
+  "confirmNoLimit": { "message": "Keins" },
   "cancel": { "message": "Abbrechen" },
   "failuresStatus_one": {
     "message": "$FAILED$ von $TOTAL$ Tabs konnte nicht geöffnet werden.",

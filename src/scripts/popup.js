@@ -14,9 +14,10 @@ const confirmTitle = document.getElementById("confirmTitle");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancelBtn = document.getElementById("cancelBtn");
 const settingsBtn = document.getElementById("settingsBtn");
-const settingSwitches = document.querySelectorAll("[data-setting]");
+const confirmAboveSelect = document.getElementById("confirmAbove");
+const settingControls = document.querySelectorAll("[data-setting]");
 
-const CONFIRM_ABOVE = 30;
+const CONFIRM_ABOVE_CHOICES = [10, 30, 50];
 
 let opening = false;
 let settings = DEFAULT_SETTINGS;
@@ -49,22 +50,36 @@ input.addEventListener("keydown", (event) => {
 });
 
 localizePage();
+addConfirmAboveOptions();
 updateOpenButton();
 input.focus();
 
+function addConfirmAboveOptions() {
+    confirmAboveSelect.append(
+        ...CONFIRM_ABOVE_CHOICES.map((count) => new Option(count, count)),
+        new Option(getLocalizedText("confirmNoLimit"), 0),
+    );
+}
+
 async function initSettings() {
     settings = await loadSettings();
-    for (const element of settingSwitches) {
-        element.checked = settings[element.dataset.setting];
+    for (const element of settingControls) {
+        const value = settings[element.dataset.setting];
+        if (element.type === "checkbox") {
+            element.checked = value;
+        } else {
+            element.value = value;
+        }
         element.addEventListener("change", () => changeSetting(element));
     }
-    // Before this, a click on a switch would be lost.
+    // Before this, a change to a setting would be lost.
     settingsBtn.disabled = false;
     updateOpenButton();
 }
 
 function changeSetting(element) {
-    const change = { [element.dataset.setting]: element.checked };
+    const value = element.type === "checkbox" ? element.checked : Number(element.value);
+    const change = { [element.dataset.setting]: value };
     Object.assign(settings, change);
     saveSettings(change);
     updateOpenButton();
@@ -120,7 +135,7 @@ async function requestOpen() {
     }
 
     const count = getUrlsToOpen().urls.length;
-    if (count > CONFIRM_ABOVE) {
+    if (settings.confirmAbove > 0 && count > settings.confirmAbove) {
         confirmTitle.textContent = getLocalizedText("confirmTitle", count);
         confirmBtn.textContent = getLocalizedText("confirmButton", count);
         confirmDialog.showModal();

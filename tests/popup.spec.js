@@ -288,6 +288,43 @@ test("more than 30 URLs ask for confirmation, cancelling keeps everything", asyn
     expect(await newTabs()).toEqual([]);
 });
 
+test("the confirmation limit can be changed and is kept", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.getByRole("button", { name: "Settings" }).click();
+    const limit = page.getByRole("combobox", { name: "Tab confirmation limit" });
+    await expect(limit.getByRole("option")).toHaveText(["10", "30", "50", "None"]);
+    await expect(limit).toHaveValue("30");
+    await limit.selectOption("10");
+    await expect
+        .poll(() => page.evaluate(() => chrome.storage.sync.get()))
+        .toEqual({ confirmAbove: 10 });
+
+    await page.reload();
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(limit).toHaveValue("10");
+    await page.keyboard.press("Escape");
+    await page.locator("#input").fill(manyUrls(11).join("\n"));
+    await page.locator("#input").press("Enter");
+    await expect(page.getByRole("dialog", { name: "Open 11 tabs?" })).toBeVisible();
+});
+
+test("exactly as many URLs as the limit open without asking", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.evaluate(() => chrome.storage.sync.set({ confirmAbove: 10 }));
+    await submit(page, manyUrls(10).join("\n"), (p) => p.locator("#openBtn").click());
+});
+
+test("without a limit, many URLs open without asking", async ({ page }) => {
+    await page.goto(popupUrl);
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.locator("#confirmAbove").selectOption("None");
+    await page.keyboard.press("Escape");
+    await stubTabCreation(page, { failing: ["many"] });
+    await page.locator("#input").fill(manyUrls(60).join("\n"));
+    await page.locator("#input").press("Enter");
+    await expect(page.locator("#failuresBtn")).toHaveText("60");
+});
+
 test("Escape cancels the confirmation", async ({ newTabs, page }) => {
     await page.goto(popupUrl);
     await page.locator("#input").fill(manyUrls(31).join("\n"));
@@ -515,6 +552,11 @@ test.describe("in a German browser", () => {
         await expect(
             settings.getByRole("checkbox", { name: "http-Links in https umwandeln" }),
         ).toBeVisible();
+        await expect(
+            settings
+                .getByRole("combobox", { name: "Limit für Tab-Bestätigung" })
+                .getByRole("option"),
+        ).toHaveText(["10", "30", "50", "Keins"]);
         await settings.getByRole("checkbox", { name: "Nur https-Links öffnen" }).click();
         await expect(page.locator("#openBtn")).toHaveText("1 Tab öffnen (1 blockiert)");
     });
