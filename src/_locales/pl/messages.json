@@ -35,6 +35,8 @@
     "message": "Otwieranie $COUNT$ kart",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Otwórz w oknie prywatnym" },
+  "openIncognito": { "message": "Otwórz w oknie incognito" },
   "confirmTitle_one": {
     "message": "Otworzyć $COUNT$ kartę?",
     "placeholders": { "count": { "content": "$1" } }

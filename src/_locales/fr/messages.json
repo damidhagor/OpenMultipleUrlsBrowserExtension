@@ -27,6 +27,8 @@
     "message": "Ouverture de $COUNT$ onglets",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Ouvrir dans une fenêtre privée" },
+  "openIncognito": { "message": "Ouvrir dans une fenêtre de navigation privée" },
   "confirmTitle_one": {
     "message": "Ouvrir $COUNT$ onglet ?",
     "placeholders": { "count": { "content": "$1" } }

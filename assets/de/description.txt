@@ -9,6 +9,7 @@ Funktionen:
 - Findet jeden http-, https- und www-Link im Text und überspringt Duplikate.
 - Lässt Satzzeichen rund um Links weg, etwa den Punkt am Satzende oder eine schließende Klammer.
 - Öffnet die Tabs im Hintergrund und bleibt auf der aktuellen Seite.
+- Öffnet die Links über eine eigene Schaltfläche in einem privaten Fenster. Tab-Gruppen funktionieren dort nur, wenn die Erweiterung in privaten Fenstern zugelassen ist.
 - Fragt nach, bevor mehr als 30 Tabs geöffnet werden; dieses Limit kann geändert oder abgeschaltet werden.
 - Einstellungen zum Öffnen der Links:
   - http-Links in https umwandeln.

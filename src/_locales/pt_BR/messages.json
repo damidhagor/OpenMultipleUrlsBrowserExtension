@@ -27,6 +27,8 @@
     "message": "Abrindo $COUNT$ guias",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Abrir em uma janela privada" },
+  "openIncognito": { "message": "Abrir em uma janela anônima" },
   "confirmTitle_one": {
     "message": "Abrir $COUNT$ guia?",
     "placeholders": { "count": { "content": "$1" } }

@@ -1,7 +1,7 @@
 import { addTitleBars } from "./dialogs.js";
 import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
-import { openInTabs } from "./tabs.js";
+import { openInPrivateWindow, openInTabs } from "./tabs.js";
 import { applyHttpSettings, getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
@@ -11,6 +11,7 @@ const failuresCount = document.getElementById("failuresCount");
 const failuresDialog = document.getElementById("failuresDialog");
 const failuresList = document.getElementById("failuresList");
 const openBtn = document.getElementById("openBtn");
+const privateBtn = document.getElementById("privateBtn");
 const confirmDialog = document.getElementById("confirmDialog");
 const confirmTitle = document.getElementById("confirmTitle");
 const confirmBtn = document.getElementById("confirmBtn");
@@ -23,14 +24,16 @@ const settingControls = document.querySelectorAll("[data-setting]");
 const CONFIRM_ABOVE_CHOICES = [10, 30, 50];
 
 let opening = false;
+let openConfirmed = openInTabs;
 let settings = DEFAULT_SETTINGS;
 const settingsReady = initSettings();
 
-openBtn.addEventListener("click", requestOpen);
+openBtn.addEventListener("click", () => requestOpen(openInTabs));
+privateBtn.addEventListener("click", () => requestOpen(openInPrivateWindow));
 cancelBtn.addEventListener("click", () => confirmDialog.close());
 confirmBtn.addEventListener("click", () => {
     confirmDialog.close();
-    openTabs();
+    openTabs(openConfirmed);
 });
 input.addEventListener("input", () => {
     clearStatus();
@@ -50,14 +53,28 @@ input.addEventListener("keydown", (event) => {
         return;
     }
     event.preventDefault();
-    requestOpen();
+    requestOpen(openInTabs);
 });
 
 addTitleBars();
 localizePage();
+initPrivateButton();
 addConfirmAboveOptions();
 updateOpenButton();
 input.focus();
+
+async function initPrivateButton() {
+    // Edge says "InPrivate"; "Incognito" is the term of Chrome.
+    const isEdge = navigator.userAgentData.brands.some(({ brand }) => brand === "Microsoft Edge");
+    const label = getLocalizedText(isEdge ? "openPrivate" : "openIncognito");
+    privateBtn.setAttribute("aria-label", label);
+    privateBtn.title = label;
+
+    // In a private window, the open button already keeps the links private.
+    if ((await chrome.windows.getCurrent()).incognito) {
+        privateBtn.remove();
+    }
+}
 
 function addConfirmAboveOptions() {
     confirmAboveSelect.append(
@@ -101,6 +118,7 @@ function updateOpenButton() {
 
     const { urls, blockedCount } = getUrlsToOpen();
     openBtn.disabled = urls.length === 0;
+    privateBtn.disabled = openBtn.disabled;
     openBtn.textContent =
         urls.length === 0
             ? getLocalizedText("noUrls")
@@ -120,6 +138,7 @@ function setBusy(count) {
     openBtn.classList.toggle("busy", busy);
     if (busy) {
         openBtn.disabled = true;
+        privateBtn.disabled = true;
         openBtn.textContent = getLocalizedPluralText("openingTabs", count);
     } else {
         updateOpenButton();
@@ -130,7 +149,8 @@ function setBusy(count) {
     }
 }
 
-async function requestOpen() {
+// `open` is one of the functions of tabs.js.
+async function requestOpen(open) {
     // Without the saved settings, a link the user blocks could open.
     // Text that changed while they load is not what the user asked to open.
     const text = input.value;
@@ -141,15 +161,16 @@ async function requestOpen() {
 
     const count = getUrlsToOpen().urls.length;
     if (settings.confirmAbove > 0 && count > settings.confirmAbove) {
+        openConfirmed = open;
         confirmTitle.textContent = getLocalizedPluralText("confirmTitle", count);
         confirmBtn.textContent = getLocalizedPluralText("confirmButton", count);
         confirmDialog.showModal();
     } else {
-        openTabs();
+        openTabs(open);
     }
 }
 
-async function openTabs() {
+async function openTabs(open) {
     if (opening) {
         return;
     }
@@ -164,7 +185,7 @@ async function openTabs() {
     setBusy(urls.length);
     let closing = false;
     try {
-        const failures = await openInTabs(urls, settings);
+        const failures = await open(urls, settings);
         if (failures.length === 0) {
             closing = true;
             close();

@@ -19,6 +19,8 @@
     "message": "正在開啟 $COUNT$ 個索引標籤",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "在私密視窗中開啟" },
+  "openIncognito": { "message": "在無痕視窗中開啟" },
   "confirmTitle_other": {
     "message": "要開啟 $COUNT$ 個索引標籤嗎？",
     "placeholders": { "count": { "content": "$1" } }

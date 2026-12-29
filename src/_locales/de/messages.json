@@ -27,6 +27,8 @@
     "message": "$COUNT$ Tabs werden geöffnet",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "In privatem Fenster öffnen" },
+  "openIncognito": { "message": "In Inkognitofenster öffnen" },
   "confirmTitle_one": {
     "message": "$COUNT$ Tab öffnen?",
     "placeholders": { "count": { "content": "$1" } }

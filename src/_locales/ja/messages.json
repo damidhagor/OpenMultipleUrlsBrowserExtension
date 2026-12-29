@@ -19,6 +19,8 @@
     "message": "$COUNT$ 個のタブを開いています",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "プライベート ウィンドウで開く" },
+  "openIncognito": { "message": "シークレット ウィンドウで開く" },
   "confirmTitle_other": {
     "message": "$COUNT$ 個のタブを開きますか?",
     "placeholders": { "count": { "content": "$1" } }

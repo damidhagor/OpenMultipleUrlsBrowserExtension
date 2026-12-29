@@ -9,6 +9,7 @@ Fonctionnalités :
 - Trouve tous les liens http, https et www du texte et ignore les doublons.
 - Exclut la ponctuation autour des liens, comme le point à la fin d’une phrase ou une parenthèse fermante.
 - Ouvre les onglets en arrière-plan et reste sur la page actuelle.
+- Ouvre les liens dans une fenêtre privée à l’aide d’un bouton distinct. Les groupes d’onglets n’y fonctionnent que si l’extension est autorisée dans les fenêtres privées.
 - Demande une confirmation avant d’ouvrir plus de 30 onglets ; cette limite peut être modifiée ou désactivée.
 - Paramètres pour l’ouverture des liens :
   - Convertir les liens http en https.

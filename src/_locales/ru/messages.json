@@ -35,6 +35,8 @@
     "message": "Открывается $COUNT$ вкладок",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Открыть в приватном окне" },
+  "openIncognito": { "message": "Открыть в окне в режиме инкогнито" },
   "confirmTitle_one": {
     "message": "Открыть $COUNT$ вкладку?",
     "placeholders": { "count": { "content": "$1" } }

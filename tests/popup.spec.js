@@ -1,4 +1,4 @@
-import { expect, popupSize, popupUrl, test } from "./extension.js";
+import { allowInPrivateWindows, expect, popupSize, popupUrl, test } from "./extension.js";
 
 async function submit(page, text, action) {
     await page.goto(popupUrl);
@@ -837,9 +837,298 @@ test.describe("where the tabs open", () => {
     });
 });
 
+test.describe("the private button", () => {
+    const urls = ["http://one.example/", "http://two.example/"];
+    const clickPrivate = (page) => page.locator("#privateBtn").click();
+
+    // Records the calls instead of opening anything.
+    async function stubWindowCreation(page, { error } = {}) {
+        await page.evaluate((error) => {
+            window.windowCalls = [];
+            window.tabCalls = [];
+            chrome.windows.create = async (properties) => {
+                window.windowCalls.push(properties);
+                if (error) throw new Error(error);
+            };
+            chrome.tabs.create = async ({ url }) => {
+                window.tabCalls.push(url);
+            };
+            window.close = () => {};
+        }, error);
+    }
+
+    // The extension is not allowed in private windows by default and cannot see their tabs.
+    for (const groupTabs of [false, true]) {
+        test(`opens the links without permission, group setting ${groupTabs}`, async ({
+            newTabs,
+            openedUrls,
+            page,
+        }) => {
+            await page.goto(popupUrl);
+            await page.evaluate((groupTabs) => chrome.storage.sync.set({ groupTabs }), groupTabs);
+            await submit(page, urls.join(" "), clickPrivate);
+            await expect.poll(() => openedUrls().toSorted()).toEqual(urls);
+            expect(await newTabs()).toEqual([]);
+        });
+    }
+
+    for (const groupTabs of [false, true]) {
+        test(`opens one private window with permission, group setting ${groupTabs}`, async ({
+            context,
+            newTabs,
+            openedUrls,
+            page,
+        }) => {
+            await allowInPrivateWindows(context);
+            await page.goto(popupUrl);
+            await page.evaluate((groupTabs) => chrome.storage.sync.set({ groupTabs }), groupTabs);
+            await submit(page, urls.join(" "), clickPrivate);
+            await expect.poll(() => openedUrls().toSorted()).toEqual(urls);
+            const tabs = await newTabs();
+            expect(tabs.map((tab) => tab.incognito)).toEqual([true, true]);
+            expect(tabs[1].windowId).toBe(tabs[0].windowId);
+            expect(tabs[1].groupId).toBe(tabs[0].groupId);
+            expect(tabs[0].groupId !== -1).toBe(groupTabs);
+        });
+    }
+
+    test("focuses the window only after grouping", async ({ context, page }) => {
+        await allowInPrivateWindows(context);
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ groupTabs: true }));
+        await page.reload();
+        await page.evaluate(() => {
+            window.calls = [];
+            chrome.windows.create = async ({ focused }) => {
+                window.calls.push(["create", focused]);
+                return { id: 7, tabs: [{ id: 1 }, { id: 2 }] };
+            };
+            chrome.tabs.group = async (options) => window.calls.push(["group", options]);
+            chrome.windows.update = async (...args) => window.calls.push(["update", ...args]);
+            window.close = () => window.calls.push(["close"]);
+        });
+        await page.locator("#input").fill(urls.join(" "));
+        await clickPrivate(page);
+        await expect
+            .poll(() => page.evaluate(() => window.calls))
+            .toEqual([
+                ["create", false],
+                ["group", { tabIds: [1, 2], createProperties: { windowId: 7 } }],
+                ["update", 7, { focused: true }],
+                ["close"],
+            ]);
+    });
+
+    test("follows the http settings and opens all links at once", async ({ page }) => {
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ convertHttp: true, newWindow: true }));
+        await page.reload();
+        await stubWindowCreation(page);
+        await page.locator("#input").fill(urls.join(" "));
+        await clickPrivate(page);
+        await expect
+            .poll(() => page.evaluate(() => window.windowCalls))
+            .toEqual([
+                {
+                    url: ["https://one.example/", "https://two.example/"],
+                    incognito: true,
+                    focused: true,
+                },
+            ]);
+        expect(await page.evaluate(() => window.tabCalls)).toEqual([]);
+        // The popup keeps showing the progress until it is gone.
+        await expect(page.locator("#openBtn")).toHaveText("Opening 2 Tabs");
+        await expect(page.locator("#privateBtn")).toBeDisabled();
+    });
+
+    test("lists all links when the browser refuses the window", async ({ page }) => {
+        await page.goto(popupUrl);
+        await stubWindowCreation(page, { error: "Incognito mode is disabled." });
+        await page.locator("#input").fill(urls.join(" "));
+        await clickPrivate(page);
+        await expect(page.locator("#failuresBtn")).toHaveText("2");
+        await page.locator("#failuresBtn").click();
+        await expect(page.getByRole("listitem")).toHaveText(
+            urls.map((url) => `${url}Incognito mode is disabled.`),
+        );
+        await page.keyboard.press("Escape");
+        await expect(page.locator("#privateBtn")).toBeEnabled();
+    });
+
+    test("is remembered by the confirmation, but only for this time", async ({ page }) => {
+        await page.goto(popupUrl);
+        await stubWindowCreation(page, { error: "Simulated failure" });
+        await page.locator("#input").fill(manyUrls(31).join("\n"));
+        await clickPrivate(page);
+        await page.locator("#confirmBtn").click();
+        await expect(page.locator("#failuresBtn")).toHaveText("31");
+        expect(await page.evaluate(() => window.windowCalls.length)).toBe(1);
+        expect(await page.evaluate(() => window.tabCalls)).toEqual([]);
+
+        await clickPrivate(page);
+        await page.locator("#cancelBtn").click();
+        await page.locator("#input").press("Enter");
+        await page.locator("#confirmBtn").click();
+        await expect.poll(() => page.evaluate(() => window.tabCalls.length)).toBe(31);
+        expect(await page.evaluate(() => window.windowCalls.length)).toBe(1);
+    });
+
+    test("is disabled without links and works with the keyboard", async ({ page }) => {
+        await page.goto(popupUrl);
+        await stubWindowCreation(page);
+        await expect(page.locator("#privateBtn")).toBeDisabled();
+        await page.locator("#input").fill("http://one.example");
+        await page.keyboard.press("Tab");
+        await expect(page.locator("#openBtn")).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(page.locator("#privateBtn")).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect.poll(() => page.evaluate(() => window.windowCalls.length)).toBe(1);
+    });
+});
+
+test.describe("the popup of a private window", () => {
+    const urls = ["http://one.example/", "http://two.example/"];
+
+    // Playwright cannot reach the real popup, so the page behind it operates it.
+    async function openRealPopup(context, page, settings) {
+        await allowInPrivateWindows(context);
+        await page.goto(popupUrl);
+        return page.evaluate(async (settings) => {
+            await chrome.storage.sync.set(settings);
+            const { id, tabs } = await chrome.windows.create({ incognito: true, focused: true });
+            await chrome.action.openPopup({ windowId: id });
+            const until = async (check) => {
+                for (let i = 0; i < 100 && !check(); i++) {
+                    await new Promise((resolve) => setTimeout(resolve, 50));
+                }
+                return check();
+            };
+            window.popup = await until(() => chrome.extension.getViews({ type: "popup" })[0]);
+            await until(
+                () => window.popup.document.getElementById("settingsBtn")?.disabled === false,
+            );
+            return { windowId: id, startTabId: tabs[0].id };
+        }, settings);
+    }
+
+    for (const newWindow of [false, true]) {
+        for (const groupTabs of [false, true]) {
+            test(`keeps links private, new window ${newWindow}, group ${groupTabs}`, async ({
+                context,
+                newTabs,
+                openedUrls,
+                page,
+            }) => {
+                const { windowId, startTabId } = await openRealPopup(context, page, {
+                    newWindow,
+                    groupTabs,
+                });
+                const linkTabs = async () =>
+                    (await newTabs()).filter((tab) => tab.id !== startTabId);
+                const hasPrivateBtn = await page.evaluate((text) => {
+                    const { document, Event } = window.popup;
+                    const input = document.getElementById("input");
+                    input.value = text;
+                    input.dispatchEvent(new Event("input"));
+                    const hasPrivateBtn = document.getElementById("privateBtn") !== null;
+                    document.getElementById("openBtn").click();
+                    return hasPrivateBtn;
+                }, urls.join(" "));
+                expect(hasPrivateBtn).toBe(false);
+
+                await expect
+                    .poll(() =>
+                        openedUrls()
+                            .filter((url) => url.startsWith("http:"))
+                            .toSorted(),
+                    )
+                    .toEqual(urls);
+                // Grouping is the last step.
+                await expect
+                    .poll(async () => (await linkTabs()).map((tab) => tab.groupId !== -1))
+                    .toEqual([groupTabs, groupTabs]);
+                const tabs = await linkTabs();
+                expect(tabs.map((tab) => tab.incognito)).toEqual([true, true]);
+                expect(tabs[1].windowId).toBe(tabs[0].windowId);
+                expect(tabs[0].windowId === windowId).toBe(!newWindow);
+            });
+        }
+    }
+
+    // Records the calls instead of opening anything.
+    async function pretendPrivateWindow(page) {
+        await page.addInitScript(() => {
+            window.windowCalls = [];
+            window.tabCalls = [];
+            chrome.windows.getCurrent = async () => ({ incognito: true });
+            chrome.windows.create = async (properties) => {
+                window.windowCalls.push(properties);
+                return { id: 7 };
+            };
+            chrome.windows.update = async () => {};
+            chrome.tabs.query = async () => [{ id: 1 }];
+            chrome.tabs.create = async ({ url, windowId }) => {
+                window.tabCalls.push([url, windowId]);
+                return { id: 2 };
+            };
+            window.close = () => {};
+        });
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ newWindow: true }));
+        await page.reload();
+    }
+
+    test("Enter opens a new private window without a question", async ({ page }) => {
+        await pretendPrivateWindow(page);
+        await page.locator("#input").fill(urls.join(" "));
+        await page.keyboard.press("Enter");
+        await expect.poll(() => page.evaluate(() => window.tabCalls)).toEqual([[urls[1], 7]]);
+        expect(await page.evaluate(() => window.windowCalls)).toEqual([
+            { url: urls[0], incognito: true, focused: false },
+        ]);
+        await expect(page.locator("#confirmDialog")).toBeHidden();
+    });
+
+    test("asks above the limit and then opens a new private window", async ({ page }) => {
+        await pretendPrivateWindow(page);
+        await page.locator("#input").fill(manyUrls(31).join("\n"));
+        await page.locator("#openBtn").click();
+        await expect(page.locator("#confirmTitle")).toHaveText("Open 31 tabs?");
+        expect(await page.evaluate(() => window.windowCalls)).toEqual([]);
+        await page.locator("#confirmBtn").click();
+        await expect.poll(() => page.evaluate(() => window.tabCalls.length)).toBe(30);
+        expect(
+            await page.evaluate(() => window.windowCalls.map(({ incognito }) => incognito)),
+        ).toEqual([true]);
+    });
+
+    test("has only the open button, over the full width", async ({ page }) => {
+        const look = () =>
+            page.locator("#openBtn").evaluate((button) => {
+                const { borderTopRightRadius, borderTopLeftRadius, borderRightWidth } =
+                    getComputedStyle(button);
+                return {
+                    fullWidth: button.offsetWidth === button.parentElement.offsetWidth,
+                    rounded: borderTopRightRadius === borderTopLeftRadius,
+                    border: borderRightWidth,
+                };
+            });
+        await page.goto(popupUrl);
+        await expect(page.locator("#privateBtn")).toBeVisible();
+        expect(await look()).toEqual({ fullWidth: false, rounded: false, border: "0px" });
+
+        await pretendPrivateWindow(page);
+        await expect(page.locator("#privateBtn")).toHaveCount(0);
+        expect(await look()).toEqual({ fullWidth: true, rounded: true, border: "1px" });
+    });
+});
+
 for (const [language, texts] of Object.entries({
     en: {
         extName: "Open multiple URLs",
+        openPrivate: "Open in private window",
+        openIncognito: "Open in Incognito window",
         settings: "Settings",
         inputLabel: "Text containing URLs",
         hintPaste: "Paste or enter text containing URLs.",
@@ -859,6 +1148,8 @@ for (const [language, texts] of Object.entries({
     },
     de: {
         extName: "Mehrere URLs öffnen",
+        openPrivate: "In privatem Fenster öffnen",
+        openIncognito: "In Inkognitofenster öffnen",
         settings: "Einstellungen",
         inputLabel: "Text mit URLs",
         hintPaste: "Text mit URLs einfügen oder eingeben.",
@@ -878,6 +1169,8 @@ for (const [language, texts] of Object.entries({
     },
     es: {
         extName: "Abrir varias URL",
+        openPrivate: "Abrir en una ventana privada",
+        openIncognito: "Abrir en una ventana de incógnito",
         settings: "Configuración",
         inputLabel: "Texto con URL",
         hintPaste: "Pegar o escribir un texto con URL.",
@@ -897,6 +1190,8 @@ for (const [language, texts] of Object.entries({
     },
     fr: {
         extName: "Ouvrir plusieurs URL",
+        openPrivate: "Ouvrir dans une fenêtre privée",
+        openIncognito: "Ouvrir dans une fenêtre de navigation privée",
         settings: "Paramètres",
         inputLabel: "Texte contenant des URL",
         hintPaste: "Coller ou saisir un texte contenant des URL.",
@@ -916,6 +1211,8 @@ for (const [language, texts] of Object.entries({
     },
     pt_BR: {
         extName: "Abrir várias URLs",
+        openPrivate: "Abrir em uma janela privada",
+        openIncognito: "Abrir em uma janela anônima",
         settings: "Configurações",
         inputLabel: "Texto com URLs",
         hintPaste: "Colar ou digitar um texto com URLs.",
@@ -935,6 +1232,8 @@ for (const [language, texts] of Object.entries({
     },
     pl: {
         extName: "Otwórz wiele linków",
+        openPrivate: "Otwórz w oknie prywatnym",
+        openIncognito: "Otwórz w oknie incognito",
         settings: "Ustawienia",
         inputLabel: "Tekst zawierający adresy URL",
         hintPaste: "Wklej lub wpisz tekst zawierający adresy URL.",
@@ -954,6 +1253,8 @@ for (const [language, texts] of Object.entries({
     },
     ru: {
         extName: "Открыть несколько URL",
+        openPrivate: "Открыть в приватном окне",
+        openIncognito: "Открыть в окне в режиме инкогнито",
         settings: "Параметры",
         inputLabel: "Текст с URL-адресами",
         hintPaste: "Вставить или ввести текст с URL-адресами.",
@@ -973,6 +1274,8 @@ for (const [language, texts] of Object.entries({
     },
     uk: {
         extName: "Відкрити кілька URL",
+        openPrivate: "Відкрити в приватному вікні",
+        openIncognito: "Відкрити в анонімному вікні",
         settings: "Параметри",
         inputLabel: "Текст з URL-адресами",
         hintPaste: "Вставити або ввести текст з URL-адресами.",
@@ -992,6 +1295,8 @@ for (const [language, texts] of Object.entries({
     },
     ja: {
         extName: "複数の URL を開く",
+        openPrivate: "プライベート ウィンドウで開く",
+        openIncognito: "シークレット ウィンドウで開く",
         settings: "設定",
         inputLabel: "URL を含むテキスト",
         hintPaste: "URL を含むテキストを貼り付けまたは入力",
@@ -1011,6 +1316,8 @@ for (const [language, texts] of Object.entries({
     },
     zh_CN: {
         extName: "打开多个网址",
+        openPrivate: "在隐私窗口中打开",
+        openIncognito: "在无痕式窗口中打开",
         settings: "设置",
         inputLabel: "包含网址的文本",
         hintPaste: "粘贴或输入包含网址的文本。",
@@ -1030,6 +1337,8 @@ for (const [language, texts] of Object.entries({
     },
     zh_TW: {
         extName: "開啟多個網址",
+        openPrivate: "在私密視窗中開啟",
+        openIncognito: "在無痕視窗中開啟",
         settings: "設定",
         inputLabel: "包含網址的文字",
         hintPaste: "貼上或輸入包含網址的文字。",
@@ -1063,7 +1372,20 @@ for (const [language, texts] of Object.entries({
                     ),
                 ),
             );
-            expect(shown).toEqual(texts);
+            const { openPrivate, openIncognito, ...markedTexts } = texts;
+            expect(shown).toEqual(markedTexts);
+
+            const privateBtn = page.locator("#privateBtn");
+            await expect(privateBtn).toHaveAccessibleName(openIncognito);
+            await expect(privateBtn).toHaveAttribute("title", openIncognito);
+            await page.addInitScript(() => {
+                Object.defineProperty(navigator, "userAgentData", {
+                    value: { brands: [{ brand: "Chromium" }, { brand: "Microsoft Edge" }] },
+                });
+            });
+            await page.reload();
+            await expect(privateBtn).toHaveAccessibleName(openPrivate);
+            await expect(privateBtn).toHaveAttribute("title", openPrivate);
 
             await page.locator("#settingsBtn").click();
             for (const id of [

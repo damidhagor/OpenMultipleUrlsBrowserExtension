@@ -27,6 +27,8 @@
     "message": "Abriendo $COUNT$ pestañas",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Abrir en una ventana privada" },
+  "openIncognito": { "message": "Abrir en una ventana de incógnito" },
   "confirmTitle_one": {
     "message": "¿Abrir $COUNT$ pestaña?",
     "placeholders": { "count": { "content": "$1" } }

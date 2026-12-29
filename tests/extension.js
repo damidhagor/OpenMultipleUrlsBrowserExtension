@@ -72,3 +72,26 @@ export const test = base.extend({
 });
 
 export const expect = test.expect;
+
+/**
+ * Turns on "Allow in Incognito" for the extension, which only the user can do.
+ * This reloads the extension, so it must happen before the popup opens.
+ * @param {import("@playwright/test").BrowserContext} context
+ */
+export async function allowInPrivateWindows(context) {
+    const page = await context.newPage();
+    await page.goto("chrome://extensions");
+    await page.evaluate(async (extensionId) => {
+        // Without developer mode, Chromium disables the unpacked extension when it reloads.
+        await chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true });
+        await chrome.developerPrivate.updateExtensionConfiguration({
+            extensionId,
+            incognitoAccess: true,
+        });
+    }, extensionId);
+    await expect(async () => {
+        await page.goto(popupUrl);
+        expect(await page.evaluate(() => chrome.extension.isAllowedIncognitoAccess())).toBe(true);
+    }).toPass();
+    await page.close();
+}

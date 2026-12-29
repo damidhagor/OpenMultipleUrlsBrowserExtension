@@ -19,6 +19,8 @@
     "message": "正在打开 $COUNT$ 个标签页",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "在隐私窗口中打开" },
+  "openIncognito": { "message": "在无痕式窗口中打开" },
   "confirmTitle_other": {
     "message": "是否打开 $COUNT$ 个标签页？",
     "placeholders": { "count": { "content": "$1" } }
