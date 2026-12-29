@@ -872,6 +872,25 @@ for (const [language, texts] of Object.entries({
         confirmText: "Это может замедлить работу браузера.",
         cancel: "Отмена",
     },
+    uk: {
+        extName: "Відкрити кілька URL",
+        settings: "Параметри",
+        inputLabel: "Текст з URL-адресами",
+        hintPaste: "Вставити або ввести текст з URL-адресами.",
+        keyEnter: "Enter",
+        keyShift: "Shift",
+        hintEnter: "Відкриває вкладки",
+        hintShiftEnter: "Додає рядок",
+        convertHttp: "Перетворювати http на https",
+        httpsOnly: "Відкривати лише посилання https",
+        newWindow: "Відкривати в новому вікні",
+        groupTabs: "Відкривати в новій групі вкладок",
+        confirmAbove: "Ліміт вкладок без підтвердження",
+        failuresTitle: "Вкладки, які не вдалося відкрити",
+        close: "Закрити",
+        confirmText: "Це може сповільнити роботу браузера.",
+        cancel: "Скасувати",
+    },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
         test.use({ language });
@@ -1016,6 +1035,22 @@ for (const [language, texts] of Object.entries({
         twoFailed: "Не удалось открыть вкладки: 2 из 2.",
         fiveFailed: "Не удалось открыть вкладки: 5 из 5.",
         failuresLabel: "Не открыто: 2",
+    },
+    uk: {
+        noUrls: "URL-адрес не знайдено",
+        oneTab: "Відкрити 1 вкладку (заблоковано: 1)",
+        twoTabs: "Відкрити 2 вкладки (заблоковано: 2)",
+        fiveTabs: "Відкрити 5 вкладок (заблоковано: 5)",
+        noLimit: "Немає",
+        confirmTitle: "Відкрити 31 вкладку?",
+        confirmButton: "Відкрити 31 вкладку",
+        openingOne: "Відкривається 1 вкладка",
+        openingTwo: "Відкриваються 2 вкладки",
+        openingFive: "Відкривається 5 вкладок",
+        oneFailed: "Не вдалося відкрити вкладки: 1 з 2.",
+        twoFailed: "Не вдалося відкрити вкладки: 2 з 2.",
+        fiveFailed: "Не вдалося відкрити вкладки: 5 з 5.",
+        failuresLabel: "Не відкрито: 2",
     },
 })) {
     test.describe(`the changing texts (${language})`, () => {

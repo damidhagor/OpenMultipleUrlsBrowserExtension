@@ -1,0 +1,110 @@
+{
+  "locale": { "message": "uk" },
+  "extName": { "message": "Відкрити кілька URL" },
+  "extDescription": {
+    "message": "Вставити текст з URL-адресами й відкрити кожну з них в окремій вкладці."
+  },
+  "inputLabel": { "message": "Текст з URL-адресами" },
+  "hintPaste": { "message": "Вставити або ввести текст з URL-адресами." },
+  "keyEnter": { "message": "Enter" },
+  "hintEnter": { "message": "Відкриває вкладки" },
+  "keyShift": { "message": "Shift" },
+  "hintShiftEnter": { "message": "Додає рядок" },
+  "noUrls": { "message": "URL-адрес не знайдено" },
+  "openTabs_one": {
+    "message": "Відкрити $COUNT$ вкладку",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_few": {
+    "message": "Відкрити $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openTabs_many": {
+    "message": "Відкрити $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_one": {
+    "message": "Відкривається $COUNT$ вкладка",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_few": {
+    "message": "Відкриваються $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "openingTabs_many": {
+    "message": "Відкривається $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_one": {
+    "message": "Відкрити $COUNT$ вкладку?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_few": {
+    "message": "Відкрити $COUNT$ вкладки?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmTitle_many": {
+    "message": "Відкрити $COUNT$ вкладок?",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmText": { "message": "Це може сповільнити роботу браузера." },
+  "confirmButton_one": {
+    "message": "Відкрити $COUNT$ вкладку",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_few": {
+    "message": "Відкрити $COUNT$ вкладки",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmButton_many": {
+    "message": "Відкрити $COUNT$ вкладок",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_one": {
+    "message": "заблоковано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_few": {
+    "message": "заблоковано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "blocked_many": {
+    "message": "заблоковано: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "settings": { "message": "Параметри" },
+  "convertHttp": { "message": "Перетворювати http на https" },
+  "httpsOnly": { "message": "Відкривати лише посилання https" },
+  "newWindow": { "message": "Відкривати в новому вікні" },
+  "groupTabs": { "message": "Відкривати в новій групі вкладок" },
+  "confirmAbove": { "message": "Ліміт вкладок без підтвердження" },
+  "confirmNoLimit": { "message": "Немає" },
+  "cancel": { "message": "Скасувати" },
+  "failuresStatus_one": {
+    "message": "Не вдалося відкрити вкладки: $FAILED$ з $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_few": {
+    "message": "Не вдалося відкрити вкладки: $FAILED$ з $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresStatus_many": {
+    "message": "Не вдалося відкрити вкладки: $FAILED$ з $TOTAL$.",
+    "placeholders": {
+      "failed": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "failuresLabel": {
+    "message": "Не відкрито: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "failuresTitle": { "message": "Вкладки, які не вдалося відкрити" },
+  "close": { "message": "Закрити" }
+}

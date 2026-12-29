@@ -34,6 +34,10 @@ const sampleText = {
         "Всем привет, вот ссылки для завтрашней встречи: " +
         "отчёт (https://example.com/report), слайды на https://example.org/slides " +
         "и свежие цифры: https://example.net/numbers.",
+    uk:
+        "Усім привіт, ось посилання для завтрашньої зустрічі: " +
+        "звіт (https://example.com/report), слайди на https://example.org/slides " +
+        "і свіжі цифри: https://example.net/numbers.",
 };
 
 // The fonts that Edge uses for system-ui on Windows in each language.
