@@ -56,13 +56,15 @@ other Chromium browsers may work but are not tested or supported.
 - The popup follows the browser's light or dark theme:
   every color that differs between them is a variable in `:root` of `src/popup.css`,
   defined with `light-dark()`; rules use only these variables.
-- **User-visible texts live only in `src/_locales/<lang>/messages.json`** (English and German),
+- **User-visible texts live only in `src/_locales/<lang>/messages.json`**,
   never in HTML or JS.
   HTML marks elements with `data-i18n` (text) or `data-i18n-label` (`aria-label`);
   JS uses `getLocalizedText` and `getLocalizedPluralText` from `src/scripts/i18n.js`.
   Texts with a count have one key per plural category (`_one`, `_other`).
   Every locale has the same keys (`tests/manifest.spec.js`);
-  translate new texts into German in the same change.
+  translate new and changed texts into every language in the same change.
+  A separate agent reviews each translation before it is committed,
+  checking it against dictionaries and the help pages of Edge and Chrome.
 - User-facing texts (popup, store listing, `README.md`) are worded impersonally,
   without addressing the user ("can be changed", not "you can change"; in German no "Sie").
 - **The icons are rendered from `assets/icon.svg`** by `npm run icons`
