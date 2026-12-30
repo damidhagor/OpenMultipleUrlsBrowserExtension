@@ -63,12 +63,22 @@ and check the popup and opening tabs, as automation cannot cover branded browser
 
 - Download the zip: `gh release download v<version> --pattern "*.zip"`,
   into a temporary folder outside the repository.
-- Give the user the zip's path and the Partner Center link from `AGENTS.md`.
-  The user replaces the package and submits; uploads need the user's own click.
-- Propose notes for certification if the reviewers need context
-  (for example that the extension requests no permissions and sends no data).
+- Give the user the zip's path and open Partner Center (link in `AGENTS.md`) in the browser.
+  The user signs in and replaces the package.
 - After the package upload, compare each language's listing in Partner Center
   with `assets/<lang>/description.txt` and `search-terms.txt`,
   and fill in what differs or is missing.
 - If the logo or the screenshots in `assets/` changed since the last release,
-  or Partner Center lost them, the user uploads them for each language.
+  or Partner Center lost them, upload them for each language, one file at a time:
+  an upload started while another is running is lost.
+  Delete the replaced screenshots after the user's approval.
+- Reload each saved listing and check it against the files:
+  the description by checksum (retyping loses characters such as non-breaking spaces),
+  the search terms and the number of screenshots.
+- Check that Availability, Properties and Privacy still fit the release.
+  Privacy needs a justification for every permission in `src/manifest.json`;
+  a missing one shows as an error only on that page.
+  Propose changes to these pages to the user before saving them.
+- Propose notes for certification if the reviewers need context
+  (for example why a permission is new, or how to test a feature).
+- The user submits the extension for review; check that its status is "In review".
