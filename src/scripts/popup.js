@@ -1,3 +1,4 @@
+import { addTitleBars } from "./dialogs.js";
 import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
 import { openInTabs } from "./tabs.js";
@@ -15,6 +16,7 @@ const confirmTitle = document.getElementById("confirmTitle");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancelBtn = document.getElementById("cancelBtn");
 const settingsBtn = document.getElementById("settingsBtn");
+const settingsDialog = document.getElementById("settingsDialog");
 const confirmAboveSelect = document.getElementById("confirmAbove");
 const settingControls = document.querySelectorAll("[data-setting]");
 
@@ -35,6 +37,7 @@ input.addEventListener("input", () => {
     updateOpenButton();
 });
 failuresBtn.addEventListener("click", () => failuresDialog.showModal());
+settingsBtn.addEventListener("click", () => settingsDialog.showModal());
 input.addEventListener("keydown", (event) => {
     if (
         event.key !== "Enter" ||
@@ -50,6 +53,7 @@ input.addEventListener("keydown", (event) => {
     requestOpen();
 });
 
+addTitleBars();
 localizePage();
 addConfirmAboveOptions();
 updateOpenButton();

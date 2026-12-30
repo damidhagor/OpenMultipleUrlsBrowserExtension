@@ -13,6 +13,9 @@ const extensionId = [...createHash("sha256").update(extensionPath).digest("hex")
 
 export const popupUrl = `chrome-extension://${extensionId}/popup.html`;
 
+// The size set in popup.css, which the browser gives the popup.
+export const popupSize = { width: 440, height: 360 };
+
 export const test = base.extend({
     // Every host resolves to this server, so opened tabs load an empty page offline.
     // biome-ignore lint/correctness/noEmptyPattern: Playwright reads fixture dependencies from it.
