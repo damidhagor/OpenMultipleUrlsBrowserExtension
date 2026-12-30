@@ -10,15 +10,8 @@ Present proposed additions to the user; do not commit changes to this file witho
 
 ## Project
 
-"Open multiple URLs" is a small browser extension:
+"Open multiple URLs" is a small Microsoft Edge extension:
 a popup where the user enters text containing URLs, each of which is opened in its own tab.
-
-## Supported browsers
-
-**Microsoft Edge (primary, the maintainer's browser) and Google Chrome**, from one codebase.
-Firefox, Safari and other browsers are out of scope
-(no Firefox-specific manifest keys, no compatibility work);
-other Chromium browsers may work but are not tested or supported.
 
 ## Repository layout
 
@@ -283,6 +276,10 @@ These apply to every CI workflow.
   For simple choices ask one question at a time.
   When the user asks a question, answer it first before changing anything.
 - Do not ask permission for read-only checks.
+- Keep the sibling extension in `F:\PageSettingsBrowserExtension` in mind
+  (its `AGENTS.md`, technologies and structure),
+  so the two repositories do not drift apart unintentionally.
+  Discuss deliberate differences with the user.
 - Challenge a proposal, including your own, against the existing patterns of the repo
   before building it.
 - The user is new to browser extension development:
