@@ -62,6 +62,13 @@
   "confirmAbove": { "message": "Limit für Tab-Bestätigung" },
   "confirmNoLimit": { "message": "Keins" },
   "cancel": { "message": "Abbrechen" },
+  "groupNoticeTitle": { "message": "Tabs können nicht gruppiert werden" },
+  "groupNoticeText": {
+    "message": "Für Tab-Gruppen in privaten Fenstern muss die Erweiterung dort zugelassen sein."
+  },
+  "hideGroupNotice": { "message": "Nicht mehr anzeigen" },
+  "extensionSettings": { "message": "Zu den Erweiterungseinstellungen" },
+  "openWithoutGroup": { "message": "Ohne Gruppe öffnen" },
   "failuresStatus_one": {
     "message": "$FAILED$ von $TOTAL$ Tabs konnte nicht geöffnet werden.",
     "placeholders": {

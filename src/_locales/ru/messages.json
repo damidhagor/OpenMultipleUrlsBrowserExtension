@@ -82,6 +82,13 @@
   "confirmAbove": { "message": "Лимит вкладок без подтверждения" },
   "confirmNoLimit": { "message": "Нет" },
   "cancel": { "message": "Отмена" },
+  "groupNoticeTitle": { "message": "Не удаётся сгруппировать вкладки" },
+  "groupNoticeText": {
+    "message": "Чтобы группировать вкладки в приватных окнах, нужно разрешить в них работу расширения."
+  },
+  "hideGroupNotice": { "message": "Больше не показывать" },
+  "extensionSettings": { "message": "Перейти к параметрам расширения" },
+  "openWithoutGroup": { "message": "Открыть без группы" },
   "failuresStatus_one": {
     "message": "Не удалось открыть вкладки: $FAILED$ из $TOTAL$.",
     "placeholders": {

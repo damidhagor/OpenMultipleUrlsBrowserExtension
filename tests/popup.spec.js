@@ -552,6 +552,14 @@ async function expectDialogToFit(page) {
     ).toBe(true);
 }
 
+// Needs a link in the text and an extension that is not allowed in private windows.
+async function showGroupNotice(page) {
+    await page.locator("#settingsBtn").click();
+    await page.locator("#groupTabs").setChecked(true);
+    await page.keyboard.press("Escape");
+    await page.locator("#privateBtn").click();
+}
+
 test.describe("every dialog", () => {
     const dialogs = {
         settings: {
@@ -572,6 +580,11 @@ test.describe("every dialog", () => {
             opener: "#input",
             count: 31,
             show: (page) => page.locator("#input").press("Enter"),
+        },
+        "group notice": {
+            title: "Tabs can't be grouped",
+            opener: "#privateBtn",
+            show: showGroupNotice,
         },
     };
     // The open button is under the backdrop, so a click there must not reach it.
@@ -866,11 +879,127 @@ test.describe("the private button", () => {
         }) => {
             await page.goto(popupUrl);
             await page.evaluate((groupTabs) => chrome.storage.sync.set({ groupTabs }), groupTabs);
-            await submit(page, urls.join(" "), clickPrivate);
+            await submit(page, urls.join(" "), async () => {
+                await clickPrivate(page);
+                if (groupTabs) {
+                    await page.getByRole("button", { name: "Open without group" }).click();
+                }
+            });
             await expect.poll(() => openedUrls().toSorted()).toEqual(urls);
             expect(await newTabs()).toEqual([]);
         });
     }
+
+    test("shows the group notice until it is hidden on this device", async ({ page }) => {
+        const notice = page.getByRole("dialog", { name: "Tabs can't be grouped" });
+        const hide = notice.getByRole("checkbox", { name: "Don't show again" });
+        const openWithoutGroup = notice.getByRole("button", { name: "Open without group" });
+        const windowCount = () => page.evaluate(() => window.windowCalls.length);
+        const localData = () => page.evaluate(() => chrome.storage.local.get());
+        const reopen = async () => {
+            await page.reload();
+            await stubWindowCreation(page, { error: "Simulated failure" });
+            await page.locator("#input").fill(urls.join(" "));
+            await clickPrivate(page);
+        };
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ groupTabs: true }));
+
+        await reopen();
+        await expect(openWithoutGroup).toBeFocused();
+        await expect(hide).not.toBeChecked();
+        await page.keyboard.press("Enter");
+        await expect(page.locator("#failuresBtn")).toHaveText("2");
+        expect(await windowCount()).toBe(1);
+        expect(await localData()).toEqual({});
+
+        // Closing the notice forgets the checkbox.
+        await reopen();
+        await hide.click();
+        await notice.getByRole("button", { name: "Close" }).click();
+        await clickPrivate(page);
+        await expect(notice).toBeVisible();
+        await expect(hide).not.toBeChecked();
+        expect(await windowCount()).toBe(0);
+        expect(await localData()).toEqual({});
+
+        await hide.click();
+        await openWithoutGroup.click();
+        await expect(page.locator("#failuresBtn")).toHaveText("2");
+        await expect.poll(localData).toEqual({ hideGroupNotice: true });
+        expect(await page.evaluate(() => chrome.storage.sync.get())).toEqual({ groupTabs: true });
+        await clickPrivate(page);
+        await expect.poll(windowCount).toBe(2);
+        await expect(notice).toBeHidden();
+
+        await reopen();
+        await expect.poll(windowCount).toBe(1);
+        await expect(notice).toBeHidden();
+    });
+
+    test("hides the group notice although the popup closes right away", async ({
+        context,
+        openedUrls,
+        page,
+    }) => {
+        await page.goto(popupUrl);
+        await page.locator("#input").fill(urls.join(" "));
+        await showGroupNotice(page);
+        await page.getByRole("checkbox", { name: "Don't show again" }).click();
+        const closed = page.waitForEvent("close");
+        await page.getByRole("button", { name: "Open without group" }).click();
+        await closed;
+        await expect.poll(() => openedUrls().toSorted()).toEqual(urls);
+
+        const newPopup = await context.newPage();
+        await newPopup.goto(popupUrl);
+        expect(await newPopup.evaluate(() => chrome.storage.local.get())).toEqual({
+            hideGroupNotice: true,
+        });
+    });
+
+    test("asks about the limit after the group notice", async ({ page }) => {
+        await page.goto(popupUrl);
+        await stubWindowCreation(page, { error: "Simulated failure" });
+        await page.locator("#input").fill(manyUrls(31).join("\n"));
+        await showGroupNotice(page);
+        await expect(page.getByRole("dialog")).toHaveAccessibleName("Tabs can't be grouped");
+        await page.locator("#openWithoutGroupBtn").click();
+        await expect(page.getByRole("dialog")).toHaveAccessibleName("Open 31 tabs?");
+        expect(await page.evaluate(() => window.windowCalls.length)).toBe(0);
+        await page.locator("#confirmBtn").click();
+        await expect(page.locator("#failuresBtn")).toHaveText("31");
+        expect(await page.evaluate(() => window.windowCalls.length)).toBe(1);
+        expect(await page.evaluate(() => window.tabCalls)).toEqual([]);
+    });
+
+    test("the group notice leads to the page with the permission", async ({ context, page }) => {
+        await page.goto(popupUrl);
+        await page.locator("#input").fill(urls.join(" "));
+        await showGroupNotice(page);
+        const opened = context.waitForEvent("page");
+        const closed = page.waitForEvent("close");
+        await page.getByRole("button", { name: "Go to extension settings" }).click();
+        const settingsPage = await opened;
+        await closed;
+        await expect(settingsPage).toHaveURL(
+            `chrome://extensions/?id=${new URL(popupUrl).hostname}`,
+        );
+        await expect(settingsPage.locator("#allow-incognito")).toBeVisible();
+    });
+
+    test("shows no group notice for links the settings block", async ({ page }) => {
+        await holdSettings(page);
+        await page.goto(popupUrl);
+        await page.evaluate(() => chrome.storage.sync.set({ groupTabs: true, httpsOnly: true }));
+        await stubWindowCreation(page);
+        await page.locator("#input").fill("http://one.example");
+        await clickPrivate(page);
+        await page.evaluate(() => window.releaseSettings());
+        await expect(page.locator("#openBtn")).toHaveText("No URLs found (1 blocked)");
+        await expect(page.getByRole("dialog")).toBeHidden();
+        expect(await page.evaluate(() => window.windowCalls)).toEqual([]);
+    });
 
     for (const groupTabs of [false, true]) {
         test(`opens one private window with permission, group setting ${groupTabs}`, async ({
@@ -1145,6 +1274,11 @@ for (const [language, texts] of Object.entries({
         close: "Close",
         confirmText: "This may slow down the browser.",
         cancel: "Cancel",
+        groupNoticeTitle: "Tabs can't be grouped",
+        groupNoticeText: "Tab groups in private windows need the extension to be allowed there.",
+        hideGroupNotice: "Don't show again",
+        extensionSettings: "Go to extension settings",
+        openWithoutGroup: "Open without group",
     },
     de: {
         extName: "Mehrere URLs öffnen",
@@ -1166,6 +1300,12 @@ for (const [language, texts] of Object.entries({
         close: "Schließen",
         confirmText: "Das kann den Browser verlangsamen.",
         cancel: "Abbrechen",
+        groupNoticeTitle: "Tabs können nicht gruppiert werden",
+        groupNoticeText:
+            "Für Tab-Gruppen in privaten Fenstern muss die Erweiterung dort zugelassen sein.",
+        hideGroupNotice: "Nicht mehr anzeigen",
+        extensionSettings: "Zu den Erweiterungseinstellungen",
+        openWithoutGroup: "Ohne Gruppe öffnen",
     },
     es: {
         extName: "Abrir varias URL",
@@ -1187,6 +1327,12 @@ for (const [language, texts] of Object.entries({
         close: "Cerrar",
         confirmText: "Esto puede ralentizar el navegador.",
         cancel: "Cancelar",
+        groupNoticeTitle: "No se pueden agrupar las pestañas",
+        groupNoticeText:
+            "Para agrupar pestañas en ventanas privadas, la extensión debe estar permitida en ellas.",
+        hideGroupNotice: "No volver a mostrar",
+        extensionSettings: "Ir a la configuración de la extensión",
+        openWithoutGroup: "Abrir sin grupo",
     },
     fr: {
         extName: "Ouvrir plusieurs URL",
@@ -1208,6 +1354,12 @@ for (const [language, texts] of Object.entries({
         close: "Fermer",
         confirmText: "Cela peut ralentir le navigateur.",
         cancel: "Annuler",
+        groupNoticeTitle: "Impossible de regrouper les onglets",
+        groupNoticeText:
+            "Pour regrouper les onglets dans les fenêtres privées, l’extension doit y être autorisée.",
+        hideGroupNotice: "Ne plus afficher",
+        extensionSettings: "Accéder aux paramètres de l’extension",
+        openWithoutGroup: "Ouvrir sans groupe",
     },
     pt_BR: {
         extName: "Abrir várias URLs",
@@ -1229,6 +1381,12 @@ for (const [language, texts] of Object.entries({
         close: "Fechar",
         confirmText: "Isso pode deixar o navegador lento.",
         cancel: "Cancelar",
+        groupNoticeTitle: "Não é possível agrupar as guias",
+        groupNoticeText:
+            "Para agrupar guias em janelas privadas, a extensão precisa estar permitida nelas.",
+        hideGroupNotice: "Não mostrar novamente",
+        extensionSettings: "Ir para as configurações da extensão",
+        openWithoutGroup: "Abrir sem grupo",
     },
     pl: {
         extName: "Otwórz wiele linków",
@@ -1250,6 +1408,12 @@ for (const [language, texts] of Object.entries({
         close: "Zamknij",
         confirmText: "Może to spowolnić przeglądarkę.",
         cancel: "Anuluj",
+        groupNoticeTitle: "Nie można zgrupować kart",
+        groupNoticeText:
+            "Aby grupować karty w oknach prywatnych, trzeba zezwolić na działanie w nich rozszerzenia.",
+        hideGroupNotice: "Nie pokazuj ponownie",
+        extensionSettings: "Przejdź do ustawień rozszerzenia",
+        openWithoutGroup: "Otwórz bez grupy",
     },
     ru: {
         extName: "Открыть несколько URL",
@@ -1271,6 +1435,12 @@ for (const [language, texts] of Object.entries({
         close: "Закрыть",
         confirmText: "Это может замедлить работу браузера.",
         cancel: "Отмена",
+        groupNoticeTitle: "Не удаётся сгруппировать вкладки",
+        groupNoticeText:
+            "Чтобы группировать вкладки в приватных окнах, нужно разрешить в них работу расширения.",
+        hideGroupNotice: "Больше не показывать",
+        extensionSettings: "Перейти к параметрам расширения",
+        openWithoutGroup: "Открыть без группы",
     },
     uk: {
         extName: "Відкрити кілька URL",
@@ -1292,6 +1462,12 @@ for (const [language, texts] of Object.entries({
         close: "Закрити",
         confirmText: "Це може сповільнити роботу браузера.",
         cancel: "Скасувати",
+        groupNoticeTitle: "Не вдається згрупувати вкладки",
+        groupNoticeText:
+            "Щоб групувати вкладки в приватних вікнах, потрібно дозволити в них роботу розширення.",
+        hideGroupNotice: "Більше не показувати",
+        extensionSettings: "Перейти до параметрів розширення",
+        openWithoutGroup: "Відкрити без групи",
     },
     ja: {
         extName: "複数の URL を開く",
@@ -1313,6 +1489,12 @@ for (const [language, texts] of Object.entries({
         close: "閉じる",
         confirmText: "ブラウザーの動作が遅くなる可能性があります。",
         cancel: "キャンセル",
+        groupNoticeTitle: "タブをグループ化できません",
+        groupNoticeText:
+            "タブ グループを使うには、プライベート ウィンドウでの拡張機能の実行を許可する必要があります。",
+        hideGroupNotice: "今後表示しない",
+        extensionSettings: "拡張機能の設定に移動",
+        openWithoutGroup: "グループなしで開く",
     },
     zh_CN: {
         extName: "打开多个网址",
@@ -1334,6 +1516,11 @@ for (const [language, texts] of Object.entries({
         close: "关闭",
         confirmText: "这可能会降低浏览器的运行速度。",
         cancel: "取消",
+        groupNoticeTitle: "无法将标签页分组",
+        groupNoticeText: "要在隐私窗口中将标签页分组，需要允许此扩展在其中运行。",
+        hideGroupNotice: "不再显示",
+        extensionSettings: "转到扩展设置",
+        openWithoutGroup: "不分组打开",
     },
     zh_TW: {
         extName: "開啟多個網址",
@@ -1355,6 +1542,11 @@ for (const [language, texts] of Object.entries({
         close: "關閉",
         confirmText: "這可能會讓瀏覽器變慢。",
         cancel: "取消",
+        groupNoticeTitle: "無法將索引標籤分組",
+        groupNoticeText: "若要在私密視窗中將索引標籤分組，必須允許此擴充功能在其中執行。",
+        hideGroupNotice: "不再顯示",
+        extensionSettings: "前往擴充功能設定",
+        openWithoutGroup: "開啟但不分組",
     },
 })) {
     test.describe(`the fixed texts (${language})`, () => {
@@ -1615,6 +1807,9 @@ for (const [language, texts] of Object.entries({
             await expect(page.locator("#confirmBtn")).toHaveText(texts.confirmButton);
             await expectDialogToFit(page);
             await page.locator("#cancelBtn").click();
+            await showGroupNotice(page);
+            await expectDialogToFit(page);
+            await page.keyboard.press("Escape");
 
             await stubTabCreation(page, { failing: ["bad"], held: true });
             await input.fill("http://bad.example");

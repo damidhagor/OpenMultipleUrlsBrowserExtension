@@ -23,3 +23,20 @@ export function loadSettings() {
 export function saveSettings(changes) {
     return chrome.storage.sync.set(changes);
 }
+
+/**
+ * Returns whether the user hid the notice about tab groups in private windows.
+ * Unlike the settings this is not synced, because the permission it is about is not either.
+ * @returns {Promise<boolean>}
+ */
+export async function loadHideGroupNotice() {
+    return (await chrome.storage.local.get({ hideGroupNotice: false })).hideGroupNotice;
+}
+
+/**
+ * Hides the notice about tab groups in private windows on this device from now on.
+ * @returns {Promise<void>}
+ */
+export function saveHideGroupNotice() {
+    return chrome.storage.local.set({ hideGroupNotice: true });
+}

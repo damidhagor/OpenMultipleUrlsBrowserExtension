@@ -62,6 +62,13 @@
   "confirmAbove": { "message": "Tab confirmation limit" },
   "confirmNoLimit": { "message": "None" },
   "cancel": { "message": "Cancel" },
+  "groupNoticeTitle": { "message": "Tabs can't be grouped" },
+  "groupNoticeText": {
+    "message": "Tab groups in private windows need the extension to be allowed there."
+  },
+  "hideGroupNotice": { "message": "Don't show again" },
+  "extensionSettings": { "message": "Go to extension settings" },
+  "openWithoutGroup": { "message": "Open without group" },
   "failuresStatus_one": {
     "message": "$FAILED$ of $TOTAL$ tabs failed to open.",
     "placeholders": {

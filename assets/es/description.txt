@@ -9,7 +9,7 @@ Funciones:
 - Encuentra todos los enlaces http, https y www del texto y omite los duplicados.
 - Excluye los signos de puntuación que rodean los enlaces, como el punto al final de una frase o un paréntesis de cierre.
 - Abre las pestañas en segundo plano y permanece en la página actual.
-- Incluye un botón aparte para abrir los enlaces en una ventana privada. Los grupos de pestañas solo funcionan en ella si la extensión está permitida en ventanas privadas.
+- Incluye un botón aparte para abrir los enlaces en una ventana privada. Los grupos de pestañas solo funcionan allí si la extensión está permitida en ventanas privadas.
 - Pide confirmación antes de abrir más de 30 pestañas; este límite se puede cambiar o desactivar.
 - Configuración para la apertura de los enlaces:
   - Convertir enlaces http en https.

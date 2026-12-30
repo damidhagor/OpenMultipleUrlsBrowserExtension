@@ -42,6 +42,13 @@
   "confirmAbove": { "message": "確認なしで開くタブの上限" },
   "confirmNoLimit": { "message": "なし" },
   "cancel": { "message": "キャンセル" },
+  "groupNoticeTitle": { "message": "タブをグループ化できません" },
+  "groupNoticeText": {
+    "message": "タブ グループを使うには、プライベート ウィンドウでの拡張機能の実行を許可する必要があります。"
+  },
+  "hideGroupNotice": { "message": "今後表示しない" },
+  "extensionSettings": { "message": "拡張機能の設定に移動" },
+  "openWithoutGroup": { "message": "グループなしで開く" },
   "failuresStatus_other": {
     "message": "$TOTAL$ 個中 $FAILED$ 個のタブを開けませんでした。",
     "placeholders": {

@@ -82,6 +82,13 @@
   "confirmAbove": { "message": "Limit kart bez potwierdzenia" },
   "confirmNoLimit": { "message": "Brak" },
   "cancel": { "message": "Anuluj" },
+  "groupNoticeTitle": { "message": "Nie można zgrupować kart" },
+  "groupNoticeText": {
+    "message": "Aby grupować karty w oknach prywatnych, trzeba zezwolić na działanie w nich rozszerzenia."
+  },
+  "hideGroupNotice": { "message": "Nie pokazuj ponownie" },
+  "extensionSettings": { "message": "Przejdź do ustawień rozszerzenia" },
+  "openWithoutGroup": { "message": "Otwórz bez grupy" },
   "failuresStatus_one": {
     "message": "Nie udało się otworzyć kart: $FAILED$ z $TOTAL$.",
     "placeholders": {

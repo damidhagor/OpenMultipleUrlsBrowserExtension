@@ -62,6 +62,13 @@
   "confirmAbove": { "message": "Límite para pedir confirmación" },
   "confirmNoLimit": { "message": "Ninguno" },
   "cancel": { "message": "Cancelar" },
+  "groupNoticeTitle": { "message": "No se pueden agrupar las pestañas" },
+  "groupNoticeText": {
+    "message": "Para agrupar pestañas en ventanas privadas, la extensión debe estar permitida en ellas."
+  },
+  "hideGroupNotice": { "message": "No volver a mostrar" },
+  "extensionSettings": { "message": "Ir a la configuración de la extensión" },
+  "openWithoutGroup": { "message": "Abrir sin grupo" },
   "failuresStatus_one": {
     "message": "No se pudo abrir $FAILED$ de $TOTAL$ pestañas.",
     "placeholders": {

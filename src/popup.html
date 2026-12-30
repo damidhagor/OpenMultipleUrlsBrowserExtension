@@ -152,5 +152,28 @@
                 <button id="confirmBtn" type="button"></button>
             </div>
         </dialog>
+
+        <dialog id="groupDialog" aria-labelledby="groupNoticeTitle" closedby="any">
+            <h2 id="groupNoticeTitle" data-i18n="groupNoticeTitle"></h2>
+            <p data-i18n="groupNoticeText"></p>
+            <button
+                id="extensionSettingsBtn"
+                type="button"
+                class="link-button"
+                data-i18n="extensionSettings"
+            ></button>
+            <div class="actions">
+                <label class="checkbox">
+                    <input id="hideGroupNotice" type="checkbox">
+                    <span data-i18n="hideGroupNotice"></span>
+                </label>
+                <button
+                    id="openWithoutGroupBtn"
+                    type="button"
+                    data-i18n="openWithoutGroup"
+                    autofocus
+                ></button>
+            </div>
+        </dialog>
     </body>
 </html>

@@ -62,6 +62,13 @@
   "confirmAbove": { "message": "Limite de guias sem confirmação" },
   "confirmNoLimit": { "message": "Nenhum" },
   "cancel": { "message": "Cancelar" },
+  "groupNoticeTitle": { "message": "Não é possível agrupar as guias" },
+  "groupNoticeText": {
+    "message": "Para agrupar guias em janelas privadas, a extensão precisa estar permitida nelas."
+  },
+  "hideGroupNotice": { "message": "Não mostrar novamente" },
+  "extensionSettings": { "message": "Ir para as configurações da extensão" },
+  "openWithoutGroup": { "message": "Abrir sem grupo" },
   "failuresStatus_one": {
     "message": "Não foi possível abrir $FAILED$ de $TOTAL$ guias.",
     "placeholders": {
