@@ -1,7 +1,7 @@
 // Renders the Edge Add-ons screenshots (1280 x 800) of the real popup in each language.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { popupUrl } from "../tests/extension.js";
+import { popupSize, popupUrl } from "../tests/extension.js";
 
 const extensionPath = new URL("../src", import.meta.url).pathname;
 
@@ -73,7 +73,7 @@ for (const language of Object.keys(sampleText)) {
         channel: "chromium",
         env: { ...process.env, LANGUAGE: language },
         args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
-        viewport: { width: 400, height: 300 },
+        viewport: popupSize,
         deviceScaleFactor: 2,
     });
     const page = await context.newPage();
@@ -107,7 +107,8 @@ for (const language of Object.keys(sampleText)) {
         await frame.setContent(
             `<body style="margin:0;width:1280px;height:800px;display:grid;place-items:center;` +
                 `background:#e9ecef">` +
-                `<img src="data:image/png;base64,${popup}" width="800" height="600" ` +
+                `<img src="data:image/png;base64,${popup}" width="${2 * popupSize.width}" ` +
+                `height="${2 * popupSize.height}" ` +
                 `style="border-radius:8px;box-shadow:0 8px 32px rgb(0 0 0 / 25%)"></body>`,
         );
         const path = `${language}/screenshots/${scene.name}.png`;

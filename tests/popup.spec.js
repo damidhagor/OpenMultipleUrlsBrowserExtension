@@ -1,4 +1,4 @@
-import { expect, popupUrl, test } from "./extension.js";
+import { expect, popupSize, popupUrl, test } from "./extension.js";
 
 async function submit(page, text, action) {
     await page.goto(popupUrl);
@@ -273,10 +273,15 @@ test("while tabs open, the input is read-only and the button shows progress", as
     await expect(input).toBeFocused();
 });
 
+test("the popup has its fixed size", async ({ page }) => {
+    await page.goto(popupUrl);
+    expect(await page.locator("main").boundingBox()).toEqual({ x: 0, y: 0, ...popupSize });
+});
+
 test("the popup layout does not change when tabs fail, even with huge messages", async ({
     page,
 }) => {
-    await page.setViewportSize({ width: 400, height: 300 });
+    await page.setViewportSize(popupSize);
     await page.goto(popupUrl);
     const longHost = "a".repeat(300);
     const failing = Array.from({ length: 20 }, (_, index) => `http://${longHost}${index}.example`);
@@ -297,14 +302,15 @@ test("the popup layout does not change when tabs fail, even with huge messages",
     }).toEqual(before);
 
     await page.locator("#failuresBtn").click();
-    const dialog = await page.locator("#failuresDialog").boundingBox();
-    expect(dialog.x).toBeGreaterThanOrEqual(0);
-    expect(dialog.y).toBeGreaterThanOrEqual(0);
-    expect(dialog.x + dialog.width).toBeLessThanOrEqual(400);
-    expect(dialog.y + dialog.height).toBeLessThanOrEqual(300);
+    await expectDialogToFit(page);
     const list = page.locator("#failuresList");
     expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
     expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+    // Only the list scrolls, so the dialog can always be closed.
+    await list.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(page.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("listitem").last()).toBeInViewport();
 });
 
 const manyUrls = (count) =>
@@ -420,7 +426,7 @@ test("the settings are off by default and are kept when the popup opens again", 
     page,
 }) => {
     await page.goto(popupUrl);
-    const settings = page.getByRole("group", { name: "Settings" });
+    const settings = page.getByRole("dialog", { name: "Settings" });
     await expect(settings).toBeHidden();
     await page.getByRole("button", { name: "Settings" }).click();
     const convertHttp = settings.getByRole("checkbox", { name: "Convert http links to https" });
@@ -531,22 +537,99 @@ test("blocked links do not count towards the confirmation", async ({ page }) => 
     expect(await page.evaluate(() => window.createCalls)).toEqual(["https://bad.example/"]);
 });
 
-async function expectSettingsToFit(page) {
-    const settings = page.locator("#settings");
-    await expect(settings).toBeVisible();
-    const box = await settings.boundingBox();
+async function expectDialogToFit(page) {
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(400);
-    expect(box.y + box.height).toBeLessThanOrEqual(300);
-    expect(await settings.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(popupSize.width);
+    expect(box.y + box.height).toBeLessThanOrEqual(popupSize.height);
+    expect(
+        await dialog.evaluate(
+            (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
+        ),
+    ).toBe(true);
 }
 
+test.describe("every dialog", () => {
+    const dialogs = {
+        settings: {
+            title: "Settings",
+            opener: "#settingsBtn",
+            show: (page) => page.locator("#settingsBtn").click(),
+        },
+        failures: {
+            title: "Tabs that failed to open",
+            opener: "#failuresBtn",
+            show: async (page) => {
+                await page.locator("#input").press("Enter");
+                await page.locator("#failuresBtn").click();
+            },
+        },
+        confirmation: {
+            title: "Open 31 tabs?",
+            opener: "#input",
+            count: 31,
+            show: (page) => page.locator("#input").press("Enter"),
+        },
+    };
+    // The open button is under the backdrop, so a click there must not reach it.
+    const closings = {
+        "the close button": (page) =>
+            page.getByRole("dialog").getByRole("button", { name: "Close" }).click(),
+        Escape: (page) => page.keyboard.press("Escape"),
+        "a click outside": async (page) => {
+            const box = await page.locator("#openBtn").boundingBox();
+            await page.mouse.click(box.x + box.width / 2, box.y + box.height - 2);
+        },
+    };
+
+    for (const [name, { title, opener, count = 1, show }] of Object.entries(dialogs)) {
+        test(`a click inside does not close the ${name}`, async ({ page }) => {
+            await page.goto(popupUrl);
+            await stubTabCreation(page, { failing: ["host"] });
+            const text = Array.from({ length: count }, (_, i) => `http://host${i}.example`);
+            await page.locator("#input").fill(text.join(" "));
+            await show(page);
+            const dialog = page.getByRole("dialog", { name: title });
+            await dialog.getByRole("heading").click();
+            const { width, height } = await dialog.boundingBox();
+            await dialog.click({ position: { x: 3, y: height - 5 } });
+            await dialog.click({ position: { x: width - 5, y: height - 5 } });
+            await expect(dialog).toBeVisible();
+        });
+
+        for (const [closing, close] of Object.entries(closings)) {
+            test(`${closing} only closes the ${name}`, async ({ page }) => {
+                await page.setViewportSize(popupSize);
+                await page.goto(popupUrl);
+                await stubTabCreation(page, { failing: ["host"] });
+                const text = Array.from({ length: count }, (_, i) => `http://host${i}.example`);
+                await page.locator("#input").fill(text.join(" "));
+                await show(page);
+                const dialog = page.getByRole("dialog", { name: title });
+                await expect(dialog).toBeVisible();
+                await expect(dialog.getByRole("heading")).toHaveText(title);
+                const calls = await page.evaluate(() => window.createCalls.length);
+
+                await close(page);
+                await expect(page.getByRole("dialog")).toBeHidden();
+                await expect(page.locator("#input")).toHaveValue(text.join(" "));
+                await expect(page.locator("#openBtn")).toBeEnabled();
+                await expect(page.locator(opener)).toBeFocused();
+                expect(await page.evaluate(() => window.createCalls.length)).toBe(calls);
+            });
+        }
+    }
+});
+
 test("Escape closes the settings, which fit into the popup", async ({ page }) => {
-    await page.setViewportSize({ width: 400, height: 300 });
+    await page.setViewportSize(popupSize);
     await page.goto(popupUrl);
     await page.getByRole("button", { name: "Settings" }).click();
     const settings = page.locator("#settings");
-    await expectSettingsToFit(page);
+    await expectDialogToFit(page);
 
     await page.keyboard.press("Escape");
     await expect(settings).toBeHidden();
@@ -1177,16 +1260,16 @@ for (const [language, texts] of Object.entries({
     test.describe(`the changing texts (${language})`, () => {
         test.use({ language });
 
-        test("fit the number of tabs, and the settings fit into the popup", async ({ page }) => {
+        test("fit the number of tabs, and the dialogs fit into the popup", async ({ page }) => {
             const input = page.locator("#input");
             const button = page.locator("#openBtn");
-            await page.setViewportSize({ width: 400, height: 300 });
+            await page.setViewportSize(popupSize);
             await page.goto(popupUrl);
             await expect(page.locator("html")).toHaveAttribute("lang", language.replace("_", "-"));
             await expect(button).toHaveText(texts.noUrls);
 
             await page.locator("#settingsBtn").click();
-            await expectSettingsToFit(page);
+            await expectDialogToFit(page);
             await expect(page.locator("#confirmAbove option").last()).toHaveText(texts.noLimit);
             await page.locator("#httpsOnly").click();
             await page.keyboard.press("Escape");
@@ -1208,6 +1291,7 @@ for (const [language, texts] of Object.entries({
             await input.press("Enter");
             await expect(page.locator("#confirmTitle")).toHaveText(texts.confirmTitle);
             await expect(page.locator("#confirmBtn")).toHaveText(texts.confirmButton);
+            await expectDialogToFit(page);
             await page.locator("#cancelBtn").click();
 
             await stubTabCreation(page, { failing: ["bad"], held: true });
@@ -1226,6 +1310,9 @@ for (const [language, texts] of Object.entries({
             await input.press("Enter");
             await expect(page.locator("#message")).toHaveText(texts.twoFailed);
             await expect(page.locator("#failuresBtn")).toHaveAccessibleName(texts.failuresLabel);
+            await page.locator("#failuresBtn").click();
+            await expectDialogToFit(page);
+            await page.keyboard.press("Escape");
             await holdTabs(page, true);
             await input.fill([1, 2, 3, 4, 5].map((n) => `http://bad${n}.example`).join(" "));
             await input.press("Enter");
@@ -1261,12 +1348,12 @@ test.describe("in a German browser", () => {
     });
 
     test("the settings are German and fit into the popup", async ({ page }) => {
-        await page.setViewportSize({ width: 400, height: 300 });
+        await page.setViewportSize(popupSize);
         await page.goto(popupUrl);
         await page.locator("#input").fill("http://one.example https://two.example");
         await page.getByRole("button", { name: "Einstellungen" }).click();
-        await expectSettingsToFit(page);
-        const settings = page.getByRole("group", { name: "Einstellungen" });
+        await expectDialogToFit(page);
+        const settings = page.getByRole("dialog", { name: "Einstellungen" });
         await expect(
             settings
                 .getByRole("combobox", { name: "Limit für Tab-Bestätigung" })
