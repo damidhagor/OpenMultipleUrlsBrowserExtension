@@ -19,6 +19,8 @@
     "message": "正在打开 $COUNT$ 个标签页",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "在隐私窗口中打开" },
+  "openIncognito": { "message": "在无痕式窗口中打开" },
   "confirmTitle_other": {
     "message": "是否打开 $COUNT$ 个标签页？",
     "placeholders": { "count": { "content": "$1" } }
@@ -40,6 +42,11 @@
   "confirmAbove": { "message": "无需确认的标签页上限" },
   "confirmNoLimit": { "message": "不限" },
   "cancel": { "message": "取消" },
+  "groupNoticeTitle": { "message": "无法将标签页分组" },
+  "groupNoticeText": { "message": "要在隐私窗口中将标签页分组，需要允许此扩展在其中运行。" },
+  "hideGroupNotice": { "message": "不再显示" },
+  "extensionSettings": { "message": "转到扩展设置" },
+  "openWithoutGroup": { "message": "不分组打开" },
   "failuresStatus_other": {
     "message": "$TOTAL$ 个标签页中有 $FAILED$ 个未能打开。",
     "placeholders": {

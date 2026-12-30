@@ -27,6 +27,8 @@
     "message": "Abrindo $COUNT$ guias",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Abrir em uma janela privada" },
+  "openIncognito": { "message": "Abrir em uma janela anônima" },
   "confirmTitle_one": {
     "message": "Abrir $COUNT$ guia?",
     "placeholders": { "count": { "content": "$1" } }
@@ -60,6 +62,13 @@
   "confirmAbove": { "message": "Limite de guias sem confirmação" },
   "confirmNoLimit": { "message": "Nenhum" },
   "cancel": { "message": "Cancelar" },
+  "groupNoticeTitle": { "message": "Não é possível agrupar as guias" },
+  "groupNoticeText": {
+    "message": "Para agrupar guias em janelas privadas, a extensão precisa estar permitida nelas."
+  },
+  "hideGroupNotice": { "message": "Não mostrar novamente" },
+  "extensionSettings": { "message": "Ir para as configurações da extensão" },
+  "openWithoutGroup": { "message": "Abrir sem grupo" },
   "failuresStatus_one": {
     "message": "Não foi possível abrir $FAILED$ de $TOTAL$ guias.",
     "placeholders": {

@@ -9,6 +9,7 @@ Funkcje:
 - Znajduje w tekście wszystkie linki http, https i www oraz pomija duplikaty.
 - Pomija znaki interpunkcyjne wokół linków, na przykład kropkę na końcu zdania lub nawias zamykający.
 - Otwiera karty w tle, bez opuszczania bieżącej strony.
+- Otwiera linki w oknie prywatnym za pomocą osobnego przycisku. Grupy kart działają tam tylko wtedy, gdy rozszerzenie jest dozwolone w oknach prywatnych.
 - Prosi o potwierdzenie przed otwarciem więcej niż 30 kart; ten limit można zmienić lub wyłączyć.
 - Ustawienia otwierania linków:
   - Zamiana linków http na https.

@@ -35,6 +35,8 @@
     "message": "Открывается $COUNT$ вкладок",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "Открыть в приватном окне" },
+  "openIncognito": { "message": "Открыть в окне в режиме инкогнито" },
   "confirmTitle_one": {
     "message": "Открыть $COUNT$ вкладку?",
     "placeholders": { "count": { "content": "$1" } }
@@ -80,6 +82,13 @@
   "confirmAbove": { "message": "Лимит вкладок без подтверждения" },
   "confirmNoLimit": { "message": "Нет" },
   "cancel": { "message": "Отмена" },
+  "groupNoticeTitle": { "message": "Не удаётся сгруппировать вкладки" },
+  "groupNoticeText": {
+    "message": "Чтобы группировать вкладки в приватных окнах, нужно разрешить в них работу расширения."
+  },
+  "hideGroupNotice": { "message": "Больше не показывать" },
+  "extensionSettings": { "message": "Перейти к параметрам расширения" },
+  "openWithoutGroup": { "message": "Открыть без группы" },
   "failuresStatus_one": {
     "message": "Не удалось открыть вкладки: $FAILED$ из $TOTAL$.",
     "placeholders": {

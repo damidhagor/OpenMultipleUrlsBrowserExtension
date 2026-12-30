@@ -19,6 +19,8 @@
     "message": "正在開啟 $COUNT$ 個索引標籤",
     "placeholders": { "count": { "content": "$1" } }
   },
+  "openPrivate": { "message": "在私密視窗中開啟" },
+  "openIncognito": { "message": "在無痕視窗中開啟" },
   "confirmTitle_other": {
     "message": "要開啟 $COUNT$ 個索引標籤嗎？",
     "placeholders": { "count": { "content": "$1" } }
@@ -40,6 +42,13 @@
   "confirmAbove": { "message": "無需確認的索引標籤上限" },
   "confirmNoLimit": { "message": "無上限" },
   "cancel": { "message": "取消" },
+  "groupNoticeTitle": { "message": "無法將索引標籤分組" },
+  "groupNoticeText": {
+    "message": "若要在私密視窗中將索引標籤分組，必須允許此擴充功能在其中執行。"
+  },
+  "hideGroupNotice": { "message": "不再顯示" },
+  "extensionSettings": { "message": "前往擴充功能設定" },
+  "openWithoutGroup": { "message": "開啟但不分組" },
   "failuresStatus_other": {
     "message": "$TOTAL$ 個索引標籤中有 $FAILED$ 個無法開啟。",
     "placeholders": {

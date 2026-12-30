@@ -10,6 +10,7 @@
     --disabled-color: light-dark(#6c757d, #868e96);
     --switch-color: light-dark(#6c757d, #adb5bd);
     --switch-on-color: light-dark(#0d6efd, #6ea8fe);
+    --link-color: light-dark(#0d6efd, #6ea8fe);
     --danger-color: light-dark(#dc3545, #ea868f);
     --danger-hover-bg: light-dark(rgba(220, 53, 69, 0.1), rgba(234, 134, 143, 0.15));
     --backdrop-bg: light-dark(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8));
@@ -150,6 +151,36 @@ button:disabled {
     cursor: not-allowed;
 }
 
+.split-button {
+    display: flex;
+    flex: none;
+}
+
+#openBtn {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* The shared edge is the border of the private button, which private windows do not have. */
+#openBtn:not(:only-child) {
+    border-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+#privateBtn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding: 0.375rem 0.625rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+#privateBtn:enabled {
+    border-left-color: rgba(255, 255, 255, 0.45);
+}
+
 #openBtn .blocked {
     opacity: 0.75;
 }
@@ -187,6 +218,11 @@ button:disabled {
 button:focus-visible {
     outline: 0;
     box-shadow: 0 0 0 0.25rem rgba(49, 132, 253, 0.5);
+}
+
+/* Keeps the focus ring above the other half. */
+.split-button :focus-visible {
+    z-index: 1;
 }
 
 /* Visually hidden: the failures button shows the count, this text is for screen readers. */
@@ -303,6 +339,13 @@ dialog {
     min-width: 300px;
 }
 
+/* As wide as its last row needs in the language, but not narrower than the other dialogs. */
+#groupDialog {
+    width: min-content;
+    min-width: 340px;
+    max-width: calc(100% - 1rem);
+}
+
 dialog[open] {
     display: flex;
 }
@@ -381,10 +424,44 @@ dialog > :not(.title-bar) {
     color: var(--muted-color);
 }
 
+/* Not an <a>: browsers block links from extensions to their own pages. */
+.link-button {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--link-color);
+    text-align: start;
+    text-decoration: underline;
+}
+
+.link-button:hover {
+    background-color: transparent;
+    text-decoration: none;
+}
+
+dialog .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
+    cursor: pointer;
+}
+
+#hideGroupNotice {
+    margin: 0;
+    cursor: inherit;
+}
+
 dialog .actions {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
+}
+
+#groupDialog .actions {
+    gap: 0.75rem;
+    white-space: nowrap;
 }
 
 dialog .actions button {

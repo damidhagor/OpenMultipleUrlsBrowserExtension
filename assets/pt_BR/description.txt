@@ -9,6 +9,7 @@ Recursos:
 - Encontra todos os links http, https e www do texto e ignora os duplicados.
 - Desconsidera a pontuação ao redor dos links, como o ponto no final de uma frase ou um parêntese de fechamento.
 - Abre as guias em segundo plano e permanece na página atual.
+- Tem um botão separado para abrir os links em uma janela privada. Os grupos de guias só funcionam nela se a extensão estiver permitida em janelas privadas.
 - Pede confirmação antes de abrir mais de 30 guias; esse limite pode ser alterado ou desativado.
 - Configurações para a abertura dos links:
   - Converter links http em https.

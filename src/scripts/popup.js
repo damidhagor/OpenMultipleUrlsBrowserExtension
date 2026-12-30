@@ -1,7 +1,13 @@
 import { addTitleBars } from "./dialogs.js";
 import { getLocalizedPluralText, getLocalizedText, localizePage } from "./i18n.js";
-import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings.js";
-import { openInTabs } from "./tabs.js";
+import {
+    DEFAULT_SETTINGS,
+    loadHideGroupNotice,
+    loadSettings,
+    saveHideGroupNotice,
+    saveSettings,
+} from "./settings.js";
+import { openInPrivateWindow, openInTabs } from "./tabs.js";
 import { applyHttpSettings, getUrlsFromText } from "./urls.js";
 
 const input = document.getElementById("input");
@@ -11,10 +17,15 @@ const failuresCount = document.getElementById("failuresCount");
 const failuresDialog = document.getElementById("failuresDialog");
 const failuresList = document.getElementById("failuresList");
 const openBtn = document.getElementById("openBtn");
+const privateBtn = document.getElementById("privateBtn");
 const confirmDialog = document.getElementById("confirmDialog");
 const confirmTitle = document.getElementById("confirmTitle");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancelBtn = document.getElementById("cancelBtn");
+const groupDialog = document.getElementById("groupDialog");
+const hideGroupNotice = document.getElementById("hideGroupNotice");
+const extensionSettingsBtn = document.getElementById("extensionSettingsBtn");
+const openWithoutGroupBtn = document.getElementById("openWithoutGroupBtn");
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsDialog = document.getElementById("settingsDialog");
 const confirmAboveSelect = document.getElementById("confirmAbove");
@@ -23,14 +34,29 @@ const settingControls = document.querySelectorAll("[data-setting]");
 const CONFIRM_ABOVE_CHOICES = [10, 30, 50];
 
 let opening = false;
+let openConfirmed = openInTabs;
 let settings = DEFAULT_SETTINGS;
+let groupNoticeNeeded = false;
 const settingsReady = initSettings();
 
-openBtn.addEventListener("click", requestOpen);
+openBtn.addEventListener("click", () => requestOpen(openInTabs));
+privateBtn.addEventListener("click", () => requestOpen(openInPrivateWindow));
 cancelBtn.addEventListener("click", () => confirmDialog.close());
 confirmBtn.addEventListener("click", () => {
     confirmDialog.close();
-    openTabs();
+    openTabs(openConfirmed);
+});
+openWithoutGroupBtn.addEventListener("click", () => {
+    groupDialog.close();
+    if (hideGroupNotice.checked) {
+        groupNoticeNeeded = false;
+        saveHideGroupNotice();
+    }
+    openOrConfirm(openInPrivateWindow);
+});
+extensionSettingsBtn.addEventListener("click", async () => {
+    await chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+    close();
 });
 input.addEventListener("input", () => {
     clearStatus();
@@ -50,14 +76,28 @@ input.addEventListener("keydown", (event) => {
         return;
     }
     event.preventDefault();
-    requestOpen();
+    requestOpen(openInTabs);
 });
 
 addTitleBars();
 localizePage();
+initPrivateButton();
 addConfirmAboveOptions();
 updateOpenButton();
 input.focus();
+
+async function initPrivateButton() {
+    // Edge says "InPrivate"; "Incognito" is the term of Chrome.
+    const isEdge = navigator.userAgentData.brands.some(({ brand }) => brand === "Microsoft Edge");
+    const label = getLocalizedText(isEdge ? "openPrivate" : "openIncognito");
+    privateBtn.setAttribute("aria-label", label);
+    privateBtn.title = label;
+
+    // In a private window, the open button already keeps the links private.
+    if ((await chrome.windows.getCurrent()).incognito) {
+        privateBtn.remove();
+    }
+}
 
 function addConfirmAboveOptions() {
     confirmAboveSelect.append(
@@ -67,7 +107,7 @@ function addConfirmAboveOptions() {
 }
 
 async function initSettings() {
-    settings = await loadSettings();
+    [settings, groupNoticeNeeded] = await Promise.all([loadSettings(), isGroupNoticeNeeded()]);
     for (const element of settingControls) {
         const value = settings[element.dataset.setting];
         if (element.type === "checkbox") {
@@ -80,6 +120,11 @@ async function initSettings() {
     // Before this, a change to a setting would be lost.
     settingsBtn.disabled = false;
     updateOpenButton();
+}
+
+// Without the user's permission for private windows, their tabs cannot be grouped.
+async function isGroupNoticeNeeded() {
+    return !(await chrome.extension.isAllowedIncognitoAccess()) && !(await loadHideGroupNotice());
 }
 
 function changeSetting(element) {
@@ -101,6 +146,7 @@ function updateOpenButton() {
 
     const { urls, blockedCount } = getUrlsToOpen();
     openBtn.disabled = urls.length === 0;
+    privateBtn.disabled = openBtn.disabled;
     openBtn.textContent =
         urls.length === 0
             ? getLocalizedText("noUrls")
@@ -120,6 +166,7 @@ function setBusy(count) {
     openBtn.classList.toggle("busy", busy);
     if (busy) {
         openBtn.disabled = true;
+        privateBtn.disabled = true;
         openBtn.textContent = getLocalizedPluralText("openingTabs", count);
     } else {
         updateOpenButton();
@@ -130,26 +177,37 @@ function setBusy(count) {
     }
 }
 
-async function requestOpen() {
+// `open` is one of the functions of tabs.js.
+async function requestOpen(open) {
     // Without the saved settings, a link the user blocks could open.
     // Text that changed while they load is not what the user asked to open.
     const text = input.value;
     await settingsReady;
-    if (opening || input.value !== text) {
+    if (opening || input.value !== text || getUrlsToOpen().urls.length === 0) {
         return;
     }
 
+    if (open === openInPrivateWindow && settings.groupTabs && groupNoticeNeeded) {
+        hideGroupNotice.checked = false;
+        groupDialog.showModal();
+    } else {
+        openOrConfirm(open);
+    }
+}
+
+function openOrConfirm(open) {
     const count = getUrlsToOpen().urls.length;
     if (settings.confirmAbove > 0 && count > settings.confirmAbove) {
+        openConfirmed = open;
         confirmTitle.textContent = getLocalizedPluralText("confirmTitle", count);
         confirmBtn.textContent = getLocalizedPluralText("confirmButton", count);
         confirmDialog.showModal();
     } else {
-        openTabs();
+        openTabs(open);
     }
 }
 
-async function openTabs() {
+async function openTabs(open) {
     if (opening) {
         return;
     }
@@ -164,7 +222,7 @@ async function openTabs() {
     setBusy(urls.length);
     let closing = false;
     try {
-        const failures = await openInTabs(urls, settings);
+        const failures = await open(urls, settings);
         if (failures.length === 0) {
             closing = true;
             close();
